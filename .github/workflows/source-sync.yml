@@ -1,0 +1,43 @@
+name: DOKU Official Source Sync
+
+on:
+  schedule:
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    if: github.repository == 'VAnats/doku_rust_for_lightweight' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Snapshot official DOKU indexes and compute delta
+        run: python tools/sync_sources.py
+
+      - name: Open or update source-sync pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/doku-source-index-sync
+          delete-branch: false
+          commit-message: "docs: snapshot official DOKU source index changes"
+          title: "docs: sync official DOKU source indexes"
+          body: |
+            Automated snapshot of changes to the official DOKU llms.txt indexes.
+
+            Review newly added, removed or changed links in docs/ai/source-sync-report.md.
+            This automation does not modify endpoint contracts or promote extraction statuses.
+          labels: documentation
