@@ -432,8 +432,7 @@
       "operation_ids": [
         "payout.kirim_doku.account_inquiry",
         "payout.kirim_doku.balance_inquiry",
-        "payout.kirim_doku.transfer_bank",
-        "payout.kirim_doku.check_status"
+        "payout.kirim_doku.transfer_bank"
       ],
       "protocol_ids": [],
       "required_docs": [
@@ -746,6 +745,47 @@
       ],
       "optional_docs": [
         "docs/workflows/notification-lifecycle.md",
+        "docs/ai/response-code-register.md",
+        "docs/ai/operation-extraction-standard.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
+      ]
+    },
+    "non_snap.check_status": {
+      "description": "Query the transaction status of a Non-SNAP payment by invoice number or original Request-Id.",
+      "operation_ids": [
+        "non_snap.check_status"
+      ],
+      "protocol_ids": [
+        "non_snap"
+      ],
+      "required_docs": [
+        "docs/workflows/check-status.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/notification-lifecycle.md",
+        "docs/ai/response-code-register.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/non_snap.rs"
+      ]
+    },
+    "payout.kirim_doku.check_status": {
+      "description": "Reconcile a Kirim DOKU bank transfer status. Request schema is blocked pending DOKU confirmation.",
+      "operation_ids": [
+        "payout.kirim_doku.check_status"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/workflows/check-status.md",
+        "docs/ai/source-inconsistencies.md"
+      ],
+      "optional_docs": [
         "docs/ai/response-code-register.md",
         "docs/ai/operation-extraction-standard.md"
       ],
