@@ -129,6 +129,19 @@ class KnowledgeBaseTests(unittest.TestCase):
             self.assertIn("transactionStatus", packed)
             self.assertNotIn('"id": "payout.kirim_doku.refund_notification"', packed)
 
+    def test_checkout_cancel_order_context_is_scoped(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = str(Path(temp) / "checkout-cancel.md")
+            result = self.run_tool(
+                "--task", "checkout.cancel_order", "--for-code", "--output", output
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            packed = Path(output).read_text(encoding="utf-8")
+            self.assertIn("/checkout/v3/cancellations", packed)
+            self.assertIn("not enabled by default", packed)
+            self.assertIn("QRIS", packed)
+            self.assertNotIn('"id": "checkout.create_payment"', packed)
+
     def test_list_tasks(self):
         result = self.run_tool("--list")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
