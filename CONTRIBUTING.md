@@ -1,27 +1,31 @@
-# Contributing
+# Contributing to the DOKU Rust AI knowledge base
 
-Thanks for improving this independent Rust integration reference.
+This repository is an AI-oriented documentation and code-reference corpus, not an executable Rust SDK.
 
 ## Contribution rules
 
-1. Use the current official DOKU documentation as the source of truth.
-2. Link the exact source page for every endpoint, field, signature, response code and callback claim.
-3. Do not guess endpoint paths, channel IDs, required fields or error meanings.
-4. Keep Non-SNAP, SNAP, MCP and any product-specific authentication separated.
-5. Add unit tests for canonical strings, body digests, signature encoding and verification.
-6. Add opt-in Sandbox contract tests only; never make real-money requests in default CI.
-7. Do not commit credentials, access tokens, private keys, real customer payloads or card data.
-8. Update the coverage matrix and official reference index when adding a product.
-9. Prefer typed models for stable, documented structures while retaining generic Serde payload support for evolving schemas.
-10. Run formatting, tests and Clippy before opening a pull request.
+1. Use current official DOKU documentation as the source of truth.
+2. Link exact source pages for every endpoint, field, signature, response and callback claim.
+3. Do not guess paths, channel IDs, required fields, response codes or merchant entitlements.
+4. Keep Non-SNAP, SNAP B2B token RSA, SNAP symmetric HMAC-SHA512, SNAP asymmetric RSA transaction, legacy API and MCP authentication distinct.
+5. Use evidence states accurately: DISCOVERED, DOCUMENTED, SPEC_EXTRACTED, RUST_EXAMPLE, TESTED_SANDBOX, VERIFIED, MERCHANT_SPECIFIC, UNKNOWN or ARCHIVED.
+6. Update catalog/endpoints.yml and docs/coverage.md for every newly extracted operation.
+7. Update docs/official-reference-index.md and catalog/official-pages.yml when official pages change.
+8. Add per-product guides under docs/products and end-to-end workflows under docs/workflows.
+9. Add Rust patterns under reference/rust only when tied to a confirmed endpoint/protocol.
+10. Keep secrets, real customer data and cardholder data out of every file.
+11. Do not bulk-copy DOKU documentation; add original summaries, minimal examples and source links.
+12. Record source URL, date checked and inconsistencies.
 
-## Pull request checklist
+## Endpoint extraction checklist
 
-- [ ] Source documentation URL and checked date included.
-- [ ] Request method, endpoint path and environment recorded.
-- [ ] Headers and signature family verified.
-- [ ] Body is signed exactly as sent.
-- [ ] Response and failure shapes documented.
-- [ ] Notification/status/retry behavior documented.
-- [ ] Tests cover valid and invalid inputs.
-- [ ] Coverage and reference index updated.
+- [ ] Product/provider and protocol identified.
+- [ ] Exact method/path/base URL captured.
+- [ ] Required and optional headers documented.
+- [ ] Credentials and token prerequisites captured.
+- [ ] Request/response schema and constraints extracted.
+- [ ] Signature canonicalization and timestamp rule documented.
+- [ ] Error codes and retry behavior captured.
+- [ ] Notification, status, cancellation, refund and expiry mapped.
+- [ ] Sandbox procedure and test evidence recorded.
+- [ ] Rust type/example points to the exact spec.

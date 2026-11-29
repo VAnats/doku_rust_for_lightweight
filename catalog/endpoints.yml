@@ -1,0 +1,593 @@
+catalog_version: 1
+purpose: "AI-facing DOKU API operation catalogue; not an executable OpenAPI specification."
+last_reviewed: "2026-11-29"
+authoritative_indexes:
+  developer_api: "https://developers.doku.com/llms.txt"
+  product_docs: "https://docs.doku.com/llms.txt"
+global_hosts:
+  sandbox: "https://api-sandbox.doku.com"
+  production: "https://api.doku.com"
+evidence_status:
+  - DISCOVERED
+  - DOCUMENTED
+  - SPEC_EXTRACTED
+  - RUST_EXAMPLE
+  - TESTED_SANDBOX
+  - VERIFIED
+  - MERCHANT_SPECIFIC
+  - UNKNOWN
+  - ARCHIVED
+operations:
+  - id: snap.b2b_token
+    product: SNAP
+    operation: Get B2B access token
+    method: POST
+    path: "/authorization/v1/access-token/b2b"
+    auth: "SNAP asymmetric RSA SHA256withRSA"
+    headers: ["X-SIGNATURE", "X-TIMESTAMP", "X-CLIENT-KEY", "Content-Type"]
+    request_body:
+      grantType:
+        type: string
+        required: true
+        enum: ["client_credentials"]
+    response_fields: ["responseCode", "responseMessage", "accessToken", "tokenType", "expiresIn", "additionalInfo"]
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/get-token-api/b2b.md"
+    evidence: SPEC_EXTRACTED
+    notes: "Service code 73 shown by docs. Timestamp prose says UTC+0, while sample uses +07:00; verify current contract with DOKU."
+  - id: checkout.create_payment
+    product: DOKU Checkout
+    operation: Create payment session
+    method: POST
+    path: "/checkout/v1/payment"
+    auth: "Non-SNAP HMAC-SHA256"
+    headers: ["Client-Id", "Request-Id", "Request-Timestamp", "Signature", "Digest for POST"]
+    request_body:
+      order.amount:
+        type: number
+        required: true
+        currency: "IDR"
+        constraints: "Integer without decimal; max length 12"
+      order.invoice_number:
+        type: string
+        required: true
+        constraints: "Max 64; max 30 for some card acquirers; KKI forbids symbols"
+      payment.payment_due_date:
+        type: number
+        required: false
+        default: 60
+        unit: minutes
+    response: "Read response schema in backend-integration page; hosted payment URL is returned for customer checkout."
+    source: "https://developers.doku.com/accept-payments/doku-checkout/integration-guide/backend-integration.md"
+    evidence: SPEC_EXTRACTED
+    notes: "The full request supports more fields. Extract only fields required by the selected payment method."
+  - id: qris.generate
+    product: SNAP QRIS
+    operation: Generate dynamic QR
+    method: POST
+    path: "/snap-adapter/b2b/v1.0/qr/qr-mpm-generate"
+    auth: "SNAP symmetric HMAC-SHA512 with B2B token"
+    headers: ["X-PARTNER-ID", "X-TIMESTAMP", "X-EXTERNAL-ID", "X-SIGNATURE", "Authorization", "CHANNEL-ID"]
+    required_fields: ["partnerReferenceNo", "amount.value", "amount.currency", "merchantId", "terminalId", "additionalInfo.postalCode", "additionalInfo.feeType"]
+    constraints:
+      partnerReferenceNo: "String, max 64"
+      amount.value: "Decimal string matching ^\\d{1,16}\\.00$"
+      terminalId: "Alphanumeric, length 3 to 16"
+      additionalInfo.postalCode: "Numeric string, max 5"
+      additionalInfo.feeType: "Enum 1 (No Tips)"
+      validityPeriod: "Optional ISO 8601 expiry; docs say default 30 days"
+    response_fields: ["responseCode", "responseMessage", "referenceNo", "partnerReferenceNo", "qrContent", "terminalId", "additionalInfo"]
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md"
+    evidence: SPEC_EXTRACTED
+  - id: qris.query
+    product: SNAP QRIS
+    operation: Query QRIS status
+    method: POST
+    path: "/snap-adapter/b2b/v1.0/qr/qr-mpm-query"
+    auth: "SNAP symmetric HMAC-SHA512 with B2B token"
+    headers: ["X-PARTNER-ID", "X-TIMESTAMP", "X-EXTERNAL-ID", "X-SIGNATURE", "Authorization", "CHANNEL-ID"]
+    required_fields: ["originalReferenceNo", "originalPartnerReferenceNo", "serviceCode", "merchantId"]
+    constraints:
+      serviceCode: "QRIS query service code 47, string max 2"
+      originalReferenceNo: "DOKU reference from QRIS generation, max 64"
+      originalPartnerReferenceNo: "Partner reference, max 64"
+    response_fields: ["responseCode", "responseMessage", "latestTransactionStatus", "transactionStatusDesc", "paidTime", "amount", "feeAmount", "additionalInfo"]
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md"
+    evidence: SPEC_EXTRACTED
+  - id: qris.refund
+    product: SNAP QRIS
+    operation: Refund successful QRIS payment
+    method: POST
+    path: "/snap-adapter/b2b/v1.0/qr/qr-mpm-refund"
+    auth: "SNAP symmetric HMAC-SHA512 with B2B token"
+    headers: ["X-PARTNER-ID", "X-TIMESTAMP", "X-EXTERNAL-ID", "X-SIGNATURE", "Authorization", "CHANNEL-ID"]
+    required_fields: ["originalPartnerReferenceNo", "partnerRefundNo", "refundAmount.value", "refundAmount.currency", "reason", "additionalInfo.approvalCode", "merchantId"]
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md"
+    evidence: SPEC_EXTRACTED
+    notes: "Confirm issuer refund support in current DOKU product docs. originalReferenceNo is also documented as an optional field."
+  - id: qris.decode
+    product: SNAP QRIS
+    operation: Decode QRIS
+    method: POST
+    path: "/snap-adapter/b2b/v1.0/qr/qr-mpm-decode"
+    auth: "SNAP symmetric HMAC-SHA512 with B2B token"
+    headers: ["X-PARTNER-ID", "X-TIMESTAMP", "X-EXTERNAL-ID", "X-SIGNATURE", "Authorization", "CHANNEL-ID"]
+    required_fields: ["partnerReferenceNo", "qrContent", "scanTime"]
+    constraints:
+      partnerReferenceNo: "String max 64"
+      qrContent: "String max 512; dynamic or static QR content"
+      scanTime: "ISO 8601"
+    response_fields: ["responseCode", "responseMessage", "referenceNo", "partnerReferenceNo", "merchantName", "transactionAmount", "merchantInfos", "feeAmount", "additionalInfo"]
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md"
+    evidence: SPEC_EXTRACTED
+  - id: qris.payment
+    product: SNAP QRIS B2B2C
+    operation: QRIS payment
+    method: POST
+    path: "/snap-adapter/b2b2c/v1.0/qr/qr-mpm-payment"
+    auth: "SNAP symmetric HMAC-SHA512 with B2B token plus B2B2C customer token header"
+    headers: ["X-PARTNER-ID", "X-TIMESTAMP", "X-EXTERNAL-ID", "X-SIGNATURE", "Authorization", "Authorization-Customer", "CHANNEL-ID"]
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md"
+    evidence: DOCUMENTED
+    notes: "The published OpenAPI required list and visible property nesting appear inconsistent. Re-read full current schema and obtain DOKU confirmation before constructing production JSON."
+  - id: qris.cancel
+    product: SNAP QRIS
+    operation: Cancel/expire previously generated QR
+    method: POST
+    path: "/snap-adapter/b2b/v1.0/qr/qr-expire"
+    auth: "SNAP symmetric HMAC-SHA512 with B2B token"
+    headers: ["X-PARTNER-ID", "X-TIMESTAMP", "X-EXTERNAL-ID", "X-SIGNATURE", "Authorization", "CHANNEL-ID"]
+    required_fields: ["partnerReferenceNo", "referenceNo", "merchantId"]
+    optional_fields:
+      reason: "String max 128"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md"
+    evidence: SPEC_EXTRACTED
+  - id: snap.va.bjb
+    product: SNAP Virtual Account
+    provider: BJB
+    method: "See provider guide"
+    path: UNKNOWN
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bjb-virtual-account.md"
+    evidence: DISCOVERED
+  - id: snap.va.sinarmas
+    product: SNAP Virtual Account
+    provider: Bank Sinarmas
+    method: "See provider guide"
+    path: UNKNOWN
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/sinarmas-virtual-account.md"
+    evidence: DISCOVERED
+  - id: snap.va.bca
+    product: SNAP Virtual Account
+    provider: BCA
+    method: "See provider guide"
+    path: UNKNOWN
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md"
+    evidence: DISCOVERED
+  - id: snap.va.bri
+    product: SNAP Virtual Account
+    provider: BRI
+    method: "See provider guide"
+    path: UNKNOWN
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bri-virtual-account.md"
+    evidence: DISCOVERED
+  - id: snap.va.mandiri
+    product: SNAP Virtual Account
+    provider: Mandiri
+    method: "See provider guide"
+    path: UNKNOWN
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/mandiri-virtual-account.md"
+    evidence: DISCOVERED
+  - id: snap.va.bni
+    product: SNAP Virtual Account
+    provider: BNI
+    method: "See provider guide"
+    path: UNKNOWN
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bni-virtual-account.md"
+    evidence: DISCOVERED
+  - id: snap.va.permata
+    product: SNAP Virtual Account
+    provider: Permata
+    method: "See provider guide"
+    path: UNKNOWN
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/permata-virtual-account.md"
+    evidence: DISCOVERED
+  - id: snap.va.danamon
+    product: SNAP Virtual Account
+    provider: Danamon
+    method: "See provider guide"
+    path: UNKNOWN
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/danamon-virtual-account.md"
+    evidence: DISCOVERED
+  - id: snap.va.cimb
+    product: SNAP Virtual Account
+    provider: CIMB
+    method: "See provider guide"
+    path: UNKNOWN
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/cimb-virtual-account.md"
+    evidence: DISCOVERED
+  - id: snap.va.bsi
+    product: SNAP Virtual Account
+    provider: BSI
+    method: "See provider guide"
+    path: UNKNOWN
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bsi-virtual-account.md"
+    evidence: DISCOVERED
+  - id: snap.va.bnc
+    product: SNAP Virtual Account
+    provider: BNC
+    method: "See provider guide"
+    path: UNKNOWN
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bnc-virtual-account.md"
+    evidence: DISCOVERED
+  - id: snap.va.btn
+    product: SNAP Virtual Account
+    provider: BTN
+    method: "See provider guide"
+    path: UNKNOWN
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/btn-virtual-account.md"
+    evidence: DISCOVERED
+  - id: snap.va.bss
+    product: SNAP Virtual Account
+    provider: BSS
+    method: "See provider guide"
+    path: UNKNOWN
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bss-virtual-account.md"
+    evidence: DISCOVERED
+  - id: snap.ewallet.dana
+    product: SNAP E-Wallet
+    provider: DANA
+    flow: "One-time payment; no account binding described by index"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/dana.md"
+    evidence: DISCOVERED
+  - id: snap.ewallet.isaku
+    product: SNAP E-Wallet
+    provider: i.saku
+    flow: "Inspect provider guide"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/i.saku.md"
+    evidence: DISCOVERED
+  - id: snap.ewallet.ovo
+    product: SNAP E-Wallet
+    provider: OVO
+    flow: "One-time and recurring; tokenization first"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md"
+    evidence: DOCUMENTED
+  - id: snap.ewallet.shopeepay
+    product: SNAP E-Wallet
+    provider: ShopeePay
+    flow: "Inspect provider guide"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/shopeepay.md"
+    evidence: DISCOVERED
+  - id: snap.direct_debit.allo
+    product: SNAP Direct Debit
+    provider: Allo Bank
+    flow: "Tokenization; OTP/PIN confirmation per payment"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md"
+    evidence: DOCUMENTED
+  - id: snap.direct_debit.bri
+    product: SNAP Direct Debit
+    provider: BRI
+    flow: "Tokenization and recurring schemes"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/bri-direct-debit.md"
+    evidence: DOCUMENTED
+  - id: snap.direct_debit.cimb
+    product: SNAP Direct Debit
+    provider: CIMB
+    flow: "Tokenization; OTP/PIN confirmation per payment"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/cimb-direct-debit.md"
+    evidence: DOCUMENTED
+  - id: snap.direct_debit.mandiri
+    product: SNAP Direct Debit
+    provider: Mandiri
+    flow: "Tokenization and recurring schemes"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/mandiri-direct-debit.md"
+    evidence: DOCUMENTED
+  - id: non_snap.card
+    product: Non-SNAP Card
+    operations: ["Payment Page", "Host-to-Host", "DOKU JS", "Refund", "Tokenization", "Mastercard ABU"]
+    source: "https://developers.doku.com/accept-payments/direct-api/non-snap/card.md"
+    evidence: DISCOVERED
+  - id: non_snap.ewallet
+    product: Non-SNAP E-Wallet
+    operations: ["OVO Push Payment", "LinkAja"]
+    source: "https://developers.doku.com/accept-payments/direct-api/non-snap/e-wallet.md"
+    evidence: DISCOVERED
+  - id: non_snap.paylater
+    product: Non-SNAP Paylater
+    providers: ["Akulaku", "Kredivo", "Indodana"]
+    source: "https://developers.doku.com/accept-payments/direct-api/non-snap/paylater.md"
+    evidence: DISCOVERED
+  - id: non_snap.digital_banking
+    product: Non-SNAP Digital Banking
+    providers: ["Jenius Pay"]
+    source: "https://developers.doku.com/accept-payments/direct-api/non-snap/digital-banking.md"
+    evidence: DISCOVERED
+  - id: non_snap.convenience_store
+    product: Non-SNAP Convenience Store
+    providers: ["Alfa Group", "Indomaret"]
+    source: "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store.md"
+    evidence: DISCOVERED
+  - id: payout.kirim_doku
+    product: Kirim DOKU
+    operations: ["Account Inquiry", "Balance Inquiry", "Transfer Bank", "Check Status", "Unpaid Notification", "Refund Notification"]
+    source: "https://developers.doku.com/payout/kirim-doku.md"
+    evidence: DISCOVERED
+  - id: payout.refund_service
+    product: Refund Service
+    operations: ["Health Check", "Initiate Refund", "Check Status Refund", "Void", "Notify"]
+    source: "https://developers.doku.com/payout/refund-service.md"
+    evidence: DISCOVERED
+  - id: partner.api
+    product: Partner API
+    operations: ["Check Requirements", "Generate Token", "Upload File", "Business Registration", "Create Business Lite", "Get Business Data"]
+    source: "https://developers.doku.com/partnership/partner-api.md"
+    evidence: DISCOVERED
+  - id: flexibill.account_billing
+    product: Account Billing
+    operations: ["Batch Upload", "Billing Recurring Registration"]
+    source: "https://developers.doku.com/flexibill/account-billing.md"
+    evidence: DISCOVERED
+  - id: flexibill.subscription_billing
+    product: Subscription and Billing
+    operations: ["Authentication", "Generate Bill", "Create Subscription", "Inquiry Bill", "Webhook Payload"]
+    source: "https://developers.doku.com/flexibill/subscription-and-billing.md"
+    evidence: DISCOVERED
+  - id: paychat.whatsapp
+    product: PayChat API
+    operations: ["Send WhatsApp Message"]
+    source: "https://developers.doku.com/paychat-api/send-whatsapp-message.md"
+    evidence: DISCOVERED
+  - id: settlement
+    product: Finance and Settlement
+    operations: ["Split Settlement", "Custom Settlement Report", "Hold and Release Settlement", "Bulk Registration Bank"]
+    source: "https://developers.doku.com/accept-payments/finance-and-settlement.md"
+    evidence: DISCOVERED
+  - id: wallet.sub_account
+    product: Sub Account
+    versions: ["V1", "V2"]
+    source: "https://developers.doku.com/wallet-as-a-service/sub-account.md"
+    evidence: DISCOVERED
+  - id: wallet.embedded_wallet
+    product: Embedded Wallet
+    source: "https://developers.doku.com/wallet-as-a-service/embedded-wallet.md"
+    evidence: DISCOVERED
+  - id: doku.mcp_server
+    product: DOKU MCP Server
+    transport: "MCP"
+    source: "https://developers.doku.com/accept-payments/doku-mcp-server.md"
+    evidence: DISCOVERED
+  - id: snap.va.create_v11
+    product: SNAP Virtual Account
+    providers_confirmed: [BCA, BRI, Mandiri, BNI, Permata, CIMB, BSI]
+    operation: Create VA (DGPC or MGPC)
+    method: POST
+    path: "/virtual-accounts/bi-snap-va/v1.1/transfer-va/create-va"
+    service_code: "27"
+    auth: "SNAP B2B bearer token"
+    headers: ["X-TIMESTAMP", "X-SIGNATURE", "X-PARTNER-ID", "X-EXTERNAL-ID", "CHANNEL-ID=H2H", "Authorization"]
+    evidence: SPEC_EXTRACTED
+    notes: "This shared path/service code is explicitly shown on seven bank-specific pages; do not extrapolate to other VA banks."
+  - id: snap.va.bca.direct_inquiry
+    product: SNAP Virtual Account
+    provider: BCA
+    operation: Direct Inquiry
+    method: POST
+    path: "/virtual-accounts/bi-snap-va/v1.1/transfer-va/inquiry"
+    service_code: "24"
+    auth: "SNAP B2B bearer token"
+    evidence: SPEC_EXTRACTED
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md"
+    notes: "Merchant Inquiry URL must be set up with DOKU for Sandbox and Production."
+  - id: snap.va.bca.delete
+    product: SNAP Virtual Account
+    provider: BCA
+    operation: Delete payment code
+    method: DELETE
+    path: "/virtual-accounts/bi-snap-va/v1.1/transfer-va/delete-va"
+    auth: "SNAP B2B bearer token"
+    evidence: SPEC_EXTRACTED
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md"
+  - id: snap.va.bca.update
+    product: SNAP Virtual Account
+    provider: BCA
+    operation: Update payment code
+    method: PUT
+    path: "/virtual-accounts/bi-snap-va/v1.1/transfer-va/update-va"
+    auth: "SNAP B2B bearer token"
+    evidence: SPEC_EXTRACTED
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md"
+  - id: snap.ewallet.dana.payment
+    product: SNAP E-Wallet
+    provider: DANA
+    operation: One-time payment
+    method: POST
+    path: "/direct-debit/core/v1/debit/payment-host-to-host"
+    auth: "SNAP symmetric HMAC-SHA512 with B2B token"
+    required_fields: ["partnerReferenceNo", "amount.value", "amount.currency", "urlParam.url", "urlParam.type", "urlParam.isDeepLink", "additionalInfo.channel"]
+    constraints:
+      partnerReferenceNo: "String max 64"
+      urlParam.type: "PAY_RETURN"
+      urlParam.isDeepLink: "Y or N"
+      additionalInfo.channel: "EMONEY_DANA_SNAP"
+    response_fields: ["responseCode", "responseMessage", "webRedirectUrl"]
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/dana.md"
+    evidence: SPEC_EXTRACTED
+  - id: snap.ewallet.ovo.binding
+    product: SNAP E-Wallet
+    provider: OVO
+    operation: Account binding
+    method: POST
+    path: "/direct-debit/core/v1/registration-account-binding"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md"
+    evidence: SPEC_EXTRACTED
+    notes: "Customer phone registered with OVO; customer verifies with OTP and PIN."
+  - id: snap.ewallet.ovo.balance
+    product: SNAP E-Wallet
+    provider: OVO
+    operation: Balance inquiry
+    method: POST
+    path: "/direct-debit/core/v1/balance-inquiry"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md"
+    evidence: SPEC_EXTRACTED
+  - id: snap.ewallet.ovo.payment
+    product: SNAP E-Wallet
+    provider: OVO
+    operation: One-time or recurring payment
+    method: POST
+    path: "/direct-debit/core/v1/debit/payment-host-to-host"
+    auth: "SNAP symmetric HMAC-SHA512 with B2B token"
+    mode_fields:
+      SALE: "One-time, OTP/PIN and webRedirectUrl"
+      RECURRING: "Scheduled; no OTP/PIN per charge and no webRedirectUrl"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md"
+    evidence: SPEC_EXTRACTED
+  - id: snap.ewallet.ovo.refund
+    product: SNAP E-Wallet
+    provider: OVO
+    operation: Online refund
+    method: POST
+    path: "/direct-debit/core/v1/debit/refund"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md"
+    evidence: SPEC_EXTRACTED
+  - id: snap.ewallet.ovo.unbinding
+    product: SNAP E-Wallet
+    provider: OVO
+    operation: Account unbinding
+    method: POST
+    path: "/direct-debit/core/v1/registration-account-unbinding"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md"
+    evidence: SPEC_EXTRACTED
+  - id: snap.direct_debit.allo.binding
+    product: SNAP Direct Debit
+    provider: Allo Bank
+    operation: Account binding
+    method: POST
+    path: "/direct-debit/core/v1/registration-account-binding"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md"
+    evidence: SPEC_EXTRACTED
+    notes: "Customer verifies with OTP/PIN; one account per customer per merchant."
+  - id: snap.direct_debit.allo.balance
+    product: SNAP Direct Debit
+    provider: Allo Bank
+    operation: Balance inquiry
+    method: POST
+    path: "/direct-debit/core/v1/balance-inquiry"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md"
+    evidence: SPEC_EXTRACTED
+  - id: snap.direct_debit.allo.payment
+    product: SNAP Direct Debit
+    provider: Allo Bank
+    operation: Payment
+    method: POST
+    path: "/direct-debit/core/v1/debit/payment-host-to-host"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md"
+    evidence: SPEC_EXTRACTED
+  - id: snap.direct_debit.allo.refund
+    product: SNAP Direct Debit
+    provider: Allo Bank
+    operation: Online refund
+    method: POST
+    path: "/direct-debit/core/v1/debit/refund"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md"
+    evidence: SPEC_EXTRACTED
+    notes: "Full and partial refund of a previous successful payment are documented."
+  - id: snap.direct_debit.allo.unbinding
+    product: SNAP Direct Debit
+    provider: Allo Bank
+    operation: Account unbinding
+    method: POST
+    path: "/direct-debit/core/v1/registration-account-unbinding"
+    source: "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md"
+    evidence: SPEC_EXTRACTED
+
+  - id: non_snap.alfa.dgpc
+    product: Non-SNAP Convenience Store / O2O
+    provider: Alfa Group
+    operation: DOKU Generated Payment Code
+    method: POST
+    path: "/alfa-online-to-offline/v2/payment-code"
+    auth: "Non-SNAP HMAC-SHA256"
+    headers: ["Client-Id", "Request-Id", "Request-Timestamp", "Signature", "Digest for POST"]
+    required_fields: ["order.invoice_number", "order.amount", "online_to_offline_info.reusable_status", "customer.name"]
+    constraints:
+      order.invoice_number: "Unique per request, string max 64"
+      order.amount: "IDR integer without decimals, max 12 digits; Close Amount only"
+      online_to_offline_info.expired_time: "Optional minutes, max 5 digits, default 60"
+      online_to_offline_info.reusable_status: "Required boolean"
+      online_to_offline_info.info: "Optional string max 30"
+      customer.name: "Required string max 64"
+      customer.email: "Optional string max 128"
+    response_fields: ["order.invoice_number", "online_to_offline_info.payment_code", "online_to_offline_info.how_to_pay_page", "online_to_offline_info.how_to_pay_api", "online_to_offline_info.created_date", "online_to_offline_info.expired_date", "online_to_offline_info.created_date_utc", "online_to_offline_info.expired_date_utc"]
+    source: "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md"
+    evidence: SPEC_EXTRACTED
+  - id: non_snap.alfa.mgpc
+    product: Non-SNAP Convenience Store / O2O
+    provider: Alfa Group
+    operation: Merchant Generated Payment Code
+    method: POST
+    path: "/alfa-online-to-offline/v2/merchant-payment-code"
+    auth: "Non-SNAP HMAC-SHA256"
+    headers: ["Client-Id", "Request-Id", "Request-Timestamp", "Signature", "Digest for POST"]
+    required_fields: ["order.invoice_number", "order.amount", "online_to_offline_info.payment_code", "online_to_offline_info.reusable_status", "customer.name"]
+    constraints:
+      order.invoice_number: "Unique per request, max 64"
+      order.amount: "IDR integer without decimals, max 12 digits; Close Amount only"
+      online_to_offline_info.payment_code: "Merchant-generated string max 20"
+      online_to_offline_info.expired_time: "Optional minutes, max 5 digits, default 60"
+      online_to_offline_info.reusable_status: "Required boolean"
+      online_to_offline_info.info: "Optional string max 30"
+      customer.name: "Required string max 64"
+      customer.email: "Optional string max 128"
+    source: "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md"
+    evidence: SPEC_EXTRACTED
+  - id: non_snap.alfa.update_cancel
+    product: Non-SNAP Convenience Store / O2O
+    provider: Alfa Group
+    operation: Update or cancel payment code
+    method: PATCH
+    path: "/alfa-online-to-offline/v2/payment-code"
+    auth: "Non-SNAP HMAC-SHA256"
+    required_fields: ["order.invoice_number", "online_to_offline_info.payment_code", "online_to_offline_info.status", "online_to_offline_info.reusable_status"]
+    constraints:
+      online_to_offline_info.status: "ACTIVE or DELETE; DELETE cancels code"
+      order.amount: "Optional update; must be greater than zero, IDR integer, max 12 digits"
+      customer.name: "Max 40 in this update operation"
+    source: "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md"
+    evidence: SPEC_EXTRACTED
+  - id: non_snap.alfa.dipc_inquiry
+    product: Non-SNAP Convenience Store / O2O
+    provider: Alfa Group
+    operation: Direct Inquiry callback
+    method: POST
+    path: "Merchant-configured Inquiry URL"
+    auth: "Verify Non-SNAP HMAC-SHA256 request; sign merchant response"
+    request_fields: ["service.id", "acquirer.id", "channel.id", "online_to_offline_info.payment_code", "online_to_offline_inquiry.date", "online_to_offline_inquiry.identifier"]
+    constants:
+      service.id: "ONLINE_TO_OFFLINE"
+      acquirer.id: "ALFA"
+      channel.id: "ONLINE_TO_OFFLINE_ALFA"
+    response_status_mapping:
+      success: 200
+      decline: 400
+      billing_already_paid: 400
+      billing_was_expired: 400
+      billing_not_found: 404
+      invalid_signature: 401
+    source: "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md"
+    evidence: SPEC_EXTRACTED
+    notes: "DOKU must register separate Sandbox and Production Inquiry URLs. This callback is not the asynchronous payment notification."
+  - id: non_snap.indomaret.o2o
+    product: Non-SNAP Convenience Store / O2O
+    provider: Indomaret
+    operation: Online-to-Offline
+    method: UNKNOWN
+    path: "UNKNOWN - source page not retrieved"
+    channel_name: indomaret-online-to-offline
+    version: v2
+    settlement_model: Direct
+    source: "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/indomaret.md"
+    evidence: DISCOVERED
+    notes: "Do not reuse Alfa endpoint schema. O2O overview exposes only channel/version and Direct model for Indomaret."
+
+notes:
+  - "UNKNOWN paths are deliberately not guessed; open the provider page before generating code."
+  - "Generic request transports are not proof of endpoint-specific implementation."
+  - "Merchant entitlement and active payment channels are account-specific."

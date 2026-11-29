@@ -1,13 +1,16 @@
 # Changelog
 
+## 2026-11-29 - AI-first knowledge base
+
+- Reposition repository from an attempted runnable crate to an AI assistant knowledge/reference corpus.
+- Add root AGENTS.md and instructions for Claude Code, GitHub Copilot and Cursor.
+- Add DOKU product decision tree, protocol selection, endpoint catalog, Rust implementation playbook, payment lifecycle, webhook, production safety and prompt template.
+- Add product guides and end-to-end workflows across Checkout, SNAP VA, QRIS, E-Wallet, Direct Debit, Non-SNAP, Refund/Payout, Billing, Wallet, Partner and MCP.
+- Add machine-readable endpoint and official-source catalogues.
+- Add Rust snippets for Non-SNAP, SNAP symmetric, SNAP asymmetric and webhook patterns.
+- Explicitly record incomplete endpoint extractions and source inconsistencies.
+- The repository is intentionally not a Cargo SDK or deployable service.
+
 ## 0.1.0 - Initial foundation
 
-- Add Sandbox and Production configuration.
-- Add Non-SNAP HMAC-SHA256 request signing and POST digest.
-- Add SNAP B2B token RSA signature and token request.
-- Add SNAP HMAC-SHA512 transactional signing and generic request transport.
-- Add DOKU Checkout create-payment helper.
-- Add Non-SNAP response-signature and Non-SNAP/SNAP notification signature verification helpers.
-- Format SNAP transaction timestamps as UTC+07:00 and B2B token timestamps as UTC (Z).
-- Add initial integration handbook, product coverage matrix and official documentation index.
-- Add unit tests and GitHub Actions CI.
+The initial PR contained a Rust client prototype and overview documents. Those are being superseded by the AI-first knowledge-base structure.

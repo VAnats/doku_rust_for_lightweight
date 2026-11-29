@@ -1,0 +1,78 @@
+# Copy one template per DOKU operation before implementing Rust.
+# Do not fill unknown values with guesses.
+operation_id: UNKNOWN
+product: UNKNOWN
+provider_or_bank: UNKNOWN
+environment:
+  sandbox_host: UNKNOWN
+  production_host: UNKNOWN
+protocol: UNKNOWN
+method: UNKNOWN
+path: UNKNOWN
+service_code: UNKNOWN
+channel_id: UNKNOWN
+credentials:
+  required: []
+  token_prerequisites: []
+headers:
+  required: []
+  optional: []
+request:
+  content_type: UNKNOWN
+  schema: UNKNOWN
+  required_fields: []
+  optional_fields: []
+  field_constraints: {}
+  examples_source: UNKNOWN
+response:
+  success_schema: UNKNOWN
+  response_headers: []
+  customer_instructions: []
+errors:
+  http_statuses: []
+  doku_response_codes: []
+  retryability: UNKNOWN
+signature:
+  family: UNKNOWN
+  canonical_components: []
+  body_digest: UNKNOWN
+  encoding: UNKNOWN
+  timestamp_rule: UNKNOWN
+notifications:
+  enabled: UNKNOWN
+  method: UNKNOWN
+  path: UNKNOWN
+  signature_family: UNKNOWN
+  request_schema: UNKNOWN
+  acknowledgement: UNKNOWN
+status_inquiry:
+  available: UNKNOWN
+  method: UNKNOWN
+  path: UNKNOWN
+  retry_timing: UNKNOWN
+cancellation:
+  available: UNKNOWN
+  method: UNKNOWN
+  path: UNKNOWN
+refund:
+  available: UNKNOWN
+  method: UNKNOWN
+  path: UNKNOWN
+idempotency:
+  field_or_header: UNKNOWN
+  uniqueness_rule: UNKNOWN
+sandbox:
+  scenarios: []
+  tested: false
+evidence:
+  status: DISCOVERED
+  official_source_urls: []
+  checked_on: UNKNOWN
+  inconsistencies: []
+  merchant_specific_requirements: []
+rust:
+  request_type: UNKNOWN
+  response_type: UNKNOWN
+  example_path: UNKNOWN
+  tests: []
+  notes: []

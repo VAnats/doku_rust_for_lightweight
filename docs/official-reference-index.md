@@ -369,3 +369,29 @@ Notable product areas to monitor include:
 | MCP | [MCP Server](mcp-server.md) | Separate integration surface |
 
 The upstream documentation indexes are authoritative for page additions, changed paths and removed/archived content.
+
+
+## E. Product updates and effective-date watchlist
+
+See [current-product-changes.md](ai/current-product-changes.md) and machine-readable [product-updates.yml](../catalog/product-updates.yml).
+
+- https://docs.doku.com/changelog/november-2026/payment-link-currency-conversion-estimate-cce.md
+- https://docs.doku.com/changelog/november-2026/embedded-wallet-auth-capture-payment.md
+- https://docs.doku.com/changelog/november-2026/shopify-automatic-platform-fee-deduction.md
+- https://docs.doku.com/changelog/october-2026/shopify-onboarding-and-integration.md
+- https://docs.doku.com/changelog/october-2026/qris-mdr-and-processing-fee-updates.md
+- https://docs.doku.com/changelog/september-2026/introducing-doku-by-antom.md
+- https://docs.doku.com/changelog/september-2026/mobile-checkout-sdk.md
+- https://docs.doku.com/changelog/september-2026/sub-account-v2-unified-ledger.md
+- https://docs.doku.com/changelog/august-2026/payment-link-dynamic-currency-conversion.md
+- https://docs.doku.com/changelog/july-2026/customer-static-va-enhancements.md
+- https://docs.doku.com/changelog/july-2026/new-payment-method-va-bank-bjb-and-bank-sinarmas.md
+- https://docs.doku.com/changelog/july-2026/refund-services-whatsapp-channel.md
+- https://docs.doku.com/changelog/july-2026/new-tools-ai-agent-toolkit.md
+- https://docs.doku.com/changelog/july-2026/sub-account-v2-collect-and-route.md
+- https://docs.doku.com/changelog/july-2026/sub-account-v2-fund-oversight.md
+- https://docs.doku.com/changelog/july-2026/sub-account-v2-deposit-system.md
+- https://docs.doku.com/changelog/june-2026/digital-catalog-custom-field-per-product.md
+- https://docs.doku.com/changelog/march-2026/flexibill-v1.1.0.md
+- https://docs.doku.com/changelog/february-2026/new-product-flexibill.md
+- https://docs.doku.com/changelog/january-2026/checkout-retry-payment-for-ovo.md

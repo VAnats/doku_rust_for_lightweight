@@ -1,110 +1,76 @@
-# DOKU Rust
+# DOKU Rust - AI Integration Knowledge Base
 
-Unofficial Rust client and integration reference for the DOKU developer platform.
+An AI-first reference repository for developers who want to build DOKU payment integrations in Rust.
 
-This repository is intended to become a practical Rust counterpart to the official DOKU libraries. The official SDK list currently names Node.js, Java, PHP, Python, and Go; this project is an independent community implementation, not an official DOKU SDK.
+**This is not a runnable SDK, Cargo library, payment server or DOKU-official project.** It is a documentation and code-reference corpus intended to give AI coding assistants the context needed to discover DOKU APIs, select the correct protocol, understand endpoint workflows and generate accurate Rust implementations inside a user's actual application.
 
-- **Crate:** doku-rust
-- **Library:** doku_rust
-- **Repository:** https://github.com/VAnats/doku_rust_for_lightweight
-- **Official API reference:** https://developers.doku.com/
-- **Official product documentation:** https://docs.doku.com/
+## Start here
 
-## What is included
+1. [AI context entry point](DOKU_CONTEXT.md)
+2. [Agent rules](AGENTS.md)
+3. [AI assistant handbook](docs/ai/README.md)
+4. [Product decision tree](docs/ai/decision-tree.md)
+5. [Protocol selection](docs/ai/protocol-selection.md)
+6. [Endpoint catalogue](docs/ai/endpoint-catalog.md)
+7. [Official documentation index](docs/official-reference-index.md)
+8. [DOKU field glossary](docs/ai/field-glossary.md)
+9. [Current product changes](docs/ai/current-product-changes.md)
+8. [Rust implementation playbook](docs/ai/rust-implementation-playbook.md)
 
-| Area | Current implementation |
+## What the repository contains
+
+| Area | Purpose |
 |---|---|
-| Environment selection | Sandbox and production base URLs |
-| Non-SNAP authentication | HMAC-SHA256 request signature, POST digest and response-signature verifier |
-| SNAP B2B token | RSA SHA256withRSA signing and token request |
-| SNAP transactions | HMAC-SHA512 signing and generic signed HTTP request |
-| DOKU Checkout | Create-payment helper |
-| Notifications | Non-SNAP and SNAP signature verification helpers |
-| API payloads | Generic Serde payloads and JSON responses |
-| Quality | Unit tests and GitHub Actions CI |
+| AGENTS.md / CLAUDE.md / Copilot / Cursor rules | Teach coding agents how to use this knowledge base safely |
+| docs/ai/ | Product selection, protocol rules, lifecycle, webhooks, Rust playbook and production safety |
+| docs/products/ | Product-by-product guides |
+| docs/workflows/ | End-to-end integration flows |
+| catalog/endpoints.yml | Machine-readable operation inventory with method/path/evidence/source where known |
+| catalog/official-pages.yml | Machine-readable official source manifest |
+| docs/sources/ | Source discovery and update policy |
+| reference/rust/ | Rust signing and webhook patterns for AI reuse |
+| docs/official-reference-index.md | Curated official DOKU developer and product documentation links |
+| docs/coverage.md | Evidence and extraction status; shows what is known and what remains to extract |
 
-The generic request methods make additional documented endpoints callable with their official request paths and payloads. Endpoint-specific typed request/response models are an incremental workstream; see [coverage and implementation status](docs/coverage.md). Do not interpret a generic transport method as proof that every DOKU product has been implemented or enabled for a merchant.
+## DOKU product coverage map
 
-## Quick start
+- DOKU Checkout.
+- Direct API: SNAP and Non-SNAP.
+- Virtual Account: BJB, Sinarmas, BCA, BRI, Mandiri, BNI, Permata, Danamon, CIMB, BSI, BNC, BTN and BSS.
+- QRIS: generate, query, refund, decode, payment and cancel.
+- E-Wallet: DANA, i.saku, OVO and ShopeePay.
+- Direct Debit: Allo Bank, BRI, CIMB and Mandiri.
+- Cards, OVO Push Payment, LinkAja, Paylater, Jenius Pay, Alfa Group and Indomaret.
+- Refund Service, Kirim DOKU, payout, finance and settlement.
+- Account Billing, DOKU Biller, Subscription and Billing, FlexiBill and PayChat.
+- Embedded Wallet, Sub Account V1/V2 and Partner API.
+- DOKU MCP Server and AI Agent Toolkit.
+- Dashboard/no-integration products such as Payment Link, Digital Catalog, Customer Static VA, dashboard QRIS and Virtual Terminal.
 
-Add the crate from Git:
+Coverage does not mean every operation has a fully extracted schema. Read [coverage.md](docs/coverage.md) and [endpoint-catalog.md](docs/ai/endpoint-catalog.md).
 
-~~~toml
-[dependencies]
-doku-rust = { git = "https://github.com/VAnats/doku_rust_for_lightweight", branch = "main" }
-serde_json = "1"
-tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
-~~~
+## Official sources
 
-Use environment variables rather than hard-coding credentials:
+- DOKU Developer API: https://developers.doku.com/
+- Developer API index: https://developers.doku.com/llms.txt
+- Developer API MCP: https://developers.doku.com/~gitbook/mcp
+- DOKU Docs: https://docs.doku.com/
+- DOKU Docs index: https://docs.doku.com/llms.txt
+- DOKU Docs MCP: https://docs.doku.com/~gitbook/mcp
 
-~~~bash
-export DOKU_CLIENT_ID="YOUR_CLIENT_ID"
-export DOKU_SECRET_KEY="YOUR_SECRET_KEY"
-~~~
+The upstream llms.txt files are the continuously updated discovery indexes. The local index is curated and may lag new product updates.
 
-Create a Checkout payment in Sandbox:
+## Critical rules
 
-~~~rust
-use doku_rust::{ClientConfig, DokuClient, Environment};
-use serde_json::json;
+- Never guess endpoint paths, channel IDs, service codes, request fields, auth requirements or merchant permissions.
+- Distinguish Non-SNAP, SNAP B2B token RSA, SNAP symmetric transaction HMAC-SHA512, SNAP asymmetric transaction RSA, legacy APIs and MCP authentication.
+- Read the exact operation page before generating Rust.
+- Sign exactly the bytes sent and preserve exact request target.
+- Treat payment timeouts as ambiguous and reconcile before retry.
+- Verify notifications against raw request bytes and make them idempotent.
+- A redirect is not proof of payment.
+- Mark facts as DISCOVERED, DOCUMENTED, SPEC_EXTRACTED, RUST_EXAMPLE, TESTED_SANDBOX or VERIFIED honestly.
 
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = DokuClient::new(ClientConfig::new(
-        std::env::var("DOKU_CLIENT_ID")?,
-        std::env::var("DOKU_SECRET_KEY")?,
-        Environment::Sandbox,
-    ))?;
+## Copyright and attribution
 
-    let payload = json!({
-        "order": {
-            "amount": 20000,
-            "invoice_number": "INV-RUST-SANDBOX-0001"
-        },
-        "payment": { "payment_due_date": 60 }
-    });
-
-    let result = client.create_checkout_payment(&payload).await?;
-    println!("{}", serde_json::to_string_pretty(&result)?);
-    Ok(())
-}
-~~~
-
-Run the example with:
-
-~~~bash
-cargo run --example checkout
-~~~
-
-## Documentation map
-
-- [Start here: integration lifecycle](docs/README.md)
-- [Coverage and implementation status](docs/coverage.md)
-- [Authentication and signature algorithms](docs/authentication-signatures.md)
-- [DOKU Checkout](docs/checkout.md)
-- [Direct API: SNAP and Non-SNAP](docs/direct-api.md)
-- [Payment channel guide](docs/payment-channels.md)
-- [Notifications, webhooks and reconciliation](docs/notifications.md)
-- [Refund, payout and settlement](docs/refund-payout-settlement.md)
-- [FlexiBill, PayChat, Wallet and Partner APIs](docs/billing-wallet-partner.md)
-- [DOKU MCP Server](docs/mcp-server.md)
-- [Testing, deployment and production checklist](docs/testing-production.md)
-- [Official documentation index](docs/official-reference-index.md)
-
-## Important integration rules
-
-1. Start in Sandbox and use Sandbox credentials with the Sandbox host.
-2. Keep Non-SNAP and SNAP signing implementations separate.
-3. Persist your own immutable order/invoice reference and send a unique request ID for every API call.
-4. Verify the authenticity of notifications before changing payment state.
-5. Make notification handling idempotent and reconcile ambiguous outcomes through the documented Check Status API.
-6. Never trust a browser redirect as the source of payment truth.
-7. Do not log Client Secret, private keys, access tokens, card data, or full sensitive payloads.
-8. Enable only payment channels activated for the merchant in DOKU Dashboard.
-
-## Project status and support
-
-This is an independent community codebase. It is not reviewed, endorsed, or supported by DOKU. API paths, signatures, channel requirements and product availability can change. Confirm the current source documentation and merchant-specific integration notes before production use.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow and [SECURITY.md](SECURITY.md) for credential and vulnerability handling.
+This repository summarizes and organizes DOKU's published technical documentation and links to official pages. It does not intend to mirror the entire DOKU documentation verbatim. DOKU is the authority for API contracts and product entitlements.

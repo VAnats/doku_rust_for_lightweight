@@ -1,68 +1,97 @@
-# Coverage and implementation status
+# Knowledge-base coverage and evidence status
 
-**Status is deliberately explicit.** The repository starts as an unofficial Rust foundation, not a claim that every product and every merchant-specific endpoint has already been implemented.
+This repository is a documentation/code-reference corpus for AI-assisted Rust development, not an executable SDK. Coverage is measured by source discovery and extraction, not by Cargo modules.
 
-## Implemented in the initial codebase
+## Evidence definitions
 
-| Capability | Status | Entry point |
+| Status | Meaning |
+|---|---|
+| DISCOVERED | The page/operation is listed in an upstream DOKU index and the source link is catalogued |
+| DOCUMENTED | The source page was read and its product behavior summarized |
+| SPEC_EXTRACTED | Method, path, headers, schema fields and/or lifecycle were transcribed from the source |
+| RUST_EXAMPLE | An illustrative Rust pattern exists; it has not necessarily been run against DOKU |
+| TESTED_SANDBOX | Tested against DOKU Sandbox with merchant credentials; credentials are never stored in this repository |
+| VERIFIED | Independent test evidence confirms compatibility with the official contract |
+| MERCHANT_SPECIFIC | Requires merchant activation, contract, key registration, channel ID or configuration |
+| UNKNOWN | Not established by evidence currently available |
+| ARCHIVED | Only legacy/archived documentation is available |
+
+## AI instruction coverage
+
+| Resource | Status |
+|---|---|
+| Root agent instructions | DOCUMENTED |
+| GitHub Copilot instructions | DOCUMENTED |
+| Cursor rules | DOCUMENTED |
+| Claude Code instructions | DOCUMENTED |
+| Product decision tree | DOCUMENTED |
+| Protocol selection guide | DOCUMENTED |
+| Rust implementation playbook | DOCUMENTED |
+| Payment lifecycle | DOCUMENTED |
+| Webhook playbook | DOCUMENTED |
+| Production safety guide | DOCUMENTED |
+| Prompt template | DOCUMENTED |
+
+## Extracted technical specifications
+
+| Product/operation | Evidence | Notes |
 |---|---|---|
-| Sandbox / Production host selection | Implemented | ClientConfig, Environment |
-| Non-SNAP POST digest | Implemented | sha256_digest_base64 |
-| Non-SNAP canonical signature | Implemented | sign_non_snap |
-| Non-SNAP signature verification | Implemented | verify_non_snap |
-| Non-SNAP response signature verification | Implemented | verify_non_snap_response |
-| SNAP B2B access-token RSA signature | Implemented | sign_snap_b2b_token |
-| SNAP B2B token HTTP request | Implemented | snap_get_b2b_token |
-| SNAP transactional HMAC-SHA512 | Implemented | sign_snap |
-| Generic signed SNAP request | Implemented | snap_request |
-| DOKU Checkout create payment | Implemented | create_checkout_payment |
-| Non-SNAP notification signature verification | Implemented helper | verify_non_snap_notification |
-| SNAP notification signature verification | Implemented helper | verify_snap_notification |
-| Transport errors and non-2xx responses | Implemented | DokuError |
+| Non-SNAP request signature | SPEC_EXTRACTED | Header components, canonical order, POST digest and target |
+| Non-SNAP response signature | SPEC_EXTRACTED | Response-Timestamp and raw response digest |
+| SNAP symmetric transaction signature | SPEC_EXTRACTED | HMAC-SHA512; access token in canonical string |
+| SNAP asymmetric transaction signature | SPEC_EXTRACTED | RSA; canonical string has no access-token component |
+| SNAP B2B token | SPEC_EXTRACTED | Method/path/body/headers/token fields; timestamp prose/sample mismatch noted |
+| DOKU Checkout create payment | SPEC_EXTRACTED | Method/path/basic fields and full body areas |
+| SNAP QRIS six operations | SPEC_EXTRACTED | All six paths and key request/header facts; one B2B2C schema inconsistency noted |
+| SNAP VA Create VA for BCA/BRI/Mandiri/BNI/Permata/CIMB/BSI | SPEC_EXTRACTED | Shared path/service code explicitly checked on seven bank pages |
+| BCA VA Direct Inquiry/Delete/Update | SPEC_EXTRACTED | BCA-only paths; do not extrapolate to other banks |
+| DANA SNAP E-Wallet payment | SPEC_EXTRACTED | Payment path, mandatory body fields, redirect response and notification |
+| OVO SNAP E-Wallet | SPEC_EXTRACTED | Binding, balance, payment, refund and unbinding paths; SALE vs RECURRING |
+| Allo Bank Direct Debit | SPEC_EXTRACTED | Binding, balance, payment, refund and unbinding paths |
+| Alfa O2O DGPC/MGPC/DIPC and PATCH update/cancel | SPEC_EXTRACTED | Paths, key request fields, DIPC statuses and HTTP mapping extracted |
+| Indomaret O2O | DISCOVERED | Direct model and channel/version known; detailed provider schema not extracted |
 
-## Callable through the generic request layer
+## Discovered but not fully extracted endpoint families
 
-The following families can use non_snap_request or snap_request when the merchant has the required credentials, product activation and exact endpoint contract:
+| Family | Current evidence |
+|---|---|
+| SNAP Virtual Account: 13 banks | DISCOVERED; each individual bank contract still requires extraction |
+| SNAP E-Wallet: DANA, i.saku, OVO, ShopeePay | DISCOVERED; provider-specific flows summarized from index; schemas need extraction |
+| SNAP Direct Debit: Allo, BRI, CIMB, Mandiri | DOCUMENTED at high level; endpoint schemas need extraction |
+| Non-SNAP Card / e-Wallet / Paylater / Digital Banking / Convenience Store | DISCOVERED; individual operation schemas need extraction |
+| Refund Service and Kirim DOKU | DISCOVERED; detailed schemas/auth need extraction |
+| Partner API | DISCOVERED; detailed schemas/auth need extraction |
+| FlexiBill / Account Billing / DOKU Biller | DISCOVERED; detailed schemas/auth need extraction |
+| PayChat | DISCOVERED; distinguish product workflow from REST API |
+| Embedded Wallet / Sub Account | DISCOVERED; API and version-specific details need extraction |
+| Settlement APIs | DISCOVERED; operation details need extraction |
+| DOKU MCP Server | DOCUMENTED at integration-boundary level; exact tools/auth must be read from current guide |
 
-- SNAP Virtual Account (bank-specific variants), QRIS, e-Wallet, Direct Debit and KKI CPTS.
-- Non-SNAP cards, e-Wallet, Paylater, digital banking and convenience-store integrations.
-- Refund, status inquiry, card tokenization and other channel add-ons.
-- Kirim DOKU and other signed payout endpoints where their protocol matches the implemented signature family.
+## Dashboard / no-integration products
 
-This is a transport/signing capability, not a guarantee that every endpoint's request fields, special header, cryptographic variant, callback state machine or acquirer-specific rule has been wrapped or tested.
+Payment Link, Digital Catalog, Customer Static VA, dashboard QRIS, Virtual Terminal, merchant onboarding, team management, reports and mobile applications are documented products. They must not be represented as REST endpoints unless a separate official API specification exists.
 
-## Not yet implemented as typed Rust resources
+## Source inconsistencies recorded
 
-- Complete typed request/response schemas for all banks and payment channels.
-- Complete Checkout feature wrappers (configuration, cancellation, customer collection, promo, tokenization and every optional field).
-- B2B2C token lifecycle and customer account-binding journeys.
-- All channel-specific Non-SNAP Card/e-Wallet/Paylater/Convenience Store operations.
-- Full refunds, disputes, settlement reports, split settlement and hold/release APIs.
-- Kirim DOKU, Payout Link and the separate Refund Service product.
-- FlexiBill, DOKU Biller, Account Billing, subscription APIs and PayChat APIs.
-- Embedded Wallet, Sub Account V1/V2 and Partner API.
-- Typed API error catalogue and all product-specific status mapping.
-- Token caching, automatic refresh, retry policy, rate limiting and full replay-protected webhook middleware.
+1. SNAP B2B token: prose says UTC ISO8601 UTC+0, while sample header displays +07:00. Confirm with current DOKU source/support before Production.
+2. SNAP QRIS Payment OpenAPI excerpt: required fields and nested properties are inconsistent. Obtain a current complete schema or DOKU confirmation before implementing.
+3. Some product docs expose only overview and provider guides; a provider being listed is not a universal entitlement or API guarantee.
 
-## Product documentation not represented as API calls
+## What is NOT claimed
 
-Payment Link, Digital Catalog, dashboard QRIS, Customer Static VA, Virtual Terminal, merchant onboarding, user/team management, dashboard reports, account security and mobile applications are primarily dashboard or operational product manuals in the current source index. These must be used as operational references, not fabricated as SDK methods.
+- This repository is not a production SDK.
+- No payment transaction has been created by this knowledge base.
+- Rust reference snippets are not claimed as tested against DOKU.
+- A generic request pattern is not a complete endpoint implementation.
+- A page link is not proof that every field/path has been extracted.
 
-## Protocol cautions
+## Next extraction priorities
 
-1. The signature code implements formulas currently stated in the linked official pages. DOKU may have product- or merchant-specific variations.
-2. The initial generic SNAP request signs exactly the serialized payload bytes used for the request. Never mutate or re-serialize the body after signing.
-3. The initial webhook helper assumes the documented SNAP symmetric transaction formula. Confirm the exact notification header set for the product before enabling it.
-4. Non-SNAP response-header verification is available as a cryptographic helper; automatic response-header enforcement in DokuClient is not yet implemented.
-5. Contract tests against DOKU Sandbox are not yet implemented.
-
-## Roadmap
-
-- [ ] Verify initial crate compiles and passes CI on stable Rust.
-- [ ] Add golden signature fixtures from public DOKU examples.
-- [ ] Add typed Checkout request/response and cancel/status operations.
-- [ ] Add SNAP Virtual Account create/inquiry/status/refund wrappers.
-- [ ] Add SNAP QRIS generate/query/refund/decode/payment/cancel wrappers.
-- [ ] Add webhook event models, freshness checks and replay/idempotency examples.
-- [ ] Add payment-channel-specific module and schema coverage.
-- [ ] Add payout, FlexiBill, Wallet, Partner and PayChat modules from current specs.
+1. All SNAP VA provider pages.
+2. B2B2C token and each SNAP E-Wallet page.
+3. SNAP Direct Debit provider schemas.
+4. Non-SNAP Card subflows and payment providers.
+5. Check Status, response code catalogue and notification payloads.
+6. Refund Service and Kirim DOKU.
+7. FlexiBill/Partner/Wallet/Settlement/MCP endpoint schemas.
+8. Current DOKU product updates with effective dates.

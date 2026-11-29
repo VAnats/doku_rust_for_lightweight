@@ -1,0 +1,12 @@
+---
+description: DOKU integration knowledge rules for Rust coding assistance
+alwaysApply: true
+---
+
+This repository is an AI-first DOKU knowledge base, not a running Rust SDK.
+
+Read /AGENTS.md and /docs/ai/README.md before making DOKU changes. Use /docs/ai/decision-tree.md to select the product and protocol, /docs/ai/endpoint-catalog.md to find the API operation, and /docs/official-reference-index.md to find the exact official DOKU page.
+
+Never guess endpoint paths, headers, channel IDs, field requirements, merchant permissions or status behavior. Distinguish Non-SNAP HMAC-SHA256, SNAP B2B RSA token signature, SNAP symmetric HMAC-SHA512 transaction signature, SNAP asymmetric RSA transaction signature and MCP authentication.
+
+For Rust code, sign the exact serialized bytes sent to DOKU, preserve the request target, use endpoint-specific timestamp rules, verify responses where documented, and process notifications idempotently against raw body bytes. Treat timeouts as ambiguous. A redirect is not proof of payment. Do not claim this repository is a compilable SDK.

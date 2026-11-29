@@ -1,0 +1,20 @@
+manifest_version: 1
+checked_on: "2026-11-29"
+maintained_files:
+  - "catalog/official-pages.yml"
+  - "docs/official-reference-index.md"
+authoritative_indexes:
+  - name: "DOKU Developer API"
+    url: "https://developers.doku.com/llms.txt"
+    markdown: "Append .md to a page URL where supported."
+    agent_access: "https://developers.doku.com/~gitbook/mcp"
+  - name: "DOKU Docs"
+    url: "https://docs.doku.com/llms.txt"
+    markdown: "Append .md to a page URL where supported."
+    agent_access: "https://docs.doku.com/~gitbook/mcp"
+source_policy:
+  - "Prefer current official page over archived page."
+  - "Use operation-specific pages over overview pages."
+  - "Do not guess endpoint paths from product names."
+  - "Dashboard manuals do not imply public HTTP APIs."
+  - "Mark source inconsistencies explicitly."
