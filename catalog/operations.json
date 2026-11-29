@@ -401,12 +401,91 @@
     {
       "id": "non_snap.card.refund",
       "product": "Non-SNAP Card Refund",
-      "status": "DISCOVERED",
-      "method": null,
-      "path": null,
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/cancellation/credit-card/refund",
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/refund.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
-      "schema_coverage": "discovery_only"
+      "notes": "Card Refund endpoint and lifecycle extracted from the official Non-SNAP Card Refund page. Response schema is partial because the source examples do not establish every response/error variant for every acquirer.",
+      "schema_coverage": "partial",
+      "host": {
+        "sandbox": "https://api-sandbox.doku.com",
+        "production": "https://api.doku.com"
+      },
+      "protocol": "non_snap",
+      "headers": [
+        "Client-Id",
+        "Request-Id",
+        "Request-Timestamp",
+        "Signature: HMACSHA256=<Base64 signature>",
+        "Content-Type: application/json"
+      ],
+      "request": {
+        "required": [
+          "order.invoice_number",
+          "payment.original_request_id",
+          "refund.amount"
+        ],
+        "constraints": {
+          "order.invoice_number": "Original DOKU Checkout/Card invoice number.",
+          "payment.original_request_id": "Use original Authorize Request-Id when not captured; use Capture Request-Id when the card transaction has already been captured.",
+          "refund.amount": "Numeric amount. Must obey refund.type and original order amount constraints."
+        }
+      },
+      "response": {
+        "http_success_example": 200,
+        "required": [
+          "order.invoice_number",
+          "payment.original_request_id",
+          "refund.amount",
+          "refund.type",
+          "refund.status"
+        ],
+        "optional": [
+          "refund.message",
+          "refund.approval_code"
+        ],
+        "refund_type": {
+          "VOID": "Void before settlement; amount must equal original order amount.",
+          "PARTIAL_REFUND": "Refund less than original amount after settlement.",
+          "FULL_REFUND": "Refund equal to original amount after settlement.",
+          "MANUAL_PARTIAL_REFUND": "Manual refund handled by DOKU Refund Ops.",
+          "MANUAL_FULL_REFUND": "Manual refund handled by DOKU Refund Ops."
+        },
+        "refund_status": [
+          "SUCCESS",
+          "FAILED"
+        ],
+        "error_fields": [
+          "error.code",
+          "error.message",
+          "error.type"
+        ],
+        "error_examples": {
+          "PAYMENT_FAILED": "Example when total refund exceeds the original transaction amount."
+        },
+        "signature": "Verify the DOKU response Signature using the Non-SNAP response-signature contract and exact raw response body."
+      },
+      "lifecycle": {
+        "partial_refunds": true,
+        "multiple_refunds": true,
+        "cumulative_limit": "Total refund amount must not exceed the original transaction amount.",
+        "pre_settlement": "VOID only; refund amount equals original order amount.",
+        "post_settlement": "PARTIAL_REFUND is less than order amount; FULL_REFUND equals order amount.",
+        "manual_refund": "Manual refund is handled by DOKU Refund Ops and may take several days."
+      },
+      "availability": {
+        "cards_aggregator": "Can process void/refund flow.",
+        "cards_direct": "Confirm with the acquiring bank. Online refund may be unavailable; manual refund may be required."
+      },
+      "caveats": [
+        "Choose original_request_id from Authorize or Capture according to transaction state; do not always use the payment creation request ID.",
+        "Partial and multiple refunds are supported until cumulative amount reaches original total.",
+        "Card Direct refund capability depends on acquiring bank and merchant setup."
+      ],
+      "related_sources": [
+        "https://developers.doku.com/get-started-with-doku-api/signature-component/non-snap/signature-component-from-request-header.md",
+        "https://developers.doku.com/get-started-with-doku-api/signature-component/non-snap/signature-componen-from-response-header.md"
+      ]
     },
     {
       "id": "non_snap.card.tokenization",
@@ -1851,5 +1930,5 @@
       "schema_coverage": "discovery_only"
     }
   ],
-  "discovered_operation_count": 56
+  "discovered_operation_count": 55
 }
