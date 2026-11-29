@@ -16,7 +16,8 @@ class InteroperabilityFixtureTests(unittest.TestCase):
 
     def test_fixture_is_explicitly_synthetic(self):
         self.assertIn("synthetic", self.data["evidence"])
-        self.assertIn("not DOKU-issued", self.data["warning"])
+        self.assertIn("synthetic", self.data["warning"])
+        self.assertIn("not_doku_issued", self.data["evidence"])
 
     def test_non_snap_hmac_sha256_vector(self):
         item = next(v for v in self.data["vectors"] if v["protocol"] == "non_snap_hmac_sha256")
