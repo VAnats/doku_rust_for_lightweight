@@ -93,6 +93,42 @@ class KnowledgeBaseTests(unittest.TestCase):
             self.assertIn('"03": "Pending"', packed)
             self.assertNotIn("checkout.create_payment", packed)
 
+    def test_non_snap_check_status_context_is_scoped(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = str(Path(temp) / "non-snap-status.md")
+            result = self.run_tool(
+                "--task", "non_snap.check_status", "--for-code", "--output", output
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            packed = Path(output).read_text(encoding="utf-8")
+            self.assertIn("/orders/v1/status/{order.invoice_number_or_request_id}", packed)
+            self.assertIn("Non-SNAP", packed)
+            self.assertNotIn("/orders/v1.0/debit/status", packed)
+
+    def test_kirimdoku_status_context_keeps_schema_blocked(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = str(Path(temp) / "kirimdoku-status.md")
+            result = self.run_tool(
+                "--task", "payout.kirim_doku.check_status", "--output", output
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            packed = Path(output).read_text(encoding="utf-8")
+            self.assertIn("/snap/v1.1/qr/qr-mpm-status", packed)
+            self.assertIn("SRC-006", packed)
+            self.assertIn("NEEDS_CONFIRMATION", packed)
+
+    def test_kirimdoku_unpaid_notification_route_is_scoped(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = str(Path(temp) / "unpaid-notification.md")
+            result = self.run_tool(
+                "--task", "payout.kirim_doku.unpaid_notification", "--output", output
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            packed = Path(output).read_text(encoding="utf-8")
+            self.assertIn("Kirim DOKU Unpaid Notification", packed)
+            self.assertIn("transactionStatus", packed)
+            self.assertNotIn("Kirim DOKU Refund Notification", packed)
+
     def test_list_tasks(self):
         result = self.run_tool("--list")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
