@@ -27,6 +27,9 @@ jobs:
       - name: Snapshot official DOKU indexes and compute delta
         run: python tools/sync_sources.py
 
+      - name: Validate knowledge base after sync
+        run: python tools/audit_kb.py
+
       - name: Open or update source-sync pull request
         uses: peter-evans/create-pull-request@v7
         with:
