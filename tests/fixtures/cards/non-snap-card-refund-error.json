@@ -1,0 +1,35 @@
+{
+  "_evidence": {
+    "classification": "synthetic_schema_fixture_based_on_official_documentation",
+    "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/refund.md",
+    "note": "Synthetic values only; error code example reflects public docs and is not an actual DOKU response."
+  },
+  "request": {
+    "order": {
+      "invoice_number": "INV-CARD-REFUND-FIXTURE-002"
+    },
+    "payment": {
+      "original_request_id": "authorize-or-capture-request-fixture-002"
+    },
+    "refund": {
+      "amount": 150000
+    }
+  },
+  "response": {
+    "error": {
+      "code": "PAYMENT_FAILED",
+      "message": "Requested total refund exceeds original transaction amount",
+      "type": "BUSINESS_ERROR"
+    }
+  },
+  "assertions": {
+    "required_error_fields": [
+      "error.code",
+      "error.message",
+      "error.type"
+    ],
+    "known_error_examples": [
+      "PAYMENT_FAILED"
+    ]
+  }
+}
