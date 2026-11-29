@@ -8,6 +8,20 @@ The SNAP Check Status guide warns to call Check Status after 60 seconds after pa
 
 A payment-create timeout is ambiguous. Do not create a new payment or blindly retry a financial request because the client timed out. Reconcile using the original merchant reference, provider reference, notification inbox and the supported Check Status API. Preserve all identifiers from the original request.
 
+## Non-SNAP (Checkout and Direct API channels)
+
+- Method: `GET`
+- Path: `/orders/v1/status/{order.invoice_number_or_request_id}`
+- Host: Sandbox `https://api-sandbox.doku.com`; production `https://api.doku.com`
+- Identifier: the `order.invoice_number` or original `Request-Id` used when creating the payment.
+- Protocol: Non-SNAP HMAC-SHA256. GET requests do not include a Digest. Sign Client-Id, Request-Id, Request-Timestamp and the exact Request-Target, one component per line.
+- Timestamp: the Non-SNAP Check Status page specifies UTC ISO 8601 UTC+0.
+- No request body is documented.
+
+The guide's channel-level status mapping contains `PENDING`, `SUCCESS`, `FAILED`, `EXPIRED`, `REFUNDED`, `TIMEOUT` and `REDIRECT`. Applicability and finality differ by channel. In particular, the table does not mark `FAILED` as final and says the meaning/action is channel-specific. Do not collapse these values into a universal state machine.
+
+The response is similar to HTTP Notification and may omit fields in certain status cases. The official page includes separate provider examples; model the relevant channel, not a single strict response schema.
+
 ## SNAP Virtual Account
 
 - Method: `POST`
@@ -47,6 +61,21 @@ The response body is described as similar to the notification. The page warns th
 
 Keep payment state separate from refund state. A Check Status HTTP 200 or API-level successful response means the query was processed; it does not itself mean the underlying payment succeeded. Evaluate the transaction status field.
 
-## Official source
+## Kirim DOKU bank transfer status
 
-https://developers.doku.com/get-started-with-doku-api/check-status-api/snap.md
+- Method: `POST`
+- Path: `/snap/v1.1/qr/qr-mpm-status`
+- Host: Sandbox `https://api-sandbox.doku.com`; production `https://api.doku.com`
+- Protocol: SNAP symmetric HMAC-SHA512 with the access token.
+- Headers: `X-EXTERNAL-ID`, `X-PARTNER-ID`, `X-SIGNATURE`, `X-TIMESTAMP`, `CHANNEL-ID`.
+- Visible request fields: `originalPartnerReferenceNo` (required), `originalReferenceNo` (optional), `originalExternalId` (optional), `serviceCode` (required).
+- Response status values: `00` Success, `03` Pending, `04` Refunded, `06` Failed.
+
+**Blocked:** the published OpenAPI required array also lists `beneficiaryAccountNumber` and `beneficiaryBankCode`, but those properties are missing from the visible request schema. Keep `payout.kirim_doku.check_status` at `NEEDS_CONFIRMATION` until DOKU confirms the body shape. See SRC-006.
+
+## Official sources
+
+- Non-SNAP Check Status: https://developers.doku.com/get-started-with-doku-api/check-status-api/non-snap.md
+- SNAP Check Status: https://developers.doku.com/get-started-with-doku-api/check-status-api/snap.md
+- Kirim DOKU Check Status: https://developers.doku.com/payout/kirim-doku/check-status.md
+- Non-SNAP GET signing: https://developers.doku.com/get-started-with-doku-api/signature-component/non-snap/signature-from-api-get-method.md
