@@ -70,11 +70,12 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/products/snap-qris.md"
+        "docs/ai/quickrefs/snap-qris.md"
       ],
       "optional_docs": [
         "docs/workflows/qris.md",
-        "docs/ai/payment-lifecycle.md"
+        "docs/ai/payment-lifecycle.md",
+        "docs/products/snap-qris.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -90,11 +91,12 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/products/snap-qris.md"
+        "docs/ai/quickrefs/snap-qris.md"
       ],
       "optional_docs": [
         "docs/workflows/qris.md",
-        "docs/ai/payment-lifecycle.md"
+        "docs/ai/payment-lifecycle.md",
+        "docs/products/snap-qris.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -110,11 +112,12 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/products/snap-qris.md",
+        "docs/ai/quickrefs/snap-qris.md",
         "docs/products/refund-payout-settlement.md"
       ],
       "optional_docs": [
-        "docs/workflows/refund-payout.md"
+        "docs/workflows/refund-payout.md",
+        "docs/products/snap-qris.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -130,10 +133,11 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/products/snap-qris.md"
+        "docs/ai/quickrefs/snap-qris.md"
       ],
       "optional_docs": [
-        "docs/workflows/qris.md"
+        "docs/workflows/qris.md",
+        "docs/products/snap-qris.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -149,11 +153,12 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/products/snap-qris.md",
+        "docs/ai/quickrefs/snap-qris.md",
         "docs/ai/source-inconsistencies.md"
       ],
       "optional_docs": [
-        "docs/workflows/qris.md"
+        "docs/workflows/qris.md",
+        "docs/products/snap-qris.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -169,10 +174,11 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/products/snap-qris.md"
+        "docs/ai/quickrefs/snap-qris.md"
       ],
       "optional_docs": [
-        "docs/workflows/qris.md"
+        "docs/workflows/qris.md",
+        "docs/products/snap-qris.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -188,11 +194,12 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/products/snap-virtual-account.md"
+        "docs/ai/quickrefs/snap-virtual-account.md"
       ],
       "optional_docs": [
         "docs/workflows/virtual-account.md",
-        "docs/ai/field-glossary.md"
+        "docs/ai/field-glossary.md",
+        "docs/products/snap-virtual-account.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -211,11 +218,12 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/products/snap-virtual-account.md"
+        "docs/ai/quickrefs/snap-virtual-account.md"
       ],
       "optional_docs": [
         "docs/workflows/virtual-account.md",
-        "docs/ai/field-glossary.md"
+        "docs/ai/field-glossary.md",
+        "docs/products/snap-virtual-account.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -231,10 +239,11 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/products/snap-wallet-debit.md"
+        "docs/ai/quickrefs/snap-wallet.md"
       ],
       "optional_docs": [
-        "docs/workflows/wallet-debit.md"
+        "docs/workflows/wallet-debit.md",
+        "docs/products/snap-wallet-debit.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -254,11 +263,12 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/products/snap-wallet-debit.md"
+        "docs/ai/quickrefs/snap-wallet.md"
       ],
       "optional_docs": [
         "docs/workflows/wallet-debit.md",
-        "docs/ai/payment-lifecycle.md"
+        "docs/ai/payment-lifecycle.md",
+        "docs/products/snap-wallet-debit.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -278,11 +288,12 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/products/snap-wallet-debit.md",
+        "docs/ai/quickrefs/snap-wallet.md",
         "docs/ai/source-inconsistencies.md"
       ],
       "optional_docs": [
-        "docs/workflows/wallet-debit.md"
+        "docs/workflows/wallet-debit.md",
+        "docs/products/snap-wallet-debit.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -298,11 +309,12 @@
         "non_snap"
       ],
       "required_docs": [
-        "docs/products/non-snap-alfa-o2o.md"
+        "docs/ai/quickrefs/non-snap-alfa-o2o.md"
       ],
       "optional_docs": [
         "docs/workflows/convenience-store.md",
-        "docs/ai/webhook-playbook.md"
+        "docs/ai/webhook-playbook.md",
+        "docs/products/non-snap-alfa-o2o.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -318,11 +330,12 @@
         "non_snap"
       ],
       "required_docs": [
-        "docs/products/non-snap-alfa-o2o.md"
+        "docs/ai/quickrefs/non-snap-alfa-o2o.md"
       ],
       "optional_docs": [
         "docs/workflows/convenience-store.md",
-        "docs/ai/webhook-playbook.md"
+        "docs/ai/webhook-playbook.md",
+        "docs/products/non-snap-alfa-o2o.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -338,11 +351,12 @@
         "non_snap"
       ],
       "required_docs": [
-        "docs/products/non-snap-alfa-o2o.md",
+        "docs/ai/quickrefs/non-snap-alfa-o2o.md",
         "docs/ai/webhook-playbook.md"
       ],
       "optional_docs": [
-        "docs/workflows/convenience-store.md"
+        "docs/workflows/convenience-store.md",
+        "docs/products/non-snap-alfa-o2o.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -359,10 +373,11 @@
         "non_snap"
       ],
       "required_docs": [
-        "docs/products/non-snap-alfa-o2o.md"
+        "docs/ai/quickrefs/non-snap-alfa-o2o.md"
       ],
       "optional_docs": [
-        "docs/workflows/convenience-store.md"
+        "docs/workflows/convenience-store.md",
+        "docs/products/non-snap-alfa-o2o.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
