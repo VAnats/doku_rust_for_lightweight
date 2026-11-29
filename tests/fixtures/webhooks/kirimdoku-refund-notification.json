@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "evidence": "official_documentation_example_shape_sanitized",
+  "source_url": "https://developers.doku.com/payout/kirim-doku/refund-notification.md",
+  "note": "Payload values are synthetic/redacted. This fixture validates the documented shape only; signature is not included and Sandbox delivery has not been tested.",
+  "headers": {
+    "requestId": "fixture-request-002",
+    "agentKey": "fixture-agent",
+    "signature": "REDACTED",
+    "Content-Type": "application/json"
+  },
+  "payload": {
+    "transactionId": "DKTEST000002",
+    "activityCode": "200",
+    "message": "Transaction is Refunded",
+    "processDate": "2026-11-29T10:05:00"
+  },
+  "acknowledgement": {
+    "status": true,
+    "transactionId": "DKTEST000002",
+    "responseCode": "00",
+    "responseMessage": "Successfully processed"
+  },
+  "duplicate_acknowledgement": {
+    "status": true,
+    "transactionId": "DKTEST000002",
+    "responseCode": "01",
+    "responseMessage": "Already processed"
+  },
+  "assertions": {
+    "required_payload_fields": [
+      "transactionId",
+      "activityCode",
+      "message",
+      "processDate"
+    ],
+    "responseCode_semantics": {
+      "00": "processed",
+      "01": "duplicate"
+    }
+  }
+}
