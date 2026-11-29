@@ -395,11 +395,13 @@
       ],
       "required_docs": [
         "docs/ai/webhook-playbook.md",
-        "docs/ai/payment-lifecycle.md"
+        "docs/ai/payment-lifecycle.md",
+        "docs/workflows/notification-lifecycle.md"
       ],
       "optional_docs": [
         "docs/notifications.md",
-        "docs/ai/production-safety.md"
+        "docs/ai/production-safety.md",
+        "docs/ai/interoperability-test-plan.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -421,7 +423,8 @@
       ],
       "optional_docs": [
         "docs/workflows/refund-payout.md",
-        "docs/ai/production-safety.md"
+        "docs/ai/production-safety.md",
+        "docs/ai/response-code-register.md"
       ]
     },
     "payout.kirim_doku": {
@@ -438,7 +441,8 @@
       ],
       "optional_docs": [
         "docs/workflows/refund-payout.md",
-        "docs/ai/production-safety.md"
+        "docs/ai/production-safety.md",
+        "docs/ai/response-code-register.md"
       ]
     },
     "billing.flexibill": {
@@ -706,6 +710,48 @@
       ],
       "optional_docs": [
         "docs/ai/production-safety.md"
+      ]
+    },
+    "snap.va.check_status": {
+      "description": "Reconcile the status of a SNAP Virtual Account payment.",
+      "operation_ids": [
+        "snap.va.check_status"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/workflows/check-status.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/notification-lifecycle.md",
+        "docs/ai/response-code-register.md",
+        "docs/ai/operation-extraction-standard.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
+      ]
+    },
+    "snap.direct_debit.check_status": {
+      "description": "Reconcile a SNAP Direct Debit or E-Wallet transaction.",
+      "operation_ids": [
+        "snap.debit.check_status"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/workflows/check-status.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/notification-lifecycle.md",
+        "docs/ai/response-code-register.md",
+        "docs/ai/operation-extraction-standard.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
       ]
     }
   }
