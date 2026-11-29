@@ -8,7 +8,7 @@ This repository is a documentation and reference corpus, not an SDK. Coverage is
 
 - \`catalog/operations.json\`: 90 operation/provider records.
 - \`catalog/protocols.json\`: 5 shared auth/signature protocol records.
-- \`catalog/context-routing.json\`: 45 task-specific retrieval routes.
+- \`catalog/context-routing.json\`: 46 task-specific retrieval routes.
 - \`tools/build_context.py\`: context-pack generator.
 - \`tools/audit_kb.py\`: local integrity and route validation.
 
@@ -24,6 +24,7 @@ Current operation status distribution is calculated from the JSON catalogue. Cur
 - SNAP QRIS Generate, Query, Refund, Decode, Payment and Cancel/Expire. Payment body is NEEDS_CONFIRMATION due to a published OpenAPI mismatch.
 - SNAP VA Create path/service code shared by seven inspected bank guides.
 - Non-SNAP Check Status GET by invoice number/Request-Id.
+- Non-SNAP Card Refund/Void with original Authorize/Capture Request-Id, refund type and cumulative refund constraints.
 - SNAP Check Status for Virtual Account and shared Direct Debit/E-Wallet paths; response schemas remain partial due to provider/status variants.
 - Kirim DOKU Check Status method/path/response extracted, request blocked due to an OpenAPI required-list/property mismatch.
 - Kirim DOKU Unpaid Notification and Refund Notification callbacks: partial body/acknowledgement schema, idempotent response codes; signature algorithm/direction still needs DOKU confirmation.
