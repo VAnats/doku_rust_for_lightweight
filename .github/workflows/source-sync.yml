@@ -40,4 +40,3 @@ jobs:
 
             Review newly added, removed or changed links in docs/ai/source-sync-report.md.
             This automation does not modify endpoint contracts or promote extraction statuses.
-          labels: documentation
