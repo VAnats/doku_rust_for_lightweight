@@ -20,9 +20,9 @@ class KirimDokuWebhookFixtureTests(unittest.TestCase):
     def test_unpaid_notification_fixture(self):
         item = self.load("kirimdoku-unpaid-notification.json")
         self.assert_fixture(item, item["assertions"]["required_payload_fields"])
-        self.assertEqual(
-            set(item["payload"]["transactionStatus"]),
-            {"5", "0"} if item["payload"]["transactionStatus"] == "50" else set(item["payload"]["transactionStatus"]),
+        self.assertIn(
+            item["payload"]["transactionStatus"],
+            item["assertions"]["transactionStatus_enum"],
         )
         self.assertEqual(set(item["assertions"]["transactionStatus_enum"]), {"50", "35", "20", "40"})
 
