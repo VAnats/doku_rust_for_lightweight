@@ -12,7 +12,7 @@ This repository is a documentation and reference corpus, not an SDK. Coverage is
 - \`tools/build_context.py\`: context-pack generator.
 - \`tools/audit_kb.py\`: local integrity and route validation.
 
-Current operation status distribution is calculated from the JSON catalogue. Current status distribution: 22 SPEC_EXTRACTED, 5 NEEDS_CONFIRMATION and 57 DISCOVERED. All extracted records currently remain partial; no operation is marked as a complete end-to-end specification. Use the catalogue itself for exact counts rather than copying totals into prompts.
+Current operation status distribution is calculated from the JSON catalogue. Current status distribution: 24 SPEC_EXTRACTED, 5 NEEDS_CONFIRMATION and 57 DISCOVERED. All extracted records currently remain partial; no operation is marked as a complete end-to-end specification. Use the catalogue itself for exact counts rather than copying totals into prompts.
 
 ## Extracted contracts
 
@@ -22,6 +22,7 @@ Current operation status distribution is calculated from the JSON catalogue. Cur
 - DOKU Checkout create payment.
 - SNAP QRIS Generate, Query, Refund, Decode, Payment and Cancel/Expire. Payment body is NEEDS_CONFIRMATION due to a published OpenAPI mismatch.
 - SNAP VA Create path/service code shared by seven inspected bank guides.
+- SNAP Check Status for Virtual Account and shared Direct Debit/E-Wallet paths; response schemas remain partial due to provider/status variants.
 - BCA VA Direct Inquiry, Delete and Update operations.
 - DANA one-time payment; OVO binding/balance/payment/refund/unbinding; Allo Bank binding/balance/payment/refund/unbinding. Allo unbinding path is NEEDS_CONFIRMATION.
 - Alfa O2O DGPC, MGPC, DIPC and PATCH update/cancel. DGPC/MGPC reusable_status wire type is NEEDS_CONFIRMATION.
@@ -64,4 +65,14 @@ Evidence status and schema completeness are separate dimensions. `SPEC_EXTRACTED
 
 ## Extraction backlog
 
-Prioritize provider-specific OpenAPI schemas, Check Status, callback payloads and response codes; then Refund Service, Kirim DOKU, Card, Paylater, Partner, FlexiBill, Wallet and settlement. Update operation JSON, product guide, routing, source audit and tests in the same change.
+Prioritize provider-specific OpenAPI schemas, deeper callback payloads, cancel/refund lifecycle and response codes; then Refund Service, Kirim DOKU, Card, Paylater, Partner, FlexiBill, Wallet and settlement. Update operation JSON, product guide, routing, source audit and tests in the same change.
+
+
+## New extraction controls (2026-11-29)
+
+- `docs/ai/operation-extraction-standard.md` defines the minimum contract evidence required before any record can be marked full.
+- `docs/workflows/notification-lifecycle.md` captures notification acknowledgement, retry schedule, authenticity, idempotency and Checkout-specific failure semantics.
+- `docs/workflows/check-status.md` records the extracted SNAP VA and Direct Debit/E-Wallet Check Status contracts.
+- `docs/ai/response-code-register.md` captures product-scoped error handling rules.
+- `docs/ai/interoperability-test-plan.md` separates local synthetic vectors, official examples and actual merchant Sandbox evidence.
+- `tools/sync_sources.py` and the weekly source-sync workflow snapshot the two official llms indexes and open a review PR when links change.
