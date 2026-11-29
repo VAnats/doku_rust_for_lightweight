@@ -65,7 +65,7 @@ This repository is a documentation/code-reference corpus for AI-assisted Rust de
 | PayChat | DISCOVERED; distinguish product workflow from REST API |
 | Embedded Wallet / Sub Account | DISCOVERED; API and version-specific details need extraction |
 | Settlement APIs | DISCOVERED; operation details need extraction |
-| DOKU MCP Server | DOCUMENTED at integration-boundary level; exact tools/auth must be read from current guide |
+| DOKU MCP Server | DOCUMENTED at integration-boundary level; exact tools/auth must be read from current guide. Maintainer Sandbox observation: 32 channels / 7 categories on 2026-11-29; account-specific snapshot only |
 
 ## Dashboard / no-integration products
 

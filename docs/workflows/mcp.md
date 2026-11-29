@@ -15,3 +15,8 @@ MCP authentication is separate from REST API signing. Do not reuse MCP API-key c
 Official sources:
 - https://developers.doku.com/accept-payments/doku-mcp-server.md
 - https://docs.doku.com/accept-payments/integration-tools/doku-mcp-server.md
+
+
+## Observed Sandbox result
+
+A Sandbox merchant session on 2026-11-29 returned 32 payment channels in 7 categories after MCP authentication succeeded. This is a dated account-level observation, not a static catalogue. Query live tools at runtime; do not generate hard-coded assumptions from this count.
