@@ -720,9 +720,10 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/workflows/check-status.md"
+        "docs/ai/quickrefs/snap-va-check-status.md"
       ],
       "optional_docs": [
+        "docs/workflows/check-status.md",
         "docs/workflows/notification-lifecycle.md",
         "docs/ai/response-code-register.md",
         "docs/ai/operation-extraction-standard.md"
@@ -741,9 +742,10 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/workflows/check-status.md"
+        "docs/ai/quickrefs/snap-direct-debit-check-status.md"
       ],
       "optional_docs": [
+        "docs/workflows/check-status.md",
         "docs/workflows/notification-lifecycle.md",
         "docs/ai/response-code-register.md",
         "docs/ai/operation-extraction-standard.md"
@@ -762,9 +764,10 @@
         "non_snap"
       ],
       "required_docs": [
-        "docs/workflows/check-status.md"
+        "docs/ai/quickrefs/non-snap-check-status.md"
       ],
       "optional_docs": [
+        "docs/workflows/check-status.md",
         "docs/workflows/notification-lifecycle.md",
         "docs/ai/response-code-register.md"
       ],
@@ -782,10 +785,10 @@
         "snap_symmetric"
       ],
       "required_docs": [
-        "docs/workflows/check-status.md",
-        "docs/ai/source-inconsistencies.md"
+        "docs/ai/quickrefs/kirimdoku-check-status.md"
       ],
       "optional_docs": [
+        "docs/workflows/check-status.md",
         "docs/ai/response-code-register.md",
         "docs/ai/operation-extraction-standard.md"
       ],
@@ -801,9 +804,10 @@
       ],
       "protocol_ids": [],
       "required_docs": [
-        "docs/workflows/notification-lifecycle.md"
+        "docs/ai/quickrefs/kirimdoku-unpaid-notification.md"
       ],
       "optional_docs": [
+        "docs/workflows/notification-lifecycle.md",
         "docs/workflows/check-status.md",
         "docs/ai/interoperability-test-plan.md",
         "docs/ai/operation-extraction-standard.md"
@@ -820,9 +824,10 @@
       ],
       "protocol_ids": [],
       "required_docs": [
-        "docs/workflows/notification-lifecycle.md"
+        "docs/ai/quickrefs/kirimdoku-refund-notification.md"
       ],
       "optional_docs": [
+        "docs/workflows/notification-lifecycle.md",
         "docs/workflows/check-status.md",
         "docs/ai/interoperability-test-plan.md",
         "docs/ai/operation-extraction-standard.md"
