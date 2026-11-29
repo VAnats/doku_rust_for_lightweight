@@ -79,7 +79,7 @@ class KnowledgeBaseTests(unittest.TestCase):
             packed = Path(output).read_text(encoding="utf-8")
             self.assertIn("/orders/v1.0/transfer-va/status", packed)
             self.assertIn("SNAP Virtual Account", packed)
-            self.assertNotIn("snap.qris.generate", packed)
+            self.assertNotIn("/snap-adapter/b2b/v1.0/qr/qr-mpm-generate", packed)
 
     def test_direct_debit_check_status_context_is_scoped(self):
         with tempfile.TemporaryDirectory() as temp:
