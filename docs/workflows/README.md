@@ -9,6 +9,8 @@
 - [Payment Link](payment-link.md)
 - [Convenience Store / Online-to-Offline](convenience-store.md)
 - [Refund and Payout](refund-payout.md)
+- [Check Status and reconciliation](check-status.md)
+- [Notification lifecycle](notification-lifecycle.md)
 - [Recurring Billing](billing.md)
 - [MCP agent operations](mcp.md)
 
