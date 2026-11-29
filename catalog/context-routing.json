@@ -858,6 +858,28 @@
         "docs/ai/rust-implementation-playbook.md",
         "reference/rust/signatures/non_snap.rs"
       ]
+    },
+    "non_snap.card.refund": {
+      "description": "Issue a DOKU Non-SNAP card refund or void with correct original Authorize/Capture reference.",
+      "operation_ids": [
+        "non_snap.card.refund"
+      ],
+      "protocol_ids": [
+        "non_snap"
+      ],
+      "required_docs": [
+        "docs/ai/quickrefs/non-snap-card-refund.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/non-snap-card-refund.md",
+        "docs/products/non-snap.md",
+        "docs/ai/response-code-register.md",
+        "docs/ai/operation-extraction-standard.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/non_snap.rs"
+      ]
     }
   }
 }
