@@ -103,7 +103,7 @@ class KnowledgeBaseTests(unittest.TestCase):
             packed = Path(output).read_text(encoding="utf-8")
             self.assertIn("/orders/v1/status/{order.invoice_number_or_request_id}", packed)
             self.assertIn("Non-SNAP", packed)
-            self.assertNotIn("/orders/v1.0/debit/status", packed)
+            self.assertNotIn('"id": "snap.debit.check_status"', packed)
 
     def test_kirimdoku_status_context_keeps_schema_blocked(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -127,7 +127,7 @@ class KnowledgeBaseTests(unittest.TestCase):
             packed = Path(output).read_text(encoding="utf-8")
             self.assertIn("Kirim DOKU Unpaid Notification", packed)
             self.assertIn("transactionStatus", packed)
-            self.assertNotIn("Kirim DOKU Refund Notification", packed)
+            self.assertNotIn('"id": "payout.kirim_doku.refund_notification"', packed)
 
     def test_list_tasks(self):
         result = self.run_tool("--list")
