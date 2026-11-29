@@ -6,13 +6,13 @@ This repository is a documentation and reference corpus, not an SDK. Coverage is
 
 ## Canonical catalogue
 
-- \`catalog/operations.json\`: 84 operation/provider records.
+- \`catalog/operations.json\`: 89 operation/provider records.
 - \`catalog/protocols.json\`: 5 shared auth/signature protocol records.
-- \`catalog/context-routing.json\`: 38 task-specific retrieval routes.
+- \`catalog/context-routing.json\`: 44 task-specific retrieval routes.
 - \`tools/build_context.py\`: context-pack generator.
 - \`tools/audit_kb.py\`: local integrity and route validation.
 
-Current operation status distribution is calculated from the JSON catalogue. Current status distribution: 25 SPEC_EXTRACTED, 6 NEEDS_CONFIRMATION and 57 DISCOVERED. All extracted records currently remain partial; no operation is marked as a complete end-to-end specification. Use the catalogue itself for exact counts rather than copying totals into prompts.
+Current operation status distribution is calculated from the JSON catalogue. Current status distribution: 27 SPEC_EXTRACTED, 6 NEEDS_CONFIRMATION and 56 DISCOVERED. All extracted records currently remain partial; no operation is marked as a complete end-to-end specification. Use the catalogue itself for exact counts rather than copying totals into prompts.
 
 ## Extracted contracts
 
@@ -25,6 +25,7 @@ Current operation status distribution is calculated from the JSON catalogue. Cur
 - Non-SNAP Check Status GET by invoice number/Request-Id.
 - SNAP Check Status for Virtual Account and shared Direct Debit/E-Wallet paths; response schemas remain partial due to provider/status variants.
 - Kirim DOKU Check Status method/path/response extracted, request blocked due to an OpenAPI required-list/property mismatch.
+- Kirim DOKU Unpaid Notification and Refund Notification callbacks: partial body/acknowledgement schema, idempotent response codes; signature algorithm/direction still needs DOKU confirmation.
 - BCA VA Direct Inquiry, Delete and Update operations.
 - DANA one-time payment; OVO binding/balance/payment/refund/unbinding; Allo Bank binding/balance/payment/refund/unbinding. Allo unbinding path is NEEDS_CONFIRMATION.
 - Alfa O2O DGPC, MGPC, DIPC and PATCH update/cancel. DGPC/MGPC reusable_status wire type is NEEDS_CONFIRMATION.
@@ -73,7 +74,7 @@ Prioritize provider-specific OpenAPI schemas, deeper callback payloads, cancel/r
 ## New extraction controls (2026-11-29)
 
 - `docs/ai/operation-extraction-standard.md` defines the minimum contract evidence required before any record can be marked full.
-- `docs/workflows/notification-lifecycle.md` captures notification acknowledgement, retry schedule, authenticity, idempotency and Checkout-specific failure semantics.
+- `docs/workflows/notification-lifecycle.md` captures notification acknowledgement, retry schedule, authenticity, idempotency, Checkout-specific failure semantics and Kirim DOKU callback-specific behavior.
 - `docs/workflows/check-status.md` records Non-SNAP Check Status, SNAP VA and Direct Debit/E-Wallet Check Status, plus the blocked Kirim DOKU Check Status request.
 - `docs/ai/response-code-register.md` captures product-scoped error handling rules.
 - `docs/ai/interoperability-test-plan.md` separates local synthetic vectors, official examples and actual merchant Sandbox evidence.
