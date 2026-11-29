@@ -793,6 +793,44 @@
         "docs/ai/rust-implementation-playbook.md",
         "reference/rust/signatures/snap_symmetric.rs"
       ]
+    },
+    "payout.kirim_doku.unpaid_notification": {
+      "description": "Process idempotent Kirim DOKU Unpaid Notification callbacks.",
+      "operation_ids": [
+        "payout.kirim_doku.unpaid_notification"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/workflows/notification-lifecycle.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/check-status.md",
+        "docs/ai/interoperability-test-plan.md",
+        "docs/ai/operation-extraction-standard.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/webhook/handler-pattern.rs"
+      ]
+    },
+    "payout.kirim_doku.refund_notification": {
+      "description": "Process idempotent Kirim DOKU Refund Notification callbacks.",
+      "operation_ids": [
+        "payout.kirim_doku.refund_notification"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/workflows/notification-lifecycle.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/check-status.md",
+        "docs/ai/interoperability-test-plan.md",
+        "docs/ai/operation-extraction-standard.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/webhook/handler-pattern.rs"
+      ]
     }
   }
 }
