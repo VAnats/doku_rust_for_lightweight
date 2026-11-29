@@ -65,7 +65,7 @@ For SNAP transactions, DOKU documents HMAC-SHA512 with the merchant Client Secre
 HTTP_METHOD:ENDPOINT_PATH:ACCESS_TOKEN:LOWERCASE_HEX_SHA256_BODY:TIMESTAMP
 ~~~
 
-The access token is the raw token value (without the Bearer prefix) inside the string-to-sign. Use the same compact request body bytes for signing and for the outgoing request. For requests without a body, follow the empty-body rule specified for that endpoint.
+The access token is the raw token value (without the Bearer prefix) inside the string-to-sign. Use the same compact request body bytes for signing and for the outgoing request. For requests without a body, follow the empty-body rule specified for that endpoint. DOKU SNAP transactional channel examples use the merchant-local timestamp with an explicit UTC+07:00 offset. This crate formats transaction headers and the corresponding signature timestamp as +07:00; the separate B2B token endpoint uses UTC (Z).
 
 The resulting HMAC-SHA512 is Base64-encoded and sent in X-SIGNATURE. Transactional headers commonly include Authorization: Bearer {token}, X-PARTNER-ID, X-EXTERNAL-ID, X-TIMESTAMP, and where required CHANNEL-ID.
 

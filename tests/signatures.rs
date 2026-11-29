@@ -1,6 +1,7 @@
 use doku_rust::signature::{
-    non_snap_string_to_sign, sign_non_snap, sign_snap, snap_body_hash_hex,
-    snap_string_to_sign, verify_non_snap, verify_snap,
+    non_snap_response_string_to_sign, non_snap_string_to_sign, sign_non_snap,
+    sign_snap, snap_body_hash_hex, snap_string_to_sign, verify_non_snap,
+    verify_non_snap_response, verify_snap,
 };
 
 #[test]
@@ -71,5 +72,48 @@ fn snap_signature_can_be_verified() {
     assert!(verify_snap(
         &signature, "test-secret", "POST", "/snap/endpoint", "token",
         br#"{"amount":10000}"#, "2026-01-01T00:00:00Z"
+    ).unwrap());
+}
+
+
+#[test]
+fn non_snap_response_signature_can_be_verified() {
+    let body = br#"{"responseCode":"200"}"#;
+    let digest = doku_rust::signature::sha256_digest_base64(body);
+    let canonical = non_snap_response_string_to_sign(
+        "MCH-TEST",
+        "request-1",
+        "2026-01-01T00:00:00Z",
+        "/checkout/v1/payment",
+        Some(&digest),
+    );
+
+    use base64::{engine::general_purpose::STANDARD, Engine as _};
+    use hmac::{Hmac, Mac};
+    use sha2::Sha256;
+    let mut mac = Hmac::<Sha256>::new_from_slice(b"test-secret").unwrap();
+    mac.update(canonical.as_bytes());
+    let signature = format!(
+        "HMACSHA256={}",
+        STANDARD.encode(mac.finalize().into_bytes())
+    );
+
+    assert!(verify_non_snap_response(
+        &signature,
+        "test-secret",
+        "MCH-TEST",
+        "request-1",
+        "2026-01-01T00:00:00Z",
+        "/checkout/v1/payment",
+        Some(body),
+    ).unwrap());
+    assert!(!verify_non_snap_response(
+        &signature,
+        "wrong-secret",
+        "MCH-TEST",
+        "request-1",
+        "2026-01-01T00:00:00Z",
+        "/checkout/v1/payment",
+        Some(body),
     ).unwrap());
 }

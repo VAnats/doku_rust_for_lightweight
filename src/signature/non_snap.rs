@@ -87,3 +87,58 @@ pub fn verify_non_snap(
     mac.update(canonical.as_bytes());
     Ok(mac.verify_slice(&signature_bytes).is_ok())
 }
+
+
+/// Builds the canonical message used to verify a Non-SNAP API response.
+pub fn non_snap_response_string_to_sign(
+    client_id: &str,
+    request_id: &str,
+    response_timestamp: &str,
+    request_target: &str,
+    digest: Option<&str>,
+) -> String {
+    let mut value = format!(
+        "Client-Id:{client_id}\nRequest-Id:{request_id}\nResponse-Timestamp:{response_timestamp}\nRequest-Target:{request_target}"
+    );
+
+    if let Some(digest) = digest {
+        value.push_str("\nDigest:");
+        value.push_str(digest);
+    }
+
+    value
+}
+
+/// Verifies the Signature response header from DOKU for a Non-SNAP request.
+///
+/// For POST requests, pass the raw response body so its SHA-256 digest is
+/// included. For GET/DELETE responses where DOKU specifies no Digest, pass
+/// None. HMAC verification uses a constant-time comparison.
+pub fn verify_non_snap_response(
+    signature: &str,
+    secret_key: &str,
+    client_id: &str,
+    request_id: &str,
+    response_timestamp: &str,
+    request_target: &str,
+    response_body: Option<&[u8]>,
+) -> Result<bool> {
+    let encoded = signature
+        .strip_prefix("HMACSHA256=")
+        .ok_or(DokuError::InvalidSignature)?;
+    let signature_bytes = STANDARD
+        .decode(encoded)
+        .map_err(|_| DokuError::InvalidSignature)?;
+    let digest = response_body.map(sha256_digest_base64);
+    let canonical = non_snap_response_string_to_sign(
+        client_id,
+        request_id,
+        response_timestamp,
+        request_target,
+        digest.as_deref(),
+    );
+    let mut mac = HmacSha256::new_from_slice(secret_key.as_bytes())
+        .map_err(|error| DokuError::Crypto(error.to_string()))?;
+    mac.update(canonical.as_bytes());
+    Ok(mac.verify_slice(&signature_bytes).is_ok())
+}

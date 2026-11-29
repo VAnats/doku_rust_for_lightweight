@@ -183,8 +183,7 @@ impl DokuClient {
             Some(value) => serde_json::to_vec(value)?,
             None => Vec::new(),
         };
-        let timestamp = chrono::Utc::now()
-            .to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+        let timestamp = snap_timestamp();
         let signature = sign_snap(
             &self.config.secret_key,
             method.as_str(),
@@ -212,6 +211,15 @@ impl DokuClient {
         let response = request.body(body).send().await?;
         decode_response(response).await
     }
+}
+
+fn snap_timestamp() -> String {
+    // SNAP transaction APIs use a merchant-local timestamp with UTC+07:00.
+    let jakarta_offset = chrono::FixedOffset::east_opt(7 * 60 * 60)
+        .expect("UTC+07:00 is a valid fixed offset");
+    chrono::Utc::now()
+        .with_timezone(&jakarta_offset)
+        .to_rfc3339_opts(chrono::SecondsFormat::Secs, false)
 }
 
 fn validate_path(path: &str) -> Result<()> {

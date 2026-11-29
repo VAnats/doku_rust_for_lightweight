@@ -10,6 +10,7 @@
 | Non-SNAP POST digest | Implemented | sha256_digest_base64 |
 | Non-SNAP canonical signature | Implemented | sign_non_snap |
 | Non-SNAP signature verification | Implemented | verify_non_snap |
+| Non-SNAP response signature verification | Implemented | verify_non_snap_response |
 | SNAP B2B access-token RSA signature | Implemented | sign_snap_b2b_token |
 | SNAP B2B token HTTP request | Implemented | snap_get_b2b_token |
 | SNAP transactional HMAC-SHA512 | Implemented | sign_snap |
@@ -52,7 +53,7 @@ Payment Link, Digital Catalog, dashboard QRIS, Customer Static VA, Virtual Termi
 1. The signature code implements formulas currently stated in the linked official pages. DOKU may have product- or merchant-specific variations.
 2. The initial generic SNAP request signs exactly the serialized payload bytes used for the request. Never mutate or re-serialize the body after signing.
 3. The initial webhook helper assumes the documented SNAP symmetric transaction formula. Confirm the exact notification header set for the product before enabling it.
-4. Non-SNAP response-header verification is not yet exposed as a dedicated high-level API.
+4. Non-SNAP response-header verification is available as a cryptographic helper; automatic response-header enforcement in DokuClient is not yet implemented.
 5. Contract tests against DOKU Sandbox are not yet implemented.
 
 ## Roadmap
