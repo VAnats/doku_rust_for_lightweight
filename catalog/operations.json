@@ -605,7 +605,6 @@
         "X-SIGNATURE",
         "X-TIMESTAMP",
         "CHANNEL-ID",
-        "Authorization: Bearer <access token>",
         "Content-Type: application/json"
       ],
       "request": {
@@ -625,7 +624,8 @@
           "originalPartnerReferenceNo": "String max64; original merchant partnerReferenceNo from transfer/remit.",
           "originalReferenceNo": "Optional string max64; original provider referenceNo or sessionId.",
           "originalExternalId": "Optional string max32; original X-EXTERNAL-ID.",
-          "serviceCode": "Required string max2; original transfer transaction service code."
+          "serviceCode": "Required string max2; original transfer transaction service code.",
+          "signature": "The source describes SNAP symmetric HMAC-SHA512 using an access token in the canonical string. The visible OpenAPI header list does not show Authorization; do not add an Authorization header solely by convention."
         },
         "conflict": "The OpenAPI required array includes beneficiaryAccountNumber and beneficiaryBankCode, but the visible postCheckStatusRequest properties excerpt does not define those properties. Confirm the downloadable OpenAPI contract with DOKU before generating a request body."
       },
