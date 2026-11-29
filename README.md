@@ -22,6 +22,9 @@ Use \`--deep\` only when lifecycle/workflow context is needed. Attach \`.ai-cont
 - [Operation records](catalog/operations.json) — canonical operation inventory and evidence.
 - [Protocol records](catalog/protocols.json) — Non-SNAP/SNAP/MCP signing rules.
 - [Coverage](docs/coverage.md) — extracted vs discovery-only scope.
+- [Extraction standard](docs/ai/operation-extraction-standard.md) — definition of a complete operation contract.
+- [Interoperability plan](docs/ai/interoperability-test-plan.md) — local fixtures vs official examples vs Sandbox evidence.
+- [Source synchronization](docs/ai/source-sync.md) — weekly official index snapshots.
 - [Source conflicts](docs/ai/source-inconsistencies.md) — unresolved official documentation discrepancies.
 
 ## Knowledge layers
@@ -41,6 +44,10 @@ Use \`--deep\` only when lifecycle/workflow context is needed. Attach \`.ai-cont
 - DOKU product documentation: https://docs.doku.com/llms.txt
 - Developer docs MCP: https://developers.doku.com/~gitbook/mcp
 - DOKU Docs MCP: https://docs.doku.com/~gitbook/mcp
+
+## Keep official sources synchronized
+
+Run `python tools/sync_sources.py` to compare the official DOKU indexes. The weekly GitHub workflow opens a review PR when an index changes; it never auto-edits endpoint contracts.
 
 ## Validate changes
 
