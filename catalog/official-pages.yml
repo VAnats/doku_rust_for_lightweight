@@ -1,0 +1,13 @@
+checked_on: "2026-11-29"
+authority: "Current upstream llms.txt indexes are authoritative; this file is only a pointer."
+indexes:
+  developer_api: "https://developers.doku.com/llms.txt"
+  product_docs: "https://docs.doku.com/llms.txt"
+agent_access:
+  developer_api_mcp: "https://developers.doku.com/~gitbook/mcp"
+  product_docs_mcp: "https://docs.doku.com/~gitbook/mcp"
+markdown_rule: "Append .md to the exact documentation page URL where supported."
+maintenance:
+  - "Do not mirror the full upstream index here."
+  - "Add exact operation URLs to catalog/operations.json."
+  - "Mark archived pages ARCHIVED; do not mix them with current source records."

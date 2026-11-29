@@ -1,0 +1,8 @@
+---
+description: DOKU integration knowledge rules for Rust coding assistance
+alwaysApply: true
+---
+
+Use `/DOKU_AI.md` as the single entrypoint. Do not preload the repository. Resolve the task with `/catalog/context-routing.json` and use `/tools/build_context.py` to load only selected records and docs.
+
+Never guess a DOKU endpoint path, header, field, code, credential, entitlement or lifecycle behavior. Exact current operation pages are authoritative. Non-SNAP, SNAP token RSA, SNAP symmetric HMAC-SHA512, SNAP asymmetric RSA and MCP auth are distinct. Preserve exact signed bytes and request target; verify webhooks against raw bytes; treat timeouts as ambiguous; redirects are not payment proof. This repository is not a runnable SDK.

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-29",
+  "source_policy": "Operation-specific official documentation wins. These records summarize shared protocol rules; never apply them to a product unless its exact operation page selects the protocol.",
+  "protocols": [
+    {
+      "id": "non_snap",
+      "name": "DOKU Non-SNAP request/response signature",
+      "algorithm": "HMAC-SHA256",
+      "secret": "Merchant Secret Key",
+      "request": {
+        "canonical_components": [
+          "Client-Id",
+          "Request-Id",
+          "Request-Timestamp",
+          "Request-Target",
+          "Digest (POST only)"
+        ],
+        "canonical_format": "Name:Value joined by LF; no trailing LF",
+        "request_target": "Exact path requested at DOKU; for DOKU -> merchant callback, merchant Notification URL or Inquiry URL path",
+        "digest": "POST only: Base64(SHA-256(exact JSON request body bytes))",
+        "output": "HMAC-SHA256(canonical, secret), Base64, prefix HMACSHA256="
+      },
+      "response": {
+        "canonical_components": [
+          "Client-Id",
+          "Request-Id",
+          "Response-Timestamp",
+          "Request-Target",
+          "Digest (POST only)"
+        ],
+        "digest": "POST response only: Base64(SHA-256(exact raw response body bytes))",
+        "output": "Verify response Signature header with HMAC-SHA256 and Secret Key"
+      },
+      "caveats": [
+        "GET uses the separate GET signature contract; do not append POST Digest automatically.",
+        "Retain exact request path and raw request/response bytes until signature validation completes."
+      ],
+      "sources": [
+        "https://developers.doku.com/get-started-with-doku-api/signature-component/non-snap/signature-component-from-request-header.md",
+        "https://developers.doku.com/get-started-with-doku-api/signature-component/non-snap/signature-componen-from-response-header.md",
+        "https://developers.doku.com/get-started-with-doku-api/signature-component/non-snap/signature-from-api-get-method.md"
+      ]
+    },
+    {
+      "id": "snap_b2b_token_rsa",
+      "name": "SNAP B2B access-token signature",
+      "algorithm": "SHA256withRSA (RSA PKCS#1 v1.5)",
+      "secret": "Merchant RSA private key; public key registration with DOKU",
+      "canonical": "client_ID + '|' + X-TIMESTAMP",
+      "endpoint": {
+        "method": "POST",
+        "path": "/authorization/v1/access-token/b2b",
+        "service_code": "73",
+        "request_body": {
+          "grantType": "client_credentials"
+        }
+      },
+      "headers": [
+        "X-SIGNATURE",
+        "X-TIMESTAMP",
+        "X-CLIENT-KEY",
+        "Content-Type: application/json"
+      ],
+      "response": [
+        "accessToken",
+        "tokenType",
+        "expiresIn",
+        "additionalInfo"
+      ],
+      "caveats": [
+        "Token signing formula is different from asymmetric transactional signing.",
+        "The current B2B page prose says UTC ISO8601 UTC+0 but its request sample shows +07:00; treat as unresolved source inconsistency.",
+        "Use token response expiry and merchant-specific token semantics; do not hard-code access token validity."
+      ],
+      "sources": [
+        "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/get-token-api/b2b.md",
+        "https://developers.doku.com/get-started-with-doku-api/signature-component/snap/asymmetric-signature.md"
+      ]
+    },
+    {
+      "id": "snap_symmetric",
+      "name": "SNAP symmetric transactional signature",
+      "algorithm": "HMAC-SHA512",
+      "secret": "DOKU clientSecret / Secret Key as specified by merchant setup",
+      "canonical": "HTTPMethod:EndpointPath:AccessToken:lowercase_hex(SHA256(minified_request_body)):X-TIMESTAMP",
+      "body_hash": "SHA-256 over minified JSON body; lowercase hex",
+      "token_component": "Raw B2B token without 'Bearer '",
+      "output": "Base64(HMAC-SHA512(secret, canonical))",
+      "caveats": [
+        "EndpointPath is the exact request target. For DOKU callbacks it is the configured merchant Notification URL or Inquiry URL path.",
+        "Timestamp format/timezone is operation-specific; several SNAP channel guides specify local time with offset.",
+        "Do not use this formula for SNAP asymmetric transactional mode."
+      ],
+      "sources": [
+        "https://developers.doku.com/get-started-with-doku-api/signature-component/snap/symmetric-signature.md"
+      ]
+    },
+    {
+      "id": "snap_asymmetric",
+      "name": "SNAP asymmetric transactional signature",
+      "algorithm": "SHA256withRSA (RSA PKCS#1 v1.5)",
+      "secret": "Merchant RSA private key, passphrase-protected PKCS#8 PEM per DOKU guide",
+      "canonical": "HTTPMethod:EndpointPath:lowercase_hex(SHA256(minified_request_body)):X-TIMESTAMP",
+      "body_hash": "SHA-256 over minified JSON body; lowercase hex",
+      "token_component": "None",
+      "output": "Base64(RSA-SHA256 signature)",
+      "caveats": [
+        "Do not add the access token to the asymmetric transactional canonical string.",
+        "The SNAP asymmetric guide explicitly distinguishes Get Token formula from Transactional formula.",
+        "Validate PEM encryption format and key registration against current DOKU setup."
+      ],
+      "sources": [
+        "https://developers.doku.com/get-started-with-doku-api/signature-component/snap/asymmetric-signature.md"
+      ]
+    },
+    {
+      "id": "doku_mcp",
+      "name": "DOKU MCP Server authentication",
+      "algorithm": "MCP product-specific API key/header contract",
+      "secret": "DOKU MCP API Key",
+      "canonical": null,
+      "caveats": [
+        "MCP API key is not REST Client ID/Secret Key and is not a SNAP access token.",
+        "Read the current DOKU MCP guide for endpoint, transport, headers, tools and merchant scopes."
+      ],
+      "sources": [
+        "https://developers.doku.com/accept-payments/doku-mcp-server.md",
+        "https://docs.doku.com/accept-payments/integration-tools/doku-mcp-server.md"
+      ]
+    }
+  ]
+}

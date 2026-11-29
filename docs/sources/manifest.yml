@@ -1,0 +1,17 @@
+manifest_version: 2
+checked_on: "2026-11-29"
+authoritative_indexes:
+  - "https://developers.doku.com/llms.txt"
+  - "https://docs.doku.com/llms.txt"
+agent_mcp:
+  - "https://developers.doku.com/~gitbook/mcp"
+  - "https://docs.doku.com/~gitbook/mcp"
+canonical_local_records:
+  operations: "catalog/operations.json"
+  protocols: "catalog/protocols.json"
+  routing: "catalog/context-routing.json"
+source_policy:
+  - "Exact current operation page is authority."
+  - "Do not infer endpoint paths or schemas from product labels or neighboring providers."
+  - "Preserve archived docs as historical references; do not treat them as current."
+  - "Record source inconsistencies and merchant-specific activation separately."

@@ -1,0 +1,6 @@
+# DEPRECATED: kept temporarily for links from older documentation.
+# Canonical machine-readable endpoint inventory:
+canonical_catalogue: "catalog/operations.json"
+protocol_catalogue: "catalog/protocols.json"
+context_router: "catalog/context-routing.json"
+status: "superseded"

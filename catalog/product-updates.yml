@@ -1,0 +1,95 @@
+checked_on: "2026-11-29"
+source: "https://docs.doku.com/llms.txt"
+updates:
+  - id: payment_link.cce
+    effective: "TBC November 2026"
+    title: "Payment Link: Currency Conversion Estimate"
+    source: "https://docs.doku.com/changelog/november-2026/payment-link-currency-conversion-estimate-cce.md"
+  - id: embedded_wallet.auth_capture
+    effective: "TBC November 2026"
+    title: "Embedded Wallet - Auth-Capture Payment"
+    source: "https://docs.doku.com/changelog/november-2026/embedded-wallet-auth-capture-payment.md"
+  - id: shopify.platform_fee
+    effective: "2026-12-01"
+    title: "Shopify Automatic Platform Fee Deduction"
+    source: "https://docs.doku.com/changelog/november-2026/shopify-automatic-platform-fee-deduction.md"
+  - id: shopify.onboarding
+    effective: "2026-10-26"
+    title: "Shopify Onboarding and Integration"
+    source: "https://docs.doku.com/changelog/october-2026/shopify-onboarding-and-integration.md"
+  - id: qris.fees
+    effective: "2026-10-01"
+    title: "QRIS MDR and Processing Fee Updates"
+    source: "https://docs.doku.com/changelog/october-2026/qris-mdr-and-processing-fee-updates.md"
+  - id: doku.antom
+    effective: "2026-09-24"
+    title: "Introducing DOKU by Antom"
+    source: "https://docs.doku.com/changelog/september-2026/introducing-doku-by-antom.md"
+  - id: mobile_checkout_sdk
+    effective: "2026-09-01"
+    title: "Mobile Checkout SDK"
+    source: "https://docs.doku.com/changelog/september-2026/mobile-checkout-sdk.md"
+  - id: sub_account.unified_ledger
+    effective: "2026-09-01"
+    title: "Sub Account V2 - Unified Ledger"
+    source: "https://docs.doku.com/changelog/september-2026/sub-account-v2-unified-ledger.md"
+  - id: payment_link.dcc
+    effective: "2026-08-07"
+    title: "Payment Link: Dynamic Currency Conversion"
+    source: "https://docs.doku.com/changelog/august-2026/payment-link-dynamic-currency-conversion.md"
+  - id: static_va.enhancements
+    effective: "2026-07-16"
+    title: "Customer Static VA Enhancements"
+    source: "https://docs.doku.com/changelog/july-2026/customer-static-va-enhancements.md"
+  - id: va.new_banks
+    effective: "2026-07"
+    title: "New Payment Method: VA Bank BJB and Bank Sinarmas"
+    source: "https://docs.doku.com/changelog/july-2026/new-payment-method-va-bank-bjb-and-bank-sinarmas.md"
+  - id: refund.whatsapp
+    effective: "2026-07"
+    title: "Refund Services - WhatsApp Channel"
+    source: "https://docs.doku.com/changelog/july-2026/refund-services-whatsapp-channel.md"
+  - id: ai.agent_toolkit
+    effective: "2026-07"
+    title: "New Tools - AI Agent Toolkit"
+    source: "https://docs.doku.com/changelog/july-2026/new-tools-ai-agent-toolkit.md"
+  - id: sub_account.collect_route
+    effective: "2026-07"
+    title: "Sub Account V2 - Collect and Route"
+    source: "https://docs.doku.com/changelog/july-2026/sub-account-v2-collect-and-route.md"
+  - id: sub_account.fund_oversight
+    effective: "2026-07"
+    title: "Sub Account V2 - Fund Oversight"
+    source: "https://docs.doku.com/changelog/july-2026/sub-account-v2-fund-oversight.md"
+  - id: sub_account.deposit
+    effective: "2026-07"
+    title: "Sub Account V2 - Deposit System"
+    source: "https://docs.doku.com/changelog/july-2026/sub-account-v2-deposit-system.md"
+  - id: digital_catalog.custom_field
+    effective: "2026-06-26"
+    title: "Digital Catalog - Custom Field per Product"
+    source: "https://docs.doku.com/changelog/june-2026/digital-catalog-custom-field-per-product.md"
+  - id: checkout.last_used
+    effective: "2026-03-31"
+    title: "Checkout - Last Used Payment Method"
+    source: "https://docs.doku.com/changelog/march-2026/checkout-last-used-payment-method.md"
+  - id: checkout.customer_data
+    effective: "2026-03-31"
+    title: "Checkout - Customer Data Collection"
+    source: "https://docs.doku.com/changelog/march-2026/checkout-customer-data-collection.md"
+  - id: qris.crossborder
+    effective: "2026-04-30"
+    title: "QRIS Crossborder - China and South Korea"
+    source: "https://docs.doku.com/changelog/april-2026/qris-crossborder-china-and-south-korea.md"
+  - id: flexibill.v1_1_0
+    effective: "2026-03-13"
+    title: "FlexiBill v1.1.0"
+    source: "https://docs.doku.com/changelog/march-2026/flexibill-v1.1.0.md"
+  - id: flexibill.launch
+    effective: "2026-02-06"
+    title: "New Product: FlexiBill"
+    source: "https://docs.doku.com/changelog/february-2026/new-product-flexibill.md"
+  - id: checkout.ovo_retry
+    effective: "2026-01-29"
+    title: "Checkout Retry Payment for OVO"
+    source: "https://docs.doku.com/changelog/january-2026/checkout-retry-payment-for-ovo.md"

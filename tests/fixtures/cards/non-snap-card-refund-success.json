@@ -1,0 +1,52 @@
+{
+  "_evidence": {
+    "classification": "synthetic_schema_fixture_based_on_official_documentation",
+    "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/refund.md",
+    "note": "Synthetic values only; not a DOKU-issued response and not Sandbox evidence."
+  },
+  "request": {
+    "order": {
+      "invoice_number": "INV-CARD-REFUND-FIXTURE-001"
+    },
+    "payment": {
+      "original_request_id": "authorize-or-capture-request-fixture-001"
+    },
+    "refund": {
+      "amount": 25000
+    }
+  },
+  "response": {
+    "order": {
+      "invoice_number": "INV-CARD-REFUND-FIXTURE-001"
+    },
+    "payment": {
+      "original_request_id": "authorize-or-capture-request-fixture-001"
+    },
+    "refund": {
+      "amount": 25000,
+      "type": "PARTIAL_REFUND",
+      "status": "SUCCESS",
+      "message": "Refund successfully processed",
+      "approval_code": "FIXTURE-APPROVAL"
+    }
+  },
+  "assertions": {
+    "required_request_fields": [
+      "order.invoice_number",
+      "payment.original_request_id",
+      "refund.amount"
+    ],
+    "response_status": [
+      "SUCCESS",
+      "FAILED"
+    ],
+    "refund_types": [
+      "VOID",
+      "PARTIAL_REFUND",
+      "FULL_REFUND",
+      "MANUAL_PARTIAL_REFUND",
+      "MANUAL_FULL_REFUND"
+    ],
+    "cumulative_refund_must_not_exceed_order_amount": true
+  }
+}

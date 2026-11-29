@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "evidence": "synthetic_local_regression_vectors_not_doku_issued_or_sandbox_verified",
+  "warning": "All secrets, access tokens and identifiers are synthetic test values.",
+  "vectors": [
+    {
+      "id": "non_snap_hmac_sha256_synthetic_001",
+      "protocol": "non_snap_hmac_sha256",
+      "secret": "not-a-real-doku-secret",
+      "body_utf8": "{\"order\":{\"invoice_number\":\"INV-FIXTURE-001\"},\"transaction\":{\"status\":\"SUCCESS\"}}",
+      "digest_sha256_base64": "xSlI9ySZBLnBIL7OirhXv9qCEhGh1TkB5OyuwWovVSo=",
+      "canonical_string": "Client-Id:MCH-TEST-001\nRequest-Id:fixture-req-001\nRequest-Timestamp:2026-01-02T03:04:05Z\nRequest-Target:/payments/notifications\nDigest:xSlI9ySZBLnBIL7OirhXv9qCEhGh1TkB5OyuwWovVSo=",
+      "expected_signature_base64": "bGhX83lRovz6SWEJiQybbikftQJLCSWMgIPFo6BAEZE=",
+      "headers": {
+        "Client-Id": "MCH-TEST-001",
+        "Request-Id": "fixture-req-001",
+        "Request-Timestamp": "2026-01-02T03:04:05Z",
+        "Request-Target": "/payments/notifications"
+      }
+    },
+    {
+      "id": "snap_symmetric_hmac_sha512_synthetic_001",
+      "protocol": "snap_symmetric",
+      "secret": "not-a-real-doku-secret",
+      "access_token": "synthetic_access_token",
+      "method": "POST",
+      "path": "/snap-adapter/b2b/v1.0/qr/qr-mpm-generate",
+      "timestamp": "2026-01-02T03:04:05+07:00",
+      "body_utf8": "{\"partnerReferenceNo\":\"FIXTURE-001\",\"amount\":{\"value\":\"1000.00\",\"currency\":\"IDR\"}}",
+      "body_sha256_hex_lower": "ccd7b75d1d8687acd41c33dee24cbc0ac1a30a1aaee688fd59e8bdf0964fa97d",
+      "canonical_string": "POST:/snap-adapter/b2b/v1.0/qr/qr-mpm-generate:synthetic_access_token:ccd7b75d1d8687acd41c33dee24cbc0ac1a30a1aaee688fd59e8bdf0964fa97d:2026-01-02T03:04:05+07:00",
+      "expected_signature_base64": "ajUFQsdQGT5yCj0ItwIzGQFXBk9DQDISmoZOAW6hjUZySCj8o6vTI3BE+MiDA5lpqiPBe+Yb6jvRjgZOY9/69Q=="
+    }
+  ]
+}
