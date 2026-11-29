@@ -31,6 +31,10 @@ Sources:
 
 Card integrations require PCI scope assessment. Prefer hosted or tokenized capture. Never log PAN/CVV.
 
+## Card Refund
+
+The Non-SNAP Card Refund endpoint and lifecycle are extracted in the [Card Refund workflow](../workflows/non-snap-card-refund.md) and [quick reference](../ai/quickrefs/non-snap-card-refund.md). The refund record remains partial because acquirer-specific response variants and enabled merchant capabilities must still be confirmed.
+
 ## E-Wallet
 
 The current Non-SNAP index lists OVO Push Payment and LinkAja:
