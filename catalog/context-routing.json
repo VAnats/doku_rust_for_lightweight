@@ -836,6 +836,28 @@
         "docs/ai/rust-implementation-playbook.md",
         "reference/rust/webhook/handler-pattern.rs"
       ]
+    },
+    "checkout.cancel_order": {
+      "description": "Cancel an eligible unpaid DOKU Checkout order.",
+      "operation_ids": [
+        "checkout.cancel_order"
+      ],
+      "protocol_ids": [
+        "non_snap"
+      ],
+      "required_docs": [
+        "docs/ai/quickrefs/checkout-cancel-order.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/checkout-cancel-order.md",
+        "docs/workflows/check-status.md",
+        "docs/ai/response-code-register.md",
+        "docs/ai/operation-extraction-standard.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/non_snap.rs"
+      ]
     }
   }
 }
