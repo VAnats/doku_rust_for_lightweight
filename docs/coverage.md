@@ -6,20 +6,20 @@ This repository is a documentation and reference corpus, not an SDK. Coverage is
 
 ## Canonical catalogue
 
-- \`catalog/operations.json\`: 89 operation/provider records.
+- \`catalog/operations.json\`: 90 operation/provider records.
 - \`catalog/protocols.json\`: 5 shared auth/signature protocol records.
-- \`catalog/context-routing.json\`: 44 task-specific retrieval routes.
+- \`catalog/context-routing.json\`: 45 task-specific retrieval routes.
 - \`tools/build_context.py\`: context-pack generator.
 - \`tools/audit_kb.py\`: local integrity and route validation.
 
-Current operation status distribution is calculated from the JSON catalogue. Current status distribution: 27 SPEC_EXTRACTED, 6 NEEDS_CONFIRMATION and 56 DISCOVERED. All extracted records currently remain partial; no operation is marked as a complete end-to-end specification. Use the catalogue itself for exact counts rather than copying totals into prompts.
+Current operation status distribution is calculated from the JSON catalogue. Current status distribution: 28 SPEC_EXTRACTED, 6 NEEDS_CONFIRMATION and 56 DISCOVERED. All extracted records currently remain partial; no operation is marked as a complete end-to-end specification. Use the catalogue itself for exact counts rather than copying totals into prompts.
 
 ## Extracted contracts
 
 - Non-SNAP request and response signature canonicalization.
 - SNAP B2B RSA access-token signature; timestamp serialization marked NEEDS_CONFIRMATION because source prose/sample conflict.
 - SNAP symmetric HMAC-SHA512 and SNAP asymmetric RSA transaction signatures.
-- DOKU Checkout create payment.
+- DOKU Checkout create payment and Cancel Order (unpaid VA/QRIS, merchant opt-in).
 - SNAP QRIS Generate, Query, Refund, Decode, Payment and Cancel/Expire. Payment body is NEEDS_CONFIRMATION due to a published OpenAPI mismatch.
 - SNAP VA Create path/service code shared by seven inspected bank guides.
 - Non-SNAP Check Status GET by invoice number/Request-Id.
@@ -76,6 +76,7 @@ Prioritize provider-specific OpenAPI schemas, deeper callback payloads, cancel/r
 - `docs/ai/operation-extraction-standard.md` defines the minimum contract evidence required before any record can be marked full.
 - `docs/workflows/notification-lifecycle.md` captures notification acknowledgement, retry schedule, authenticity, idempotency, Checkout-specific failure semantics and Kirim DOKU callback-specific behavior.
 - `docs/workflows/check-status.md` records Non-SNAP Check Status, SNAP VA and Direct Debit/E-Wallet Check Status, plus the blocked Kirim DOKU Check Status request.
+- `docs/workflows/checkout-cancel-order.md` documents Checkout cancellation eligibility, activation and the incomplete response contract.
 - `docs/ai/response-code-register.md` captures product-scoped error handling rules.
 - `docs/ai/interoperability-test-plan.md` separates local synthetic vectors, official examples and actual merchant Sandbox evidence.
 - `tools/sync_sources.py` and the weekly source-sync workflow snapshot the two official llms indexes and open a review PR when links change.
