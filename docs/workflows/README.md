@@ -10,6 +10,7 @@
 - [Convenience Store / Online-to-Offline](convenience-store.md)
 - [Refund and Payout](refund-payout.md)
 - [Checkout Cancel Order](checkout-cancel-order.md)
+- [Non-SNAP Card Refund](non-snap-card-refund.md)
 - [Check Status and reconciliation](check-status.md)
 - [Notification lifecycle](notification-lifecycle.md)
 - [Recurring Billing](billing.md)
