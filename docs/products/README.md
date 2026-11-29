@@ -7,6 +7,7 @@ These guides map product families to official pages and to engineering details a
 - [SNAP QRIS](snap-qris.md)
 - [SNAP E-Wallet and Direct Debit](snap-wallet-debit.md)
 - [Non-SNAP channels](non-snap.md)
+- [Alfa O2O / Convenience Store API](non-snap-alfa-o2o.md)
 - [Convenience Store / Online-to-Offline](non-snap.md#convenience-store--online-to-offline)
 - [Refund, Payout and Settlement](refund-payout-settlement.md)
 - [Billing, FlexiBill and PayChat](billing-flexibill-paychat.md)

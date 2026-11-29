@@ -1,6 +1,9 @@
-# Machine-readable catalogues
+# Canonical catalogues
 
-- endpoints.yml: operations, known paths, protocols, headers, known schema fields, evidence status and official sources.
-- official-pages.yml: machine-readable source URL manifest.
+- \`operations.json\`: canonical DOKU operation/provider catalogue with evidence status, paths, protocol references, selected request/response facts and official URLs.
+- \`protocols.json\`: canonical common authentication and signature families.
+- \`context-routing.json\`: task ID to minimal files, operations and protocols required for context packs.
+- \`product-updates.yml\`: dated product-change watchlist.
+- \`official-pages.yml\`: upstream source-index locations and discovery policy.
 
-These files are AI-facing inventories, not DOKU-issued OpenAPI specifications. Do not feed endpoints.yml directly to an HTTP client or code generator as though all fields were complete. Use the per-operation official source as authority.
+\`endpoints.yml\` is deprecated and retained only as a migration pointer. Never use it for code generation.

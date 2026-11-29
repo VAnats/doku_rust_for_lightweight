@@ -1,0 +1,1254 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-29",
+  "status_legend": {
+    "DISCOVERED": "Official page is indexed but operation contract has not been extracted.",
+    "DOCUMENTED": "Product behavior is summarized, schema/path may remain incomplete.",
+    "SPEC_EXTRACTED": "Method/path and the listed protocol/fields have been transcribed from the cited page.",
+    "NEEDS_CONFIRMATION": "The cited official page is internally inconsistent or does not fully establish the contract."
+  },
+  "operations": [
+    {
+      "id": "checkout.create_payment",
+      "product": "DOKU Checkout",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/checkout/v1/payment",
+      "host": {
+        "sandbox": "https://api-sandbox.doku.com",
+        "production": "https://api.doku.com"
+      },
+      "protocol": "non_snap",
+      "source": "https://developers.doku.com/accept-payments/doku-checkout/integration-guide/backend-integration.md",
+      "request": {
+        "required": [
+          "order.amount",
+          "order.invoice_number"
+        ],
+        "optional": [
+          "payment.payment_due_date"
+        ],
+        "constraints": {
+          "order.amount": "IDR numeric integer without decimal; max length 12",
+          "order.invoice_number": "String max 64; some card acquirers max 30; KKI disallows symbols",
+          "payment.payment_due_date": "Optional numeric minutes; default 60"
+        }
+      },
+      "response": {
+        "important": [
+          "payment.url"
+        ],
+        "note": "Persist payment URL and provider references; do not treat redirect completion as proof of payment."
+      },
+      "next": [
+        "Checkout notification",
+        "Checkout Check Status",
+        "Cancel Order API"
+      ],
+      "related_sources": [
+        "https://developers.doku.com/accept-payments/doku-checkout/integration-guide/frontend-integration.md",
+        "https://developers.doku.com/accept-payments/doku-checkout/order-and-notification-handling.md",
+        "https://developers.doku.com/accept-payments/doku-checkout/order-and-notification-handling/cancel-order-api.md"
+      ]
+    },
+    {
+      "id": "snap.b2b_token",
+      "product": "SNAP",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/authorization/v1/access-token/b2b",
+      "service_code": "73",
+      "protocol": "snap_b2b_token_rsa",
+      "host": {
+        "sandbox": "https://api-sandbox.doku.com",
+        "production": "https://api.doku.com"
+      },
+      "request": {
+        "required": [
+          "grantType"
+        ],
+        "example": {
+          "grantType": "client_credentials"
+        }
+      },
+      "headers": [
+        "X-SIGNATURE",
+        "X-TIMESTAMP",
+        "X-CLIENT-KEY",
+        "Content-Type: application/json"
+      ],
+      "response": {
+        "fields": [
+          "responseCode",
+          "responseMessage",
+          "accessToken",
+          "tokenType",
+          "expiresIn",
+          "additionalInfo"
+        ]
+      },
+      "caveats": [
+        "Timestamp has documented prose/sample inconsistency; see source-inconsistencies.md."
+      ],
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/get-token-api/b2b.md"
+    },
+    {
+      "id": "snap.qris.generate",
+      "product": "SNAP QRIS",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/snap-adapter/b2b/v1.0/qr/qr-mpm-generate",
+      "protocol": "snap_symmetric",
+      "headers": [
+        "X-PARTNER-ID",
+        "X-EXTERNAL-ID",
+        "X-TIMESTAMP",
+        "X-SIGNATURE",
+        "Authorization: Bearer <B2B token>",
+        "CHANNEL-ID: H2H"
+      ],
+      "request": {
+        "required": [
+          "partnerReferenceNo",
+          "amount.value",
+          "amount.currency",
+          "merchantId",
+          "terminalId",
+          "additionalInfo.postalCode",
+          "additionalInfo.feeType"
+        ],
+        "constraints": {
+          "partnerReferenceNo": "String max64",
+          "amount.value": "String matching ^\\d{1,16}\\.00$; IDR example uses .00",
+          "merchantId": "DOKU-issued credential mall ID after QRIS registration approval; max64",
+          "terminalId": "Alphanumeric length 3-16",
+          "additionalInfo.postalCode": "Numeric string max5",
+          "additionalInfo.feeType": "Enum 1 = No Tips",
+          "validityPeriod": "Optional ISO 8601 expiry; source says default 30 days if omitted"
+        }
+      },
+      "response": {
+        "important": [
+          "responseCode",
+          "responseMessage",
+          "referenceNo",
+          "partnerReferenceNo",
+          "qrContent",
+          "terminalId",
+          "additionalInfo"
+        ]
+      },
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md",
+      "related_sources": [
+        "https://sandbox.doku.com/qris-simulator/"
+      ]
+    },
+    {
+      "id": "snap.qris.query",
+      "product": "SNAP QRIS",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/snap-adapter/b2b/v1.0/qr/qr-mpm-query",
+      "protocol": "snap_symmetric",
+      "headers": [
+        "X-PARTNER-ID",
+        "X-TIMESTAMP",
+        "X-EXTERNAL-ID",
+        "X-SIGNATURE",
+        "Authorization: Bearer <B2B token>",
+        "CHANNEL-ID: H2H"
+      ],
+      "request": {
+        "required": [
+          "originalReferenceNo",
+          "originalPartnerReferenceNo",
+          "serviceCode",
+          "merchantId"
+        ],
+        "constraints": {
+          "originalReferenceNo": "DOKU transaction reference from Generate QRIS; max64",
+          "originalPartnerReferenceNo": "Merchant partner reference; max64",
+          "serviceCode": "String '47', max2"
+        }
+      },
+      "response": {
+        "important": [
+          "responseCode",
+          "responseMessage",
+          "latestTransactionStatus",
+          "transactionStatusDesc",
+          "paidTime",
+          "amount",
+          "feeAmount",
+          "additionalInfo"
+        ]
+      },
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md"
+    },
+    {
+      "id": "snap.qris.refund",
+      "product": "SNAP QRIS",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/snap-adapter/b2b/v1.0/qr/qr-mpm-refund",
+      "protocol": "snap_symmetric",
+      "headers": [
+        "X-PARTNER-ID",
+        "X-TIMESTAMP",
+        "X-EXTERNAL-ID",
+        "X-SIGNATURE",
+        "Authorization: Bearer <B2B token>",
+        "CHANNEL-ID: H2H"
+      ],
+      "request": {
+        "required": [
+          "originalPartnerReferenceNo",
+          "partnerRefundNo",
+          "refundAmount.value",
+          "refundAmount.currency",
+          "reason",
+          "additionalInfo.approvalCode",
+          "merchantId"
+        ],
+        "optional": [
+          "originalReferenceNo"
+        ],
+        "constraints": {
+          "originalPartnerReferenceNo": "String max64; same as original merchant transaction reference",
+          "partnerRefundNo": "String max64",
+          "refundAmount.value": "Decimal string matching ^\\d{1,16}\\.00$",
+          "reason": "String max256",
+          "additionalInfo.approvalCode": "String max32",
+          "merchantId": "DOKU-issued credential mall ID max64"
+        }
+      },
+      "response": {
+        "important": [
+          "responseCode",
+          "responseMessage",
+          "refundNo",
+          "partnerRefundNo",
+          "refundAmount",
+          "refundTime"
+        ]
+      },
+      "caveats": [
+        "Only issue refunds for supported issuers; DOKU links to current issuer support list."
+      ],
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md",
+      "related_sources": [
+        "https://docs.doku.com/accept-payments/no-integration-products/qris#key-features"
+      ]
+    },
+    {
+      "id": "snap.qris.decode",
+      "product": "SNAP QRIS",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/snap-adapter/b2b/v1.0/qr/qr-mpm-decode",
+      "protocol": "snap_symmetric",
+      "headers": [
+        "X-PARTNER-ID",
+        "X-TIMESTAMP",
+        "X-EXTERNAL-ID",
+        "X-SIGNATURE",
+        "Authorization: Bearer <B2B token>",
+        "CHANNEL-ID: H2H"
+      ],
+      "request": {
+        "required": [
+          "partnerReferenceNo",
+          "qrContent",
+          "scanTime"
+        ],
+        "constraints": {
+          "partnerReferenceNo": "String max64",
+          "qrContent": "String max512; QRIS may be DOKU/other PJSP and dynamic/static",
+          "scanTime": "ISO 8601"
+        }
+      },
+      "response": {
+        "required": [
+          "responseCode",
+          "responseMessage",
+          "merchantInfos",
+          "currency",
+          "transactionAmount"
+        ],
+        "important": [
+          "referenceNo",
+          "partnerReferenceNo",
+          "merchantName",
+          "transactionAmount",
+          "merchantInfos",
+          "feeAmount",
+          "additionalInfo"
+        ],
+        "constraints": {
+          "merchantInfos[].merchantPAN": "String max19; required for H2H",
+          "merchantInfos[].acquirerName": "String max50; required for H2H"
+        }
+      },
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md"
+    },
+    {
+      "id": "snap.qris.payment",
+      "product": "SNAP QRIS B2B2C",
+      "status": "NEEDS_CONFIRMATION",
+      "method": "POST",
+      "path": "/snap-adapter/b2b2c/v1.0/qr/qr-mpm-payment",
+      "protocol": "snap_symmetric",
+      "headers": [
+        "X-PARTNER-ID",
+        "X-TIMESTAMP",
+        "X-EXTERNAL-ID",
+        "X-SIGNATURE",
+        "Authorization: Bearer <B2B token>",
+        "Authorization-Customer: Bearer <B2B2C token>",
+        "CHANNEL-ID"
+      ],
+      "request": {
+        "required": "OpenAPI required-list and visible property nesting conflict; do not construct from this record.",
+        "conflict": {
+          "required_list": [
+            "partnerReferenceNo",
+            "amount.value",
+            "amount.currency",
+            "qrContent"
+          ],
+          "visible_schema": "amount is an object; qrContent appears nested under additionalInfo in the visible schema excerpt"
+        }
+      },
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md",
+      "notes": "Read full live schema or obtain DOKU confirmation before coding."
+    },
+    {
+      "id": "snap.qris.cancel",
+      "product": "SNAP QRIS",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/snap-adapter/b2b/v1.0/qr/qr-expire",
+      "protocol": "snap_symmetric",
+      "headers": [
+        "X-PARTNER-ID",
+        "X-TIMESTAMP",
+        "X-EXTERNAL-ID",
+        "X-SIGNATURE",
+        "Authorization: Bearer <B2B token>",
+        "CHANNEL-ID: H2H"
+      ],
+      "request": {
+        "required": [
+          "partnerReferenceNo",
+          "referenceNo",
+          "merchantId"
+        ],
+        "optional": [
+          "reason"
+        ],
+        "constraints": {
+          "reason": "Optional string max128"
+        }
+      },
+      "response": {
+        "important": [
+          "responseCode",
+          "responseMessage",
+          "referenceNo",
+          "partnerReferenceNo"
+        ]
+      },
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md"
+    },
+    {
+      "id": "snap.va.create.shared",
+      "product": "SNAP Virtual Account",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/virtual-accounts/bi-snap-va/v1.1/transfer-va/create-va",
+      "protocol": "snap_symmetric",
+      "service_code": "27",
+      "providers_confirmed": [
+        "BCA",
+        "BRI",
+        "Mandiri",
+        "BNI",
+        "Permata",
+        "CIMB",
+        "BSI"
+      ],
+      "headers": [
+        "X-TIMESTAMP",
+        "X-SIGNATURE",
+        "X-PARTNER-ID",
+        "X-EXTERNAL-ID",
+        "CHANNEL-ID: H2H",
+        "Authorization: Bearer <B2B token>"
+      ],
+      "request": {
+        "note": "Create path/service code are shared on the seven named guides; payload fields remain bank-specific. BCA schema is documented separately."
+      },
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account.md",
+      "related_sources": [
+        "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md",
+        "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bri-virtual-account.md",
+        "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/mandiri-virtual-account.md",
+        "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bni-virtual-account.md",
+        "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/permata-virtual-account.md",
+        "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/cimb-virtual-account.md",
+        "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bsi-virtual-account.md"
+      ]
+    },
+    {
+      "id": "snap.va.bca.inquiry",
+      "product": "SNAP Virtual Account",
+      "provider": "BCA",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/virtual-accounts/bi-snap-va/v1.1/transfer-va/inquiry",
+      "protocol": "snap_symmetric",
+      "service_code": "24",
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md"
+    },
+    {
+      "id": "snap.va.bca.delete",
+      "product": "SNAP Virtual Account",
+      "provider": "BCA",
+      "status": "SPEC_EXTRACTED",
+      "method": "DELETE",
+      "path": "/virtual-accounts/bi-snap-va/v1.1/transfer-va/delete-va",
+      "protocol": "snap_symmetric",
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md"
+    },
+    {
+      "id": "snap.va.bca.update",
+      "product": "SNAP Virtual Account",
+      "provider": "BCA",
+      "status": "SPEC_EXTRACTED",
+      "method": "PUT",
+      "path": "/virtual-accounts/bi-snap-va/v1.1/transfer-va/update-va",
+      "protocol": "snap_symmetric",
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md"
+    },
+    {
+      "id": "snap.ewallet.dana.payment",
+      "product": "SNAP E-Wallet",
+      "provider": "DANA",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/direct-debit/core/v1/debit/payment-host-to-host",
+      "protocol": "snap_symmetric",
+      "headers": [
+        "X-TIMESTAMP",
+        "X-SIGNATURE",
+        "X-PARTNER-ID",
+        "X-EXTERNAL-ID",
+        "X-DEVICE-ID where required",
+        "X-IP-ADDRESS conditional",
+        "Authorization: Bearer <B2B token>"
+      ],
+      "request": {
+        "required": [
+          "partnerReferenceNo",
+          "amount.value",
+          "amount.currency",
+          "urlParam.url",
+          "urlParam.type",
+          "urlParam.isDeepLink",
+          "additionalInfo.channel"
+        ],
+        "constraints": {
+          "partnerReferenceNo": "String max64",
+          "urlParam.type": "PAY_RETURN",
+          "urlParam.isDeepLink": "Y or N",
+          "urlParam.url": "Merchant return URL max255",
+          "additionalInfo.channel": "EMONEY_DANA_SNAP",
+          "validUpTo": "Optional expiry timestamp"
+        }
+      },
+      "response": {
+        "important": [
+          "responseCode",
+          "responseMessage",
+          "webRedirectUrl"
+        ]
+      },
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/dana.md"
+    },
+    {
+      "id": "snap.ewallet.ovo.binding",
+      "product": "SNAP E-Wallet",
+      "provider": "OVO",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/direct-debit/core/v1/registration-account-binding",
+      "protocol": "snap_symmetric",
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md",
+      "notes": "Binding before payment. Customer verifies registered phone with OTP/PIN. One OVO account per customer per merchant."
+    },
+    {
+      "id": "snap.ewallet.ovo.balance",
+      "product": "SNAP E-Wallet",
+      "provider": "OVO",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/direct-debit/core/v1/balance-inquiry",
+      "protocol": "snap_symmetric",
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md"
+    },
+    {
+      "id": "snap.ewallet.ovo.payment",
+      "product": "SNAP E-Wallet",
+      "provider": "OVO",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/direct-debit/core/v1/debit/payment-host-to-host",
+      "protocol": "snap_symmetric",
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md",
+      "modes": {
+        "SALE": "One-time; customer OTP/PIN each payment; webRedirectUrl returned",
+        "RECURRING": "Scheduled; customer OTP/PIN only at account binding; no webRedirectUrl; notification carries result"
+      }
+    },
+    {
+      "id": "snap.ewallet.ovo.refund",
+      "product": "SNAP E-Wallet",
+      "provider": "OVO",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/direct-debit/core/v1/debit/refund",
+      "protocol": "snap_symmetric",
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md"
+    },
+    {
+      "id": "snap.ewallet.ovo.unbinding",
+      "product": "SNAP E-Wallet",
+      "provider": "OVO",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/direct-debit/core/v1/registration-account-unbinding",
+      "protocol": "snap_symmetric",
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md"
+    },
+    {
+      "id": "snap.direct_debit.allo.binding",
+      "product": "SNAP Direct Debit",
+      "provider": "Allo Bank",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/direct-debit/core/v1/registration-account-binding",
+      "protocol": "snap_symmetric",
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md",
+      "notes": "Customer verifies with OTP and PIN; one Allo account can bind to one customer on one merchant."
+    },
+    {
+      "id": "snap.direct_debit.allo.balance",
+      "product": "SNAP Direct Debit",
+      "provider": "Allo Bank",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/direct-debit/core/v1/balance-inquiry",
+      "protocol": "snap_symmetric",
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md"
+    },
+    {
+      "id": "snap.direct_debit.allo.payment",
+      "product": "SNAP Direct Debit",
+      "provider": "Allo Bank",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/direct-debit/core/v1/debit/payment-host-to-host",
+      "protocol": "snap_symmetric",
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md",
+      "notes": "Customer token is included; OTP/PIN verification on every payment."
+    },
+    {
+      "id": "snap.direct_debit.allo.refund",
+      "product": "SNAP Direct Debit",
+      "provider": "Allo Bank",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/direct-debit/core/v1/debit/refund",
+      "protocol": "snap_symmetric",
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md",
+      "notes": "Full and partial refunds for a previous successful payment are explicitly documented."
+    },
+    {
+      "id": "snap.direct_debit.allo.unbinding",
+      "product": "SNAP Direct Debit",
+      "provider": "Allo Bank",
+      "status": "NEEDS_CONFIRMATION",
+      "method": "POST",
+      "path_options": [
+        "/direct-debit/v1/registration-account-unbinding",
+        "/direct-debit/core/v1/registration-account-unbinding"
+      ],
+      "protocol": "snap_symmetric",
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md",
+      "notes": "Main table and embedded OpenAPI path reference differ. Confirm the deployed contract with DOKU before using either path."
+    },
+    {
+      "id": "non_snap.alfa.dgpc",
+      "product": "Non-SNAP O2O",
+      "provider": "Alfa Group",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/alfa-online-to-offline/v2/payment-code",
+      "protocol": "non_snap",
+      "host": {
+        "sandbox": "https://api-sandbox.doku.com",
+        "production": "https://api.doku.com"
+      },
+      "request": {
+        "required": [
+          "order.invoice_number",
+          "order.amount",
+          "online_to_offline_info.reusable_status",
+          "customer.name"
+        ],
+        "optional": [
+          "online_to_offline_info.expired_time",
+          "online_to_offline_info.info",
+          "customer.email",
+          "additional_info.override_notification_url"
+        ],
+        "constraints": {
+          "order.invoice_number": "Unique, string max64",
+          "order.amount": "IDR integer without decimal, max12 digits; Alfa supports Close Amount only",
+          "online_to_offline_info.expired_time": "Optional minutes; max5 digits; default60",
+          "online_to_offline_info.reusable_status": "Required; docs table labels type number but examples use JSON boolean true/false",
+          "online_to_offline_info.info": "Optional max30",
+          "customer.name": "Required max64",
+          "customer.email": "Optional max128"
+        }
+      },
+      "response": {
+        "important": [
+          "order.invoice_number",
+          "online_to_offline_info.payment_code",
+          "online_to_offline_info.how_to_pay_page",
+          "online_to_offline_info.how_to_pay_api",
+          "created_date",
+          "expired_date",
+          "created_date_utc",
+          "expired_date_utc"
+        ]
+      },
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md"
+    },
+    {
+      "id": "non_snap.alfa.mgpc",
+      "product": "Non-SNAP O2O",
+      "provider": "Alfa Group",
+      "status": "SPEC_EXTRACTED",
+      "method": "POST",
+      "path": "/alfa-online-to-offline/v2/merchant-payment-code",
+      "protocol": "non_snap",
+      "host": {
+        "sandbox": "https://api-sandbox.doku.com",
+        "production": "https://api.doku.com"
+      },
+      "request": {
+        "required": [
+          "order.invoice_number",
+          "order.amount",
+          "online_to_offline_info.payment_code",
+          "online_to_offline_info.reusable_status",
+          "customer.name"
+        ],
+        "constraints": {
+          "order.invoice_number": "Unique, string max64",
+          "order.amount": "IDR integer without decimal, max12 digits; Close Amount only",
+          "online_to_offline_info.payment_code": "Merchant-generated string max20",
+          "online_to_offline_info.reusable_status": "Required; docs table labels type number but examples use JSON boolean true/false",
+          "online_to_offline_info.expired_time": "Optional minutes, max5 digits, default60",
+          "online_to_offline_info.info": "Optional max30",
+          "customer.name": "Required max64",
+          "customer.email": "Optional max128"
+        }
+      },
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md"
+    },
+    {
+      "id": "non_snap.alfa.dipc",
+      "product": "Non-SNAP O2O",
+      "provider": "Alfa Group",
+      "status": "SPEC_EXTRACTED",
+      "direction": "inbound_callback",
+      "method": "POST",
+      "path": "merchant-configured-inquiry-url",
+      "protocol": "non_snap",
+      "request": {
+        "constants": {
+          "service.id": "ONLINE_TO_OFFLINE",
+          "acquirer.id": "ALFA",
+          "channel.id": "ONLINE_TO_OFFLINE_ALFA"
+        },
+        "required": [
+          "online_to_offline_info.payment_code",
+          "online_to_offline_inquiry.date"
+        ],
+        "optional": [
+          "online_to_offline_inquiry.identifier"
+        ]
+      },
+      "response": {
+        "status_to_http": {
+          "success": 200,
+          "decline": 400,
+          "billing_already_paid": 400,
+          "billing_was_expired": 400,
+          "billing_not_found": 404,
+          "invalid_signature": 401
+        }
+      },
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md",
+      "notes": "Register separate Sandbox and Production Inquiry URLs. This is an inquiry decision; DOKU sends a separate payment notification after actual payment."
+    },
+    {
+      "id": "non_snap.alfa.patch_payment_code",
+      "product": "Non-SNAP O2O",
+      "provider": "Alfa Group",
+      "status": "SPEC_EXTRACTED",
+      "method": "PATCH",
+      "path": "/alfa-online-to-offline/v2/payment-code",
+      "protocol": "non_snap",
+      "host": {
+        "sandbox": "https://api-sandbox.doku.com",
+        "production": "https://api.doku.com"
+      },
+      "request": {
+        "required": [
+          "order.invoice_number",
+          "online_to_offline_info.payment_code",
+          "online_to_offline_info.status",
+          "online_to_offline_info.reusable_status"
+        ],
+        "constraints": {
+          "online_to_offline_info.status": "ACTIVE or DELETE; DELETE cancels code",
+          "order.amount": "Optional update; IDR integer > 0, max12 digits",
+          "customer.name": "Update operation documents max40"
+        }
+      },
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md"
+    },
+    {
+      "id": "non_snap.indomaret.o2o",
+      "product": "Non-SNAP O2O",
+      "provider": "Indomaret",
+      "status": "DISCOVERED",
+      "channel_name": "indomaret-online-to-offline",
+      "version": "v2",
+      "settlement_model": "Direct",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/indomaret.md",
+      "notes": "Do not copy Alfa Group schema; retrieve and extract the dedicated Indomaret page before coding."
+    },
+    {
+      "id": "snap.b2b2c_token",
+      "product": "SNAP B2B2C token",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/get-token-api/b2b2c.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "snap.va.bjb",
+      "product": "SNAP VA - BJB",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bjb-virtual-account.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "snap.va.sinarmas",
+      "product": "SNAP VA - Bank Sinarmas",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/sinarmas-virtual-account.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "snap.va.bnc",
+      "product": "SNAP VA - BNC",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bnc-virtual-account.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "snap.va.btn",
+      "product": "SNAP VA - BTN",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/btn-virtual-account.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "snap.va.bss",
+      "product": "SNAP VA - BSS",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bss-virtual-account.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "snap.ewallet.isaku",
+      "product": "SNAP E-Wallet - i.saku",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/i.saku.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "snap.ewallet.shopeepay",
+      "product": "SNAP E-Wallet - ShopeePay",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/shopeepay.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "snap.direct_debit.bri",
+      "product": "SNAP Direct Debit - BRI",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/bri-direct-debit.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "snap.direct_debit.cimb",
+      "product": "SNAP Direct Debit - CIMB",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/cimb-direct-debit.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "snap.direct_debit.mandiri",
+      "product": "SNAP Direct Debit - Mandiri",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/mandiri-direct-debit.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "non_snap.card.family",
+      "product": "Non-SNAP Card integration family",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "non_snap.card.payment_page",
+      "product": "Non-SNAP Card Payment Page",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/payment-page-integration-guide.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "non_snap.card.host_to_host",
+      "product": "Non-SNAP Card Host-to-Host",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/host-to-host-integration-guide.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "non_snap.card.doku_js",
+      "product": "Non-SNAP DOKU JS",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/doku-js-integration-guide.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "non_snap.card.refund",
+      "product": "Non-SNAP Card Refund",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/refund.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "non_snap.card.tokenization",
+      "product": "Non-SNAP Card Tokenization",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/tokenization.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "non_snap.ewallet.ovo",
+      "product": "Non-SNAP OVO Push Payment",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/e-wallet/ovo-push-payment.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "non_snap.ewallet.linkaja",
+      "product": "Non-SNAP LinkAja",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/e-wallet/linkaja.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "non_snap.paylater.akulaku",
+      "product": "Non-SNAP Akulaku",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/paylater/akulaku.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "non_snap.paylater.kredivo",
+      "product": "Non-SNAP Kredivo",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/paylater/kredivo.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "non_snap.paylater.indodana",
+      "product": "Non-SNAP Indodana",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/paylater/indodana.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "non_snap.digital_banking.jenius",
+      "product": "Non-SNAP Jenius Pay",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/digital-banking/jenius-pay.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "payout.kirim_doku.account_inquiry",
+      "product": "Kirim DOKU Account Inquiry",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/payout/kirim-doku/account-inquiry.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "payout.kirim_doku.balance_inquiry",
+      "product": "Kirim DOKU Balance Inquiry",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/payout/kirim-doku/balance-inquiry.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "payout.kirim_doku.transfer_bank",
+      "product": "Kirim DOKU Transfer Bank",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/payout/kirim-doku/transfer-bank.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "payout.kirim_doku.check_status",
+      "product": "Kirim DOKU Check Status",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/payout/kirim-doku/check-status.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "payout.refund_service.health_check",
+      "product": "Refund Service Health Check",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/payout/refund-service/health-check.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "payout.refund_service.initiate",
+      "product": "Refund Service Initiate Refund",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/payout/refund-service/initiate-refund.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "payout.refund_service.check_status",
+      "product": "Refund Service Check Status Refund",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/payout/refund-service/check-status-refund.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "payout.refund_service.void",
+      "product": "Refund Service Void",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/payout/refund-service/void.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "payout.refund_service.notify",
+      "product": "Refund Service Notify",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/payout/refund-service/notify.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "partner.check_requirements",
+      "product": "Partner API Check Requirements",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/partnership/partner-api/check-requirements-api.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "partner.generate_token",
+      "product": "Partner API Generate Token",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/partnership/partner-api/generate-token-api.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "partner.upload_file",
+      "product": "Partner API Upload File",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/partnership/partner-api/upload-file-api.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "partner.business_registration",
+      "product": "Partner API Business Registration",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/partnership/partner-api/business-registration-api.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "partner.create_business_lite",
+      "product": "Partner API Create Business Lite",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/partnership/partner-api/create-business-lite-api.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "partner.get_business_data",
+      "product": "Partner API Get Business Data",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/partnership/partner-api/get-business-data-api.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "flexibill.account_billing.batch_upload",
+      "product": "Account Billing Batch Upload",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/flexibill/account-billing/batch-upload.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "flexibill.account_billing.recurring_registration",
+      "product": "Billing Recurring Registration",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/flexibill/account-billing/billing-recurring-registration.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "flexibill.subscription.authentication",
+      "product": "Subscription and Billing Authentication",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/flexibill/subscription-and-billing/authentication.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "flexibill.subscription.generate_bill",
+      "product": "Subscription and Billing Generate Bill",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/flexibill/subscription-and-billing/generate-bill.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "flexibill.subscription.create",
+      "product": "Subscription and Billing Create Subscription",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/flexibill/subscription-and-billing/create-subscription.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "flexibill.subscription.inquiry",
+      "product": "Subscription and Billing Inquiry Bill",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/flexibill/subscription-and-billing/inquiry-bill.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "flexibill.subscription.webhook",
+      "product": "Subscription and Billing Webhook Payload",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/flexibill/subscription-and-billing/webhook-payload.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "paychat.send_whatsapp",
+      "product": "PayChat Send WhatsApp Message",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/paychat-api/send-whatsapp-message.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "settlement.split",
+      "product": "Split Settlement",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/finance-and-settlement/split-settlement.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "settlement.custom_report",
+      "product": "Custom Settlement Report",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/finance-and-settlement/custom-settlement-report.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "settlement.hold_release",
+      "product": "Hold and Release Settlement",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/finance-and-settlement/hold-and-release-settlement.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "settlement.bank_registration",
+      "product": "Bulk Registration Bank",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/finance-and-settlement/bulk-registration-bank.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "wallet.sub_account.v1",
+      "product": "Sub Account V1",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/wallet-as-a-service/sub-account/sub-account-v1.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "wallet.sub_account.v2",
+      "product": "Sub Account V2",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/wallet-as-a-service/sub-account/sub-account-v2.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "wallet.sub_account.v2.integration",
+      "product": "Sub Account V2 Integration Guide",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/wallet-as-a-service/sub-account/sub-account-v2/integration-guide.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "wallet.embedded",
+      "product": "Embedded Wallet",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/wallet-as-a-service/embedded-wallet.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "mcp.server",
+      "product": "DOKU MCP Server",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/doku-mcp-server.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    },
+    {
+      "id": "o2o.indomaret",
+      "product": "Indomaret O2O",
+      "status": "DISCOVERED",
+      "method": null,
+      "path": null,
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/indomaret.md",
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+    }
+  ],
+  "discovered_operation_count": 57
+}

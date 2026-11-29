@@ -1,24 +1,12 @@
-# DOKU on Rust - AI context entry point
+# DOKU context loader
 
-Use this repository as an offline-first map and engineering reference for AI-assisted Rust integration with DOKU.
+This repository is a DOKU AI knowledge base, not an SDK.
 
-Recommended workflow:
-1. Read AGENTS.md.
-2. Read docs/ai/README.md.
-3. Identify product/protocol in docs/ai/decision-tree.md and docs/ai/protocol-selection.md.
-4. Locate the operation in docs/ai/endpoint-catalog.md and catalog/endpoints.yml.
-5. Read docs/ai/field-glossary.md and docs/ai/current-product-changes.md when relevant.
-6. Open the exact official page from docs/official-reference-index.md.
-7. Implement using docs/ai/rust-implementation-playbook.md.
-8. Follow docs/ai/payment-lifecycle.md, docs/ai/webhook-playbook.md and docs/ai/production-safety.md.
-9. Record evidence in docs/coverage.md and catalog/endpoints.yml.
+Start at [DOKU_AI.md](DOKU_AI.md). Do not load all Markdown files. List and build a scoped context pack:
 
-Official upstream indexes:
-- https://developers.doku.com/llms.txt
-- https://docs.doku.com/llms.txt
+```bash
+python tools/build_context.py --list
+python tools/build_context.py --task checkout.create_payment --for-code --output .ai-context.md
+```
 
-Agent-accessible official documentation:
-- https://developers.doku.com/~gitbook/mcp
-- https://docs.doku.com/~gitbook/mcp
-
-Purpose: help an AI assistant understand DOKU products, endpoint discovery, protocol rules and correct Rust implementation patterns. This repository is not a running service or drop-in SDK.
+Use the matching operation and protocol records from `catalog/operations.json` and `catalog/protocols.json`. The official page URLs are included in each selected record. Add `--deep` only when necessary.

@@ -1,31 +1,32 @@
-# Maintaining the DOKU knowledge base
+# Maintaining the DOKU AI knowledge base
 
-## Sources of truth
+## Source of truth
 
-- Developer API reference: https://developers.doku.com/
-- Developer index: https://developers.doku.com/llms.txt
-- Developer docs MCP: https://developers.doku.com/~gitbook/mcp
-- Product/dashboard docs: https://docs.doku.com/
-- Product docs index: https://docs.doku.com/llms.txt
-- Product docs MCP: https://docs.doku.com/~gitbook/mcp
+Use the current upstream indexes:
+- https://developers.doku.com/llms.txt
+- https://docs.doku.com/llms.txt
 
-## Update workflow
+Open the exact Markdown page for the product/provider/operation. Prefer the specific operation guide and downloadable OpenAPI schema over overview pages.
 
-1. Retrieve both upstream llms.txt indexes.
-2. Diff them against docs/official-reference-index.md and catalog/official-pages.yml.
-3. Add new pages and mark removed pages without deleting history.
-4. Read the exact changed API page in Markdown mode (append .md where available).
-5. Extract operation IDs, methods, exact paths, headers, schema properties, constraints, examples, response codes, callbacks and lifecycle.
-6. Update catalog/endpoints.yml with evidence labels.
-7. Update or add docs/products/<product>.md and docs/workflows/<workflow>.md.
-8. Add Rust examples/tests only when the endpoint contract is explicit.
-9. Record source URL, checked date and inconsistencies in docs/sources/source-audit.md.
-10. Update coverage.
+## Extraction transaction
 
-## Completeness discipline
+For each newly found operation:
+1. Record exact method, path, environment hosts, protocol, required headers and credential prerequisites.
+2. Extract request/response schemas, constraints, enums, formats, success/error codes and retry semantics.
+3. Extract notifications, Check Status, expiry, cancel/refund and reconciliation behavior.
+4. Record source URL, check date, evidence status and source inconsistencies.
+5. Add/update the operation in \`catalog/operations.json\`.
+6. Add protocol facts to \`catalog/protocols.json\` only if the shared protocol itself changes.
+7. Update the focused product guide and the matching task route in \`catalog/context-routing.json\`.
+8. Run \`python tools/audit_kb.py\` and \`python -m unittest discover -s tests -p "test_*.py" -v\`.
 
-A page in the link index is DISCOVERED, not EXTRACTED. An operation in catalog is CATALOGUED, not implemented. A Rust example is EXAMPLE, not SANDBOX-TESTED. A self-sign/self-verify test is not proof of DOKU interoperability.
+## Evidence discipline
 
-## Copyright
+- A page in llms.txt is DISCOVERED.
+- A short behavior description is DOCUMENTED.
+- Method/path/schema fields are SPEC_EXTRACTED only after inspecting the operation source.
+- A Rust snippet is not TESTED_SANDBOX.
+- A local self-sign/self-verify test is not DOKU interoperability.
+- Merchant activation, credentials, service codes and account-specific channel lists must be verified for that merchant.
 
-Do not bulk-copy DOKU documentation verbatim into this repository. Store original engineering summaries, structured data where allowed, minimal examples and official links. Respect DOKU's documentation terms and attribution.
+Do not bulk-copy DOKU proprietary documentation. Summarize, retain minimal useful schema facts and link to the official source.

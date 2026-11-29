@@ -1,20 +1,17 @@
-manifest_version: 1
+manifest_version: 2
 checked_on: "2026-11-29"
-maintained_files:
-  - "catalog/official-pages.yml"
-  - "docs/official-reference-index.md"
 authoritative_indexes:
-  - name: "DOKU Developer API"
-    url: "https://developers.doku.com/llms.txt"
-    markdown: "Append .md to a page URL where supported."
-    agent_access: "https://developers.doku.com/~gitbook/mcp"
-  - name: "DOKU Docs"
-    url: "https://docs.doku.com/llms.txt"
-    markdown: "Append .md to a page URL where supported."
-    agent_access: "https://docs.doku.com/~gitbook/mcp"
+  - "https://developers.doku.com/llms.txt"
+  - "https://docs.doku.com/llms.txt"
+agent_mcp:
+  - "https://developers.doku.com/~gitbook/mcp"
+  - "https://docs.doku.com/~gitbook/mcp"
+canonical_local_records:
+  operations: "catalog/operations.json"
+  protocols: "catalog/protocols.json"
+  routing: "catalog/context-routing.json"
 source_policy:
-  - "Prefer current official page over archived page."
-  - "Use operation-specific pages over overview pages."
-  - "Do not guess endpoint paths from product names."
-  - "Dashboard manuals do not imply public HTTP APIs."
-  - "Mark source inconsistencies explicitly."
+  - "Exact current operation page is authority."
+  - "Do not infer endpoint paths or schemas from product labels or neighboring providers."
+  - "Preserve archived docs as historical references; do not treat them as current."
+  - "Record source inconsistencies and merchant-specific activation separately."

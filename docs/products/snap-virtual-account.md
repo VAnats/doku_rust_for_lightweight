@@ -32,7 +32,7 @@ The following current bank-specific pages explicitly show the same create path a
 | CHANNEL-ID | H2H |
 | Headers | X-TIMESTAMP, X-SIGNATURE, X-PARTNER-ID, X-EXTERNAL-ID, CHANNEL-ID, Authorization |
 
-Timestamp wording in individual bank pages describes merchant-local time with an explicit offset. Preserve the exact timestamp string in the signature. Do not hard-code an offset globally.
+Timestamp formatting is endpoint-specific. For example, the BCA page states merchant local time and shows the pattern yyyy-MM-ddTHH:mm:ssZ, while QRIS shows a zone-offset pattern. Do not assume these formats are interchangeable; preserve the exact contract/sample for the selected bank and confirm ambiguous serialization.
 
 Official sources:
 - BCA: https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md

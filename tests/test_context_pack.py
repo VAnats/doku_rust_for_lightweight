@@ -1,0 +1,47 @@
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PYTHON = sys.executable
+
+class KnowledgeBaseTests(unittest.TestCase):
+    def run_tool(self, *args):
+        return subprocess.run(
+            [PYTHON, str(ROOT / "tools" / "build_context.py"), *args],
+            cwd=ROOT, text=True, capture_output=True, check=False
+        )
+
+    def test_audit_passes(self):
+        result = subprocess.run(
+            [PYTHON, str(ROOT / "tools" / "audit_kb.py")],
+            cwd=ROOT, text=True, capture_output=True, check=False
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Knowledge-base audit PASSED", result.stdout)
+
+    def test_qris_context_pack_is_scoped(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = str(Path(temp) / "qris-context.md")
+            result = self.run_tool("--task", "snap.qris.generate", "--for-code", "--output", output)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            packed = Path(output).read_text(encoding="utf-8")
+            self.assertIn("snap.qris.generate", packed)
+            self.assertIn("/snap-adapter/b2b/v1.0/qr/qr-mpm-generate", packed)
+            self.assertNotIn("checkout.create_payment", packed)
+
+    def test_unknown_task_fails_clearly(self):
+        result = self.run_tool("--task", "does.not.exist")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Unknown task ID", result.stderr)
+
+    def test_list_tasks(self):
+        result = self.run_tool("--list")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("snap.qris.generate", result.stdout)
+        self.assertIn("non_snap.alfa.dipc", result.stdout)
+
+if __name__ == "__main__":
+    unittest.main()

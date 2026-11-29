@@ -1,7 +1,3 @@
-# Copilot instructions
+# GitHub Copilot instructions
 
-This repository is a documentation and code-reference corpus for AI-assisted DOKU integrations in Rust. It is intentionally NOT a runnable SDK.
-
-Read AGENTS.md, docs/ai/README.md and docs/ai/protocol-selection.md first. Use docs/ai/endpoint-catalog.md to identify the operation and its official source. The exact DOKU endpoint page is authoritative; the repository index is a discovery aid, not proof that every schema has been transcribed.
-
-Do not guess paths, headers, channel IDs, field requirements, merchant permissions or error handling. Distinguish Non-SNAP HMAC-SHA256, SNAP B2B RSA token signature, SNAP symmetric HMAC-SHA512 transaction signature, SNAP asymmetric RSA transaction signature and DOKU MCP authentication. For Rust examples, serialize once and sign the exact wire bytes; verify response signatures where required; verify webhooks against raw bytes and make processing idempotent. Label unknowns explicitly and cite source URLs.
+Use `DOKU_AI.md` as the single entrypoint. Resolve the task via `catalog/context-routing.json`; load only the matching operation/protocol/product context. Never assume every endpoint shares the same auth or schema. Read the exact current DOKU page before implementation, preserve the exact request bytes/path for signatures, and flag source conflicts as NEEDS_CONFIRMATION. Do not describe this repository as a runnable SDK.

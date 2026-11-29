@@ -49,7 +49,7 @@ OVO supports One-Time Payment and Recurring Payment. Both require account tokeni
 | Balance inquiry | POST | /direct-debit/core/v1/balance-inquiry |
 | Payment | POST | /direct-debit/core/v1/debit/payment-host-to-host |
 | Refund | POST | /direct-debit/core/v1/debit/refund |
-| Account unbinding | POST | /direct-debit/core/v1/registration-account-unbinding |
+| Account unbinding | POST | NEEDS_CONFIRMATION; table/OpenAPI path conflict |
 
 Payment mode:
 - One-time: paymentType SALE; each payment requires OTP/PIN confirmation and returns webRedirectUrl for customer redirect.
@@ -71,7 +71,7 @@ Allo Bank's guide describes a tokenization scheme and requires OTP and/or PIN fo
 | Refund | POST | /direct-debit/core/v1/debit/refund |
 | Account unbinding | POST | /direct-debit/core/v1/registration-account-unbinding |
 
-Binding uses the phone number registered to Allo Bank. One account can be bound to one customer on one merchant; customer verifies with OTP/PIN. Balance inquiry uses customer's token. Payment requires customer token and sufficient balance. Refund supports full and partial refund for a previous successful payment.
+Binding uses the phone number registered to Allo Bank. One account can be bound to one customer on one merchant; customer verifies with OTP/PIN. Balance inquiry uses customer's token. Payment requires customer token and sufficient balance. Refund supports full and partial refund for a previous successful payment. The unbinding endpoint table shows /direct-debit/v1/registration-account-unbinding, while the embedded OpenAPI reference uses /direct-debit/core/v1/registration-account-unbinding. Do not choose either path until DOKU confirms the deployed route.
 
 ## Other listed providers
 

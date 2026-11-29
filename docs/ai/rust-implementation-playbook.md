@@ -73,14 +73,16 @@ async fn send_json<T: Serialize>(
     method: Method,
     url: &str,
     body: &T,
-) -> Result<reqwest::Response, reqwest::Error> {
+) -> Result<reqwest::Response, Box<dyn std::error::Error + Send + Sync>> {
+    // serde_json::Error and reqwest::Error are distinct error types.
     let bytes = serde_json::to_vec(body)?;
-    client
+    let response = client
         .request(method, url)
         .header("Content-Type", "application/json")
         .body(bytes)
         .send()
-        .await
+        .await?;
+    Ok(response)
 }
 ~~~
 

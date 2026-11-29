@@ -1,0 +1,695 @@
+{
+  "schema_version": 1,
+  "purpose": "Resolve a task to the smallest useful DOKU context pack. Do not load the full repository by default.",
+  "default_core_files": [
+    "DOKU_AI.md"
+  ],
+  "catalog_files": {
+    "operations": "catalog/operations.json",
+    "protocols": "catalog/protocols.json"
+  },
+  "tasks": {
+    "general.discover": {
+      "description": "Select DOKU product/API and confirm merchant activation.",
+      "operation_ids": [],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/ai/decision-tree.md"
+      ],
+      "optional_docs": [
+        "docs/products/README.md",
+        "docs/ai/current-product-changes.md",
+        "docs/official-reference-index.md"
+      ]
+    },
+    "checkout.create_payment": {
+      "description": "Create a DOKU Checkout payment session.",
+      "operation_ids": [
+        "checkout.create_payment"
+      ],
+      "protocol_ids": [
+        "non_snap"
+      ],
+      "required_docs": [
+        "docs/products/checkout.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/checkout.md",
+        "docs/ai/payment-lifecycle.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/non_snap.rs"
+      ]
+    },
+    "snap.b2b_token": {
+      "description": "Obtain and cache a SNAP B2B access token.",
+      "operation_ids": [
+        "snap.b2b_token"
+      ],
+      "protocol_ids": [
+        "snap_b2b_token_rsa"
+      ],
+      "required_docs": [
+        "docs/ai/protocol-selection.md"
+      ],
+      "optional_docs": [
+        "docs/products/snap-virtual-account.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_asymmetric.rs"
+      ]
+    },
+    "snap.qris.generate": {
+      "description": "Generate a dynamic QRIS.",
+      "operation_ids": [
+        "snap.qris.generate"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/products/snap-qris.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/qris.md",
+        "docs/ai/payment-lifecycle.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
+      ]
+    },
+    "snap.qris.query": {
+      "description": "Query QRIS transaction status.",
+      "operation_ids": [
+        "snap.qris.query"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/products/snap-qris.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/qris.md",
+        "docs/ai/payment-lifecycle.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
+      ]
+    },
+    "snap.qris.refund": {
+      "description": "Refund a successful QRIS transaction where issuer supports it.",
+      "operation_ids": [
+        "snap.qris.refund"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/products/snap-qris.md",
+        "docs/products/refund-payout-settlement.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/refund-payout.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
+      ]
+    },
+    "snap.qris.decode": {
+      "description": "Decode a QRIS payload.",
+      "operation_ids": [
+        "snap.qris.decode"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/products/snap-qris.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/qris.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
+      ]
+    },
+    "snap.qris.payment": {
+      "description": "B2B2C QRIS payment; official visible schema is inconsistent.",
+      "operation_ids": [
+        "snap.qris.payment"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/products/snap-qris.md",
+        "docs/ai/source-inconsistencies.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/qris.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
+      ]
+    },
+    "snap.qris.cancel": {
+      "description": "Expire a previously generated QRIS.",
+      "operation_ids": [
+        "snap.qris.cancel"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/products/snap-qris.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/qris.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
+      ]
+    },
+    "snap.va.create": {
+      "description": "Create SNAP VA for banks with confirmed shared route.",
+      "operation_ids": [
+        "snap.va.create.shared"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/products/snap-virtual-account.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/virtual-account.md",
+        "docs/ai/field-glossary.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
+      ]
+    },
+    "snap.va.bca": {
+      "description": "BCA VA creation, inquiry, update and delete.",
+      "operation_ids": [
+        "snap.va.create.shared",
+        "snap.va.bca.inquiry",
+        "snap.va.bca.update",
+        "snap.va.bca.delete"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/products/snap-virtual-account.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/virtual-account.md",
+        "docs/ai/field-glossary.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
+      ]
+    },
+    "snap.ewallet.dana": {
+      "description": "DANA one-time SNAP payment without binding.",
+      "operation_ids": [
+        "snap.ewallet.dana.payment"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/products/snap-wallet-debit.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/wallet-debit.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
+      ]
+    },
+    "snap.ewallet.ovo": {
+      "description": "OVO bind, balance, SALE/RECURRING, refund and unbind.",
+      "operation_ids": [
+        "snap.ewallet.ovo.binding",
+        "snap.ewallet.ovo.balance",
+        "snap.ewallet.ovo.payment",
+        "snap.ewallet.ovo.refund",
+        "snap.ewallet.ovo.unbinding"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/products/snap-wallet-debit.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/wallet-debit.md",
+        "docs/ai/payment-lifecycle.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
+      ]
+    },
+    "snap.direct_debit.allo": {
+      "description": "Allo Bank binding, balance, payment, refund and unbind.",
+      "operation_ids": [
+        "snap.direct_debit.allo.binding",
+        "snap.direct_debit.allo.balance",
+        "snap.direct_debit.allo.payment",
+        "snap.direct_debit.allo.refund",
+        "snap.direct_debit.allo.unbinding"
+      ],
+      "protocol_ids": [
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/products/snap-wallet-debit.md",
+        "docs/ai/source-inconsistencies.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/wallet-debit.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/snap_symmetric.rs"
+      ]
+    },
+    "non_snap.alfa.dgpc": {
+      "description": "Alfa O2O DOKU-generated payment code.",
+      "operation_ids": [
+        "non_snap.alfa.dgpc"
+      ],
+      "protocol_ids": [
+        "non_snap"
+      ],
+      "required_docs": [
+        "docs/products/non-snap-alfa-o2o.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/convenience-store.md",
+        "docs/ai/webhook-playbook.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/non_snap.rs"
+      ]
+    },
+    "non_snap.alfa.mgpc": {
+      "description": "Alfa O2O merchant-generated payment code.",
+      "operation_ids": [
+        "non_snap.alfa.mgpc"
+      ],
+      "protocol_ids": [
+        "non_snap"
+      ],
+      "required_docs": [
+        "docs/products/non-snap-alfa-o2o.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/convenience-store.md",
+        "docs/ai/webhook-playbook.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/non_snap.rs"
+      ]
+    },
+    "non_snap.alfa.dipc": {
+      "description": "Alfa O2O merchant-hosted Direct Inquiry callback.",
+      "operation_ids": [
+        "non_snap.alfa.dipc"
+      ],
+      "protocol_ids": [
+        "non_snap"
+      ],
+      "required_docs": [
+        "docs/products/non-snap-alfa-o2o.md",
+        "docs/ai/webhook-playbook.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/convenience-store.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/non_snap.rs",
+        "reference/rust/webhook/handler-pattern.rs"
+      ]
+    },
+    "non_snap.alfa.patch": {
+      "description": "Update or cancel Alfa O2O payment code.",
+      "operation_ids": [
+        "non_snap.alfa.patch_payment_code"
+      ],
+      "protocol_ids": [
+        "non_snap"
+      ],
+      "required_docs": [
+        "docs/products/non-snap-alfa-o2o.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/convenience-store.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/non_snap.rs"
+      ]
+    },
+    "webhook.generic": {
+      "description": "Implement idempotent DOKU notification/webhook processing.",
+      "operation_ids": [],
+      "protocol_ids": [
+        "non_snap",
+        "snap_symmetric"
+      ],
+      "required_docs": [
+        "docs/ai/webhook-playbook.md",
+        "docs/ai/payment-lifecycle.md"
+      ],
+      "optional_docs": [
+        "docs/notifications.md",
+        "docs/ai/production-safety.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/webhook/handler-pattern.rs"
+      ]
+    },
+    "refund.service": {
+      "description": "Separate Refund Service health, initiate, status, void and notify operations.",
+      "operation_ids": [
+        "payout.refund_service.health_check",
+        "payout.refund_service.initiate",
+        "payout.refund_service.check_status",
+        "payout.refund_service.void",
+        "payout.refund_service.notify"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/refund-payout-settlement.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/refund-payout.md",
+        "docs/ai/production-safety.md"
+      ]
+    },
+    "payout.kirim_doku": {
+      "description": "Kirim DOKU account inquiry, balance, bank transfer and status operations.",
+      "operation_ids": [
+        "payout.kirim_doku.account_inquiry",
+        "payout.kirim_doku.balance_inquiry",
+        "payout.kirim_doku.transfer_bank",
+        "payout.kirim_doku.check_status"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/refund-payout-settlement.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/refund-payout.md",
+        "docs/ai/production-safety.md"
+      ]
+    },
+    "billing.flexibill": {
+      "description": "FlexiBill, Account Billing or Subscription and Billing.",
+      "operation_ids": [],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/billing-flexibill-paychat.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/billing.md"
+      ]
+    },
+    "wallet.sub_account": {
+      "description": "Sub Account V1/V2 platform APIs and V2 integration guide.",
+      "operation_ids": [
+        "wallet.sub_account.v1",
+        "wallet.sub_account.v2",
+        "wallet.sub_account.v2.integration"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/wallet-partner.md"
+      ],
+      "optional_docs": [
+        "docs/ai/production-safety.md"
+      ]
+    },
+    "mcp.connect": {
+      "description": "DOKU MCP server auth, connection and dynamic tool discovery.",
+      "operation_ids": [
+        "mcp.server"
+      ],
+      "protocol_ids": [
+        "doku_mcp"
+      ],
+      "required_docs": [
+        "docs/products/mcp-server.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/mcp.md",
+        "docs/ai/production-safety.md"
+      ]
+    },
+    "non_snap.card": {
+      "description": "Non-SNAP card Payment Page, Host-to-Host, DOKU JS, Refund and Tokenization. Inspect PCI and custom-signature eligibility.",
+      "operation_ids": [
+        "non_snap.card.family",
+        "non_snap.card.payment_page",
+        "non_snap.card.host_to_host",
+        "non_snap.card.doku_js",
+        "non_snap.card.refund",
+        "non_snap.card.tokenization"
+      ],
+      "protocol_ids": [
+        "non_snap"
+      ],
+      "required_docs": [
+        "docs/products/non-snap.md"
+      ],
+      "optional_docs": [
+        "docs/ai/production-safety.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/non_snap.rs"
+      ]
+    },
+    "non_snap.ewallet": {
+      "description": "Non-SNAP OVO Push Payment or LinkAja.",
+      "operation_ids": [
+        "non_snap.ewallet.ovo",
+        "non_snap.ewallet.linkaja"
+      ],
+      "protocol_ids": [
+        "non_snap"
+      ],
+      "required_docs": [
+        "docs/products/non-snap.md"
+      ],
+      "optional_docs": [
+        "docs/ai/payment-lifecycle.md"
+      ],
+      "code_docs": [
+        "docs/ai/rust-implementation-playbook.md",
+        "reference/rust/signatures/non_snap.rs"
+      ]
+    },
+    "non_snap.paylater": {
+      "description": "Akulaku, Kredivo or Indodana Paylater.",
+      "operation_ids": [
+        "non_snap.paylater.akulaku",
+        "non_snap.paylater.kredivo",
+        "non_snap.paylater.indodana"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/non-snap.md"
+      ],
+      "optional_docs": [
+        "docs/ai/payment-lifecycle.md"
+      ]
+    },
+    "non_snap.digital_banking": {
+      "description": "Jenius Pay Non-SNAP integration.",
+      "operation_ids": [
+        "non_snap.digital_banking.jenius"
+      ],
+      "protocol_ids": [
+        "non_snap"
+      ],
+      "required_docs": [
+        "docs/products/non-snap.md"
+      ],
+      "optional_docs": [
+        "docs/ai/payment-lifecycle.md"
+      ]
+    },
+    "snap.va.other_banks": {
+      "description": "SNAP VA for BJB, Sinarmas, BNC, BTN or BSS. These remain discovery-only until provider source extraction.",
+      "operation_ids": [
+        "snap.va.bjb",
+        "snap.va.sinarmas",
+        "snap.va.bnc",
+        "snap.va.btn",
+        "snap.va.bss"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/snap-virtual-account.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/virtual-account.md"
+      ]
+    },
+    "snap.ewallet.other": {
+      "description": "SNAP i.saku or ShopeePay provider-specific integration; schema not yet extracted.",
+      "operation_ids": [
+        "snap.ewallet.isaku",
+        "snap.ewallet.shopeepay"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/snap-wallet-debit.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/wallet-debit.md"
+      ]
+    },
+    "snap.direct_debit.other": {
+      "description": "SNAP Direct Debit BRI, CIMB or Mandiri provider flow; inspect individual bank guide.",
+      "operation_ids": [
+        "snap.direct_debit.bri",
+        "snap.direct_debit.cimb",
+        "snap.direct_debit.mandiri"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/snap-wallet-debit.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/wallet-debit.md"
+      ]
+    },
+    "o2o.indomaret": {
+      "description": "Indomaret O2O; public index says Direct model only, detailed endpoint schema not extracted.",
+      "operation_ids": [
+        "o2o.indomaret"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/non-snap-alfa-o2o.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/convenience-store.md"
+      ]
+    },
+    "partner.api": {
+      "description": "DOKU Partner onboarding, requirements, token, file upload and business registration operations.",
+      "operation_ids": [
+        "partner.check_requirements",
+        "partner.generate_token",
+        "partner.upload_file",
+        "partner.business_registration",
+        "partner.create_business_lite",
+        "partner.get_business_data"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/wallet-partner.md"
+      ],
+      "optional_docs": [
+        "docs/ai/production-safety.md"
+      ]
+    },
+    "flexibill.account_billing": {
+      "description": "Account Billing batch upload and recurring registration.",
+      "operation_ids": [
+        "flexibill.account_billing.batch_upload",
+        "flexibill.account_billing.recurring_registration"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/billing-flexibill-paychat.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/billing.md"
+      ]
+    },
+    "flexibill.subscription": {
+      "description": "Subscription and Billing authentication, bill generation, subscription, inquiry and webhook.",
+      "operation_ids": [
+        "flexibill.subscription.authentication",
+        "flexibill.subscription.generate_bill",
+        "flexibill.subscription.create",
+        "flexibill.subscription.inquiry",
+        "flexibill.subscription.webhook"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/billing-flexibill-paychat.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/billing.md",
+        "docs/ai/webhook-playbook.md"
+      ]
+    },
+    "paychat.send_whatsapp": {
+      "description": "DOKU PayChat Send WhatsApp Message API.",
+      "operation_ids": [
+        "paychat.send_whatsapp"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/billing-flexibill-paychat.md"
+      ],
+      "optional_docs": [
+        "docs/workflows/billing.md"
+      ]
+    },
+    "settlement": {
+      "description": "Split settlement, custom reports, hold/release and bank registration.",
+      "operation_ids": [
+        "settlement.split",
+        "settlement.custom_report",
+        "settlement.hold_release",
+        "settlement.bank_registration"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/refund-payout-settlement.md"
+      ],
+      "optional_docs": [
+        "docs/ai/production-safety.md"
+      ]
+    },
+    "wallet.embedded": {
+      "description": "Embedded Wallet platform/API and auth-capture behavior.",
+      "operation_ids": [
+        "wallet.embedded"
+      ],
+      "protocol_ids": [],
+      "required_docs": [
+        "docs/products/wallet-partner.md"
+      ],
+      "optional_docs": [
+        "docs/ai/production-safety.md"
+      ]
+    }
+  }
+}
