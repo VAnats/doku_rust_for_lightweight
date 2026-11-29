@@ -142,6 +142,19 @@ class KnowledgeBaseTests(unittest.TestCase):
             self.assertIn("QRIS", packed)
             self.assertNotIn('"id": "checkout.create_payment"', packed)
 
+    def test_non_snap_card_refund_context_is_scoped(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = str(Path(temp) / "card-refund.md")
+            result = self.run_tool(
+                "--task", "non_snap.card.refund", "--for-code", "--output", output
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            packed = Path(output).read_text(encoding="utf-8")
+            self.assertIn("/cancellation/credit-card/refund", packed)
+            self.assertIn("Capture Request-Id", packed)
+            self.assertIn("PARTIAL_REFUND", packed)
+            self.assertNotIn('"id": "non_snap.card.payment_page"', packed)
+
     def test_list_tasks(self):
         result = self.run_tool("--list")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
