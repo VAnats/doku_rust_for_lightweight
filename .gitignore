@@ -6,3 +6,7 @@
 *.key
 *.p12
 *.pfx
+
+# Generated AI context packs
+.ai-context.md
+.ai-context/

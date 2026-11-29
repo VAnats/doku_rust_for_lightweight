@@ -17,6 +17,8 @@ Use \`--deep\` only when lifecycle/workflow context is needed. Attach \`.ai-cont
 
 - [DOKU_AI.md](DOKU_AI.md) — minimal AI rules and retrieval strategy.
 - [Context routes](catalog/context-routing.json) — supported task IDs.
+- [Quick references](docs/ai/quickrefs/README.md) — compact product-specific context for common tasks.
+- [Source inconsistencies](docs/ai/source-inconsistencies.md) — official documentation conflicts that block safe implementation.
 - [Operation records](catalog/operations.json) — canonical operation inventory and evidence.
 - [Protocol records](catalog/protocols.json) — Non-SNAP/SNAP/MCP signing rules.
 - [Coverage](docs/coverage.md) — extracted vs discovery-only scope.

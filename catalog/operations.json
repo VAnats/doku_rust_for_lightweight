@@ -49,12 +49,13 @@
         "https://developers.doku.com/accept-payments/doku-checkout/integration-guide/frontend-integration.md",
         "https://developers.doku.com/accept-payments/doku-checkout/order-and-notification-handling.md",
         "https://developers.doku.com/accept-payments/doku-checkout/order-and-notification-handling/cancel-order-api.md"
-      ]
+      ],
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.b2b_token",
       "product": "SNAP",
-      "status": "SPEC_EXTRACTED",
+      "status": "NEEDS_CONFIRMATION",
       "method": "POST",
       "path": "/authorization/v1/access-token/b2b",
       "service_code": "73",
@@ -90,7 +91,15 @@
       "caveats": [
         "Timestamp has documented prose/sample inconsistency; see source-inconsistencies.md."
       ],
-      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/get-token-api/b2b.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/get-token-api/b2b.md",
+      "known_conflicts": [
+        "SRC-001"
+      ],
+      "blocking_fields": [
+        "X-TIMESTAMP timezone/format"
+      ],
+      "notes": "The endpoint and RSA canonical formula are extracted, but the official guide prose and sample differ on timestamp timezone. Confirm accepted timestamp before producing a production-ready request.",
+      "schema_coverage": "partial_blocked"
     },
     {
       "id": "snap.qris.generate",
@@ -141,7 +150,8 @@
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md",
       "related_sources": [
         "https://sandbox.doku.com/qris-simulator/"
-      ]
+      ],
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.qris.query",
@@ -183,7 +193,8 @@
           "additionalInfo"
         ]
       },
-      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.qris.refund",
@@ -238,7 +249,8 @@
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md",
       "related_sources": [
         "https://docs.doku.com/accept-payments/no-integration-products/qris#key-features"
-      ]
+      ],
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.qris.decode",
@@ -289,7 +301,8 @@
           "merchantInfos[].acquirerName": "String max50; required for H2H"
         }
       },
-      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.qris.payment",
@@ -320,7 +333,14 @@
         }
       },
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md",
-      "notes": "Read full live schema or obtain DOKU confirmation before coding."
+      "notes": "Read full live schema or obtain DOKU confirmation before coding.",
+      "known_conflicts": [
+        "SRC-002"
+      ],
+      "blocking_fields": [
+        "request body structure"
+      ],
+      "schema_coverage": "partial_blocked"
     },
     {
       "id": "snap.qris.cancel",
@@ -358,7 +378,8 @@
           "partnerReferenceNo"
         ]
       },
-      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.va.create.shared",
@@ -397,7 +418,12 @@
         "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/permata-virtual-account.md",
         "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/cimb-virtual-account.md",
         "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bsi-virtual-account.md"
-      ]
+      ],
+      "known_conflicts": [
+        "SRC-005"
+      ],
+      "notes": "Create path/service code shared by seven inspected bank pages; payloads are bank-specific. Timestamp serialization is bank-specific; do not reuse QRIS time format for BCA VA.",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.va.bca.inquiry",
@@ -408,7 +434,8 @@
       "path": "/virtual-accounts/bi-snap-va/v1.1/transfer-va/inquiry",
       "protocol": "snap_symmetric",
       "service_code": "24",
-      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.va.bca.delete",
@@ -418,7 +445,8 @@
       "method": "DELETE",
       "path": "/virtual-accounts/bi-snap-va/v1.1/transfer-va/delete-va",
       "protocol": "snap_symmetric",
-      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.va.bca.update",
@@ -428,7 +456,8 @@
       "method": "PUT",
       "path": "/virtual-accounts/bi-snap-va/v1.1/transfer-va/update-va",
       "protocol": "snap_symmetric",
-      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.ewallet.dana.payment",
@@ -473,7 +502,8 @@
           "webRedirectUrl"
         ]
       },
-      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/dana.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/dana.md",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.ewallet.ovo.binding",
@@ -484,7 +514,8 @@
       "path": "/direct-debit/core/v1/registration-account-binding",
       "protocol": "snap_symmetric",
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md",
-      "notes": "Binding before payment. Customer verifies registered phone with OTP/PIN. One OVO account per customer per merchant."
+      "notes": "Binding before payment. Customer verifies registered phone with OTP/PIN. One OVO account per customer per merchant.",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.ewallet.ovo.balance",
@@ -494,7 +525,8 @@
       "method": "POST",
       "path": "/direct-debit/core/v1/balance-inquiry",
       "protocol": "snap_symmetric",
-      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.ewallet.ovo.payment",
@@ -508,7 +540,8 @@
       "modes": {
         "SALE": "One-time; customer OTP/PIN each payment; webRedirectUrl returned",
         "RECURRING": "Scheduled; customer OTP/PIN only at account binding; no webRedirectUrl; notification carries result"
-      }
+      },
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.ewallet.ovo.refund",
@@ -518,7 +551,8 @@
       "method": "POST",
       "path": "/direct-debit/core/v1/debit/refund",
       "protocol": "snap_symmetric",
-      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.ewallet.ovo.unbinding",
@@ -528,7 +562,8 @@
       "method": "POST",
       "path": "/direct-debit/core/v1/registration-account-unbinding",
       "protocol": "snap_symmetric",
-      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.direct_debit.allo.binding",
@@ -539,7 +574,8 @@
       "path": "/direct-debit/core/v1/registration-account-binding",
       "protocol": "snap_symmetric",
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md",
-      "notes": "Customer verifies with OTP and PIN; one Allo account can bind to one customer on one merchant."
+      "notes": "Customer verifies with OTP and PIN; one Allo account can bind to one customer on one merchant.",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.direct_debit.allo.balance",
@@ -549,7 +585,8 @@
       "method": "POST",
       "path": "/direct-debit/core/v1/balance-inquiry",
       "protocol": "snap_symmetric",
-      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.direct_debit.allo.payment",
@@ -560,7 +597,8 @@
       "path": "/direct-debit/core/v1/debit/payment-host-to-host",
       "protocol": "snap_symmetric",
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md",
-      "notes": "Customer token is included; OTP/PIN verification on every payment."
+      "notes": "Customer token is included; OTP/PIN verification on every payment.",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.direct_debit.allo.refund",
@@ -571,7 +609,8 @@
       "path": "/direct-debit/core/v1/debit/refund",
       "protocol": "snap_symmetric",
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md",
-      "notes": "Full and partial refunds for a previous successful payment are explicitly documented."
+      "notes": "Full and partial refunds for a previous successful payment are explicitly documented.",
+      "schema_coverage": "partial"
     },
     {
       "id": "snap.direct_debit.allo.unbinding",
@@ -585,13 +624,20 @@
       ],
       "protocol": "snap_symmetric",
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md",
-      "notes": "Main table and embedded OpenAPI path reference differ. Confirm the deployed contract with DOKU before using either path."
+      "notes": "Main table and embedded OpenAPI path reference differ. Confirm the deployed contract with DOKU before using either path.",
+      "known_conflicts": [
+        "SRC-003"
+      ],
+      "blocking_fields": [
+        "endpoint path"
+      ],
+      "schema_coverage": "partial_blocked"
     },
     {
       "id": "non_snap.alfa.dgpc",
       "product": "Non-SNAP O2O",
       "provider": "Alfa Group",
-      "status": "SPEC_EXTRACTED",
+      "status": "NEEDS_CONFIRMATION",
       "method": "POST",
       "path": "/alfa-online-to-offline/v2/payment-code",
       "protocol": "non_snap",
@@ -634,13 +680,21 @@
           "expired_date_utc"
         ]
       },
-      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md",
+      "known_conflicts": [
+        "SRC-004"
+      ],
+      "blocking_fields": [
+        "online_to_offline_info.reusable_status wire type"
+      ],
+      "notes": "Path and field constraints are extracted, but the schema table type label conflicts with JSON examples. Confirm whether wire type is JSON boolean or numeric before production.",
+      "schema_coverage": "partial_blocked"
     },
     {
       "id": "non_snap.alfa.mgpc",
       "product": "Non-SNAP O2O",
       "provider": "Alfa Group",
-      "status": "SPEC_EXTRACTED",
+      "status": "NEEDS_CONFIRMATION",
       "method": "POST",
       "path": "/alfa-online-to-offline/v2/merchant-payment-code",
       "protocol": "non_snap",
@@ -667,7 +721,15 @@
           "customer.email": "Optional max128"
         }
       },
-      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md",
+      "known_conflicts": [
+        "SRC-004"
+      ],
+      "blocking_fields": [
+        "online_to_offline_info.reusable_status wire type"
+      ],
+      "notes": "Path and field constraints are extracted, but the schema table type label conflicts with JSON examples. Confirm whether wire type is JSON boolean or numeric before production.",
+      "schema_coverage": "partial_blocked"
     },
     {
       "id": "non_snap.alfa.dipc",
@@ -703,7 +765,8 @@
         }
       },
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md",
-      "notes": "Register separate Sandbox and Production Inquiry URLs. This is an inquiry decision; DOKU sends a separate payment notification after actual payment."
+      "notes": "Register separate Sandbox and Production Inquiry URLs. This is an inquiry decision; DOKU sends a separate payment notification after actual payment.",
+      "schema_coverage": "partial"
     },
     {
       "id": "non_snap.alfa.patch_payment_code",
@@ -730,7 +793,8 @@
           "customer.name": "Update operation documents max40"
         }
       },
-      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md"
+      "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md",
+      "schema_coverage": "partial"
     },
     {
       "id": "non_snap.indomaret.o2o",
@@ -743,7 +807,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/indomaret.md",
-      "notes": "Do not copy Alfa Group schema; retrieve and extract the dedicated Indomaret page before coding."
+      "notes": "Do not copy Alfa Group schema; retrieve and extract the dedicated Indomaret page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "snap.b2b2c_token",
@@ -752,7 +817,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/get-token-api/b2b2c.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "snap.va.bjb",
@@ -761,7 +827,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bjb-virtual-account.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "snap.va.sinarmas",
@@ -770,7 +837,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/sinarmas-virtual-account.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "snap.va.bnc",
@@ -779,7 +847,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bnc-virtual-account.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "snap.va.btn",
@@ -788,7 +857,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/btn-virtual-account.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "snap.va.bss",
@@ -797,7 +867,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bss-virtual-account.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "snap.ewallet.isaku",
@@ -806,7 +877,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/i.saku.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "snap.ewallet.shopeepay",
@@ -815,7 +887,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/shopeepay.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "snap.direct_debit.bri",
@@ -824,7 +897,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/bri-direct-debit.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "snap.direct_debit.cimb",
@@ -833,7 +907,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/cimb-direct-debit.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "snap.direct_debit.mandiri",
@@ -842,7 +917,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/mandiri-direct-debit.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "non_snap.card.family",
@@ -851,7 +927,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "non_snap.card.payment_page",
@@ -860,7 +937,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/payment-page-integration-guide.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "non_snap.card.host_to_host",
@@ -869,7 +947,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/host-to-host-integration-guide.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "non_snap.card.doku_js",
@@ -878,7 +957,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/doku-js-integration-guide.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "non_snap.card.refund",
@@ -887,7 +967,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/refund.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "non_snap.card.tokenization",
@@ -896,7 +977,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/tokenization.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "non_snap.ewallet.ovo",
@@ -905,7 +987,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/e-wallet/ovo-push-payment.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "non_snap.ewallet.linkaja",
@@ -914,7 +997,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/e-wallet/linkaja.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "non_snap.paylater.akulaku",
@@ -923,7 +1007,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/paylater/akulaku.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "non_snap.paylater.kredivo",
@@ -932,7 +1017,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/paylater/kredivo.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "non_snap.paylater.indodana",
@@ -941,7 +1027,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/paylater/indodana.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "non_snap.digital_banking.jenius",
@@ -950,7 +1037,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/digital-banking/jenius-pay.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "payout.kirim_doku.account_inquiry",
@@ -959,7 +1047,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/payout/kirim-doku/account-inquiry.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "payout.kirim_doku.balance_inquiry",
@@ -968,7 +1057,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/payout/kirim-doku/balance-inquiry.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "payout.kirim_doku.transfer_bank",
@@ -977,7 +1067,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/payout/kirim-doku/transfer-bank.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "payout.kirim_doku.check_status",
@@ -986,7 +1077,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/payout/kirim-doku/check-status.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "payout.refund_service.health_check",
@@ -995,7 +1087,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/payout/refund-service/health-check.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "payout.refund_service.initiate",
@@ -1004,7 +1097,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/payout/refund-service/initiate-refund.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "payout.refund_service.check_status",
@@ -1013,7 +1107,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/payout/refund-service/check-status-refund.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "payout.refund_service.void",
@@ -1022,7 +1117,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/payout/refund-service/void.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "payout.refund_service.notify",
@@ -1031,7 +1127,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/payout/refund-service/notify.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "partner.check_requirements",
@@ -1040,7 +1137,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/partnership/partner-api/check-requirements-api.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "partner.generate_token",
@@ -1049,7 +1147,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/partnership/partner-api/generate-token-api.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "partner.upload_file",
@@ -1058,7 +1157,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/partnership/partner-api/upload-file-api.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "partner.business_registration",
@@ -1067,7 +1167,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/partnership/partner-api/business-registration-api.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "partner.create_business_lite",
@@ -1076,7 +1177,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/partnership/partner-api/create-business-lite-api.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "partner.get_business_data",
@@ -1085,7 +1187,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/partnership/partner-api/get-business-data-api.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "flexibill.account_billing.batch_upload",
@@ -1094,7 +1197,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/flexibill/account-billing/batch-upload.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "flexibill.account_billing.recurring_registration",
@@ -1103,7 +1207,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/flexibill/account-billing/billing-recurring-registration.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "flexibill.subscription.authentication",
@@ -1112,7 +1217,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/flexibill/subscription-and-billing/authentication.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "flexibill.subscription.generate_bill",
@@ -1121,7 +1227,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/flexibill/subscription-and-billing/generate-bill.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "flexibill.subscription.create",
@@ -1130,7 +1237,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/flexibill/subscription-and-billing/create-subscription.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "flexibill.subscription.inquiry",
@@ -1139,7 +1247,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/flexibill/subscription-and-billing/inquiry-bill.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "flexibill.subscription.webhook",
@@ -1148,7 +1257,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/flexibill/subscription-and-billing/webhook-payload.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "paychat.send_whatsapp",
@@ -1157,7 +1267,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/paychat-api/send-whatsapp-message.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "settlement.split",
@@ -1166,7 +1277,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/finance-and-settlement/split-settlement.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "settlement.custom_report",
@@ -1175,7 +1287,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/finance-and-settlement/custom-settlement-report.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "settlement.hold_release",
@@ -1184,7 +1297,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/finance-and-settlement/hold-and-release-settlement.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "settlement.bank_registration",
@@ -1193,7 +1307,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/finance-and-settlement/bulk-registration-bank.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "wallet.sub_account.v1",
@@ -1202,7 +1317,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/wallet-as-a-service/sub-account/sub-account-v1.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "wallet.sub_account.v2",
@@ -1211,7 +1327,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/wallet-as-a-service/sub-account/sub-account-v2.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "wallet.sub_account.v2.integration",
@@ -1220,7 +1337,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/wallet-as-a-service/sub-account/sub-account-v2/integration-guide.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "wallet.embedded",
@@ -1229,7 +1347,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/wallet-as-a-service/embedded-wallet.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "mcp.server",
@@ -1238,7 +1357,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/doku-mcp-server.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     },
     {
       "id": "o2o.indomaret",
@@ -1247,7 +1367,8 @@
       "method": null,
       "path": null,
       "source": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/indomaret.md",
-      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding."
+      "notes": "Operation is indexed by the current official DOKU developer reference. Method/path/schema/auth have not been extracted in this knowledge-base revision; inspect the exact source page before coding.",
+      "schema_coverage": "discovery_only"
     }
   ],
   "discovered_operation_count": 57

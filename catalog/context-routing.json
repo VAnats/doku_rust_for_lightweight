@@ -31,11 +31,12 @@
         "non_snap"
       ],
       "required_docs": [
-        "docs/products/checkout.md"
+        "docs/ai/quickrefs/checkout.md"
       ],
       "optional_docs": [
         "docs/workflows/checkout.md",
-        "docs/ai/payment-lifecycle.md"
+        "docs/ai/payment-lifecycle.md",
+        "docs/products/checkout.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",
@@ -51,10 +52,11 @@
         "snap_b2b_token_rsa"
       ],
       "required_docs": [
-        "docs/ai/protocol-selection.md"
+        "docs/ai/quickrefs/snap-b2b-token.md"
       ],
       "optional_docs": [
-        "docs/products/snap-virtual-account.md"
+        "docs/products/snap-virtual-account.md",
+        "docs/ai/protocol-selection.md"
       ],
       "code_docs": [
         "docs/ai/rust-implementation-playbook.md",

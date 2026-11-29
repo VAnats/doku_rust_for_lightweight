@@ -45,3 +45,20 @@ class KnowledgeBaseTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_qris_uses_quickref_not_full_product_guide(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = str(Path(temp) / "qris-context.md")
+            result = self.run_tool("--task", "snap.qris.generate", "--output", output)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            packed = Path(output).read_text(encoding="utf-8")
+            self.assertIn("SNAP QRIS — quick reference", packed)
+            self.assertIn("snap.qris.generate", packed)
+            self.assertNotIn("SNAP QRIS - extracted product specification", packed)
+            self.assertNotIn("Refund Service", packed)
+
+    def test_max_token_limit_does_not_silently_truncate(self):
+        result = self.run_tool("--task", "snap.qris.generate", "--max-tokens", "1")
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("no content was silently truncated", result.stderr)

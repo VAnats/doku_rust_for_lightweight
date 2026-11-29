@@ -12,19 +12,19 @@ This repository is a documentation and reference corpus, not an SDK. Coverage is
 - \`tools/build_context.py\`: context-pack generator.
 - \`tools/audit_kb.py\`: local integrity and route validation.
 
-Current operation status distribution is calculated from the JSON catalogue. Use the catalogue itself for exact counts rather than copying totals into prompts.
+Current operation status distribution is calculated from the JSON catalogue. Current status distribution: 22 SPEC_EXTRACTED, 5 NEEDS_CONFIRMATION and 57 DISCOVERED. All extracted records currently remain partial; no operation is marked as a complete end-to-end specification. Use the catalogue itself for exact counts rather than copying totals into prompts.
 
 ## Extracted contracts
 
 - Non-SNAP request and response signature canonicalization.
-- SNAP B2B RSA access-token signature.
+- SNAP B2B RSA access-token signature; timestamp serialization marked NEEDS_CONFIRMATION because source prose/sample conflict.
 - SNAP symmetric HMAC-SHA512 and SNAP asymmetric RSA transaction signatures.
 - DOKU Checkout create payment.
 - SNAP QRIS Generate, Query, Refund, Decode, Payment and Cancel/Expire. Payment body is NEEDS_CONFIRMATION due to a published OpenAPI mismatch.
 - SNAP VA Create path/service code shared by seven inspected bank guides.
 - BCA VA Direct Inquiry, Delete and Update operations.
 - DANA one-time payment; OVO binding/balance/payment/refund/unbinding; Allo Bank binding/balance/payment/refund/unbinding. Allo unbinding path is NEEDS_CONFIRMATION.
-- Alfa O2O DGPC, MGPC, DIPC and PATCH update/cancel.
+- Alfa O2O DGPC, MGPC, DIPC and PATCH update/cancel. DGPC/MGPC reusable_status wire type is NEEDS_CONFIRMATION.
 
 ## Discovery-only coverage
 
@@ -36,6 +36,10 @@ The operation catalogue also indexes provider/product sources for:
 - MCP Server.
 
 For these records, \`method\` and \`path\` intentionally remain null until extracted from the exact source. Do not generate requests from discovery-only records.
+
+## Schema completeness
+
+Evidence status and schema completeness are separate dimensions. `SPEC_EXTRACTED` means known endpoint facts have been transcribed; it does not imply every request/response property, code, callback and edge case is present. Each operation includes `schema_coverage`: `discovery_only`, `partial`, `partial_blocked` or `full`. No operation should be treated as fully complete unless its record explicitly says `full` and is supported by complete current source evidence.
 
 ## Evidence meanings
 

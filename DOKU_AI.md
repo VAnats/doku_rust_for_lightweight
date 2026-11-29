@@ -10,7 +10,7 @@ python tools/build_context.py --list
 python tools/build_context.py --task snap.qris.generate --for-code --output .ai-context.md
 ```
 
-Read only the matching operation/protocol records and routed documents. Use `--deep` only when end-to-end analysis is requested. Add a route when a task is missing; do not dump all docs.
+Read only the matching operation/protocol records and routed documents. Use `--deep` only when end-to-end analysis is requested. Add a route when a task is missing; do not dump all docs. Generated `.ai-context.md` is disposable and ignored by Git.
 
 ## Authority order
 1. Exact current DOKU page for the operation.
@@ -25,7 +25,7 @@ Official indexes: https://developers.doku.com/llms.txt and https://docs.doku.com
 - Never invent path, method, header, field, enum, response code, channel ID, entitlement, credential or retry behavior.
 - Select protocol per operation: Non-SNAP HMAC-SHA256; SNAP B2B token RSA; SNAP symmetric HMAC-SHA512; SNAP asymmetric RSA; legacy/product-specific; or MCP auth. They are not interchangeable.
 - If an official source conflicts with itself, mark NEEDS_CONFIRMATION. Do not generate a production request from an arbitrary choice.
-- Mark evidence honestly: DISCOVERED, DOCUMENTED, SPEC_EXTRACTED, RUST_EXAMPLE, TESTED_SANDBOX, VERIFIED.
+- Mark evidence honestly: DISCOVERED, DOCUMENTED, SPEC_EXTRACTED, NEEDS_CONFIRMATION, RUST_EXAMPLE, TESTED_SANDBOX, VERIFIED. Also inspect each operation's schema_coverage: discovery_only, partial, partial_blocked or full. SPEC_EXTRACTED does not mean the complete OpenAPI schema is transcribed.
 - Rust: serialize once, sign the exact bytes sent, preserve request path/query, follow endpoint timestamp, verify responses where required, and never log secrets.
 - Payment/refund/payout timeout is ambiguous: reconcile before retry. Webhooks verify raw bytes and are idempotent. Redirect is not payment proof.
 - Confirm merchant activation, region, credential scope and environment. Public docs do not grant entitlement.

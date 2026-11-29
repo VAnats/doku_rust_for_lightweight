@@ -74,6 +74,19 @@ def main() -> int:
         for field in ("id", "product", "status", "source"):
             if not operation.get(field):
                 errors.append(f"Operation missing {field}: {operation.get('id')}")
+        schema_coverage = operation.get("schema_coverage")
+        if schema_coverage not in {"discovery_only", "partial", "partial_blocked", "full"}:
+            errors.append(f"Operation {operation.get('id')} has invalid schema_coverage: {schema_coverage}")
+        if operation.get("status") == "DISCOVERED" and schema_coverage != "discovery_only":
+            errors.append(f"DISCOVERED operation {operation.get('id')} must use discovery_only coverage")
+        if operation.get("status") == "NEEDS_CONFIRMATION" and schema_coverage != "partial_blocked":
+            errors.append(f"NEEDS_CONFIRMATION operation {operation.get('id')} must use partial_blocked coverage")
+        if operation.get("status") == "SPEC_EXTRACTED" and schema_coverage not in {"partial", "full"}:
+            errors.append(f"SPEC_EXTRACTED operation {operation.get('id')} must have partial/full coverage")
+        if operation.get("status") == "SPEC_EXTRACTED" and not operation.get("method"):
+            errors.append(f"SPEC_EXTRACTED operation {operation.get('id')} has no method")
+        if operation.get("status") == "SPEC_EXTRACTED" and not operation.get("path"):
+            errors.append(f"SPEC_EXTRACTED operation {operation.get('id')} has no path")
         protocol_id = operation.get("protocol")
         if protocol_id and protocol_id not in protocol_set:
             errors.append(f"Operation {operation.get('id')} references unknown protocol {protocol_id}")
