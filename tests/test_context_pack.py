@@ -69,6 +69,30 @@ class KnowledgeBaseTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("Unknown task ID", result.stderr)
 
+    def test_va_check_status_context_is_scoped(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = str(Path(temp) / "va-status.md")
+            result = self.run_tool(
+                "--task", "snap.va.check_status", "--for-code", "--output", output
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            packed = Path(output).read_text(encoding="utf-8")
+            self.assertIn("/orders/v1.0/transfer-va/status", packed)
+            self.assertIn("SNAP Virtual Account", packed)
+            self.assertNotIn("snap.qris.generate", packed)
+
+    def test_direct_debit_check_status_context_is_scoped(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = str(Path(temp) / "debit-status.md")
+            result = self.run_tool(
+                "--task", "snap.direct_debit.check_status", "--output", output
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            packed = Path(output).read_text(encoding="utf-8")
+            self.assertIn("/orders/v1.0/debit/status", packed)
+            self.assertIn('"03": "Pending"', packed)
+            self.assertNotIn("checkout.create_payment", packed)
+
     def test_list_tasks(self):
         result = self.run_tool("--list")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
