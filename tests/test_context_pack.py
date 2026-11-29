@@ -7,30 +7,62 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PYTHON = sys.executable
 
+
 class KnowledgeBaseTests(unittest.TestCase):
     def run_tool(self, *args):
         return subprocess.run(
             [PYTHON, str(ROOT / "tools" / "build_context.py"), *args],
-            cwd=ROOT, text=True, capture_output=True, check=False
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
         )
 
     def test_audit_passes(self):
         result = subprocess.run(
             [PYTHON, str(ROOT / "tools" / "audit_kb.py")],
-            cwd=ROOT, text=True, capture_output=True, check=False
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("Knowledge-base audit PASSED", result.stdout)
 
-    def test_qris_context_pack_is_scoped(self):
+    def test_qris_code_context_is_scoped(self):
         with tempfile.TemporaryDirectory() as temp:
             output = str(Path(temp) / "qris-context.md")
-            result = self.run_tool("--task", "snap.qris.generate", "--for-code", "--output", output)
+            result = self.run_tool(
+                "--task", "snap.qris.generate", "--for-code", "--output", output
+            )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             packed = Path(output).read_text(encoding="utf-8")
             self.assertIn("snap.qris.generate", packed)
             self.assertIn("/snap-adapter/b2b/v1.0/qr/qr-mpm-generate", packed)
+            self.assertIn("SNAP symmetric transactional signature", packed)
+            self.assertIn("pub fn sign_snap_symmetric", packed)
             self.assertNotIn("checkout.create_payment", packed)
+            self.assertNotIn("DOKU Checkout - product guide", packed)
+
+    def test_qris_minimal_context_uses_quickref_not_full_guide(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = str(Path(temp) / "qris-context.md")
+            result = self.run_tool(
+                "--task", "snap.qris.generate", "--output", output
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            packed = Path(output).read_text(encoding="utf-8")
+            self.assertIn("SNAP QRIS — quick reference", packed)
+            self.assertIn("snap.qris.generate", packed)
+            self.assertNotIn("SNAP QRIS - extracted product specification", packed)
+            self.assertNotIn("Refund Service", packed)
+
+    def test_max_token_limit_fails_without_truncating(self):
+        result = self.run_tool(
+            "--task", "snap.qris.generate", "--max-tokens", "1"
+        )
+        self.assertEqual(result.returncode, 3)
+        self.assertIn("no content was silently truncated", result.stderr)
 
     def test_unknown_task_fails_clearly(self):
         result = self.run_tool("--task", "does.not.exist")
@@ -43,22 +75,6 @@ class KnowledgeBaseTests(unittest.TestCase):
         self.assertIn("snap.qris.generate", result.stdout)
         self.assertIn("non_snap.alfa.dipc", result.stdout)
 
+
 if __name__ == "__main__":
     unittest.main()
-
-
-    def test_qris_uses_quickref_not_full_product_guide(self):
-        with tempfile.TemporaryDirectory() as temp:
-            output = str(Path(temp) / "qris-context.md")
-            result = self.run_tool("--task", "snap.qris.generate", "--output", output)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            packed = Path(output).read_text(encoding="utf-8")
-            self.assertIn("SNAP QRIS — quick reference", packed)
-            self.assertIn("snap.qris.generate", packed)
-            self.assertNotIn("SNAP QRIS - extracted product specification", packed)
-            self.assertNotIn("Refund Service", packed)
-
-    def test_max_token_limit_does_not_silently_truncate(self):
-        result = self.run_tool("--task", "snap.qris.generate", "--max-tokens", "1")
-        self.assertEqual(result.returncode, 3)
-        self.assertIn("no content was silently truncated", result.stderr)
