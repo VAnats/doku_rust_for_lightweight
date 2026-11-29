@@ -32,7 +32,7 @@ class NonSnapCardRefundFixtureTests(unittest.TestCase):
     def test_business_error_shape(self):
         item = self.load("non-snap-card-refund-error.json")
         for field in item["assertions"]["required_error_fields"]:
-            self.assertIn(field, item["response"]["error"])
+            self.assertIsNotNone(dotted_get(item["response"], field))
         self.assertIn(item["response"]["error"]["code"], item["assertions"]["known_error_examples"])
 
 
