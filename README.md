@@ -15,7 +15,7 @@ This repository is intended to become a practical Rust counterpart to the offici
 | Area | Current implementation |
 |---|---|
 | Environment selection | Sandbox and production base URLs |
-| Non-SNAP authentication | HMAC-SHA256 canonical request signature and POST digest |
+| Non-SNAP authentication | HMAC-SHA256 request signature, POST digest and response-signature verifier |
 | SNAP B2B token | RSA SHA256withRSA signing and token request |
 | SNAP transactions | HMAC-SHA512 signing and generic signed HTTP request |
 | DOKU Checkout | Create-payment helper |
