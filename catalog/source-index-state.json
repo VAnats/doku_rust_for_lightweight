@@ -1,0 +1,1933 @@
+{
+  "schema_version": 1,
+  "indexes": {
+    "developers": {
+      "url": "https://developers.doku.com/llms.txt",
+      "sha256": "552174183e48ebfb8fe057aa566b948c7d44c1b8c8c9556f363cbe61ea27feb2",
+      "snapshot": "developers-552174183e48ebfb.json",
+      "checked_at": "2026-11-30T14:01:55+00:00",
+      "link_count": 180,
+      "links": [
+        {
+          "title": "Get Started with DOKU API",
+          "url": "https://developers.doku.com/get-started-with-doku-api.md",
+          "description": "Welcome to the DOKU API reference documentation, your comprehensive guide to seamlessly integrate our Payment Gateway, Wallet, Billing, and other services into your applications."
+        },
+        {
+          "title": "User Registration",
+          "url": "https://developers.doku.com/get-started-with-doku-api/user-registration.md",
+          "description": ""
+        },
+        {
+          "title": "Idempotency Request",
+          "url": "https://developers.doku.com/get-started-with-doku-api/idempotency-request.md",
+          "description": ""
+        },
+        {
+          "title": "Notification",
+          "url": "https://developers.doku.com/get-started-with-doku-api/notification.md",
+          "description": ""
+        },
+        {
+          "title": "Setup Notification URL",
+          "url": "https://developers.doku.com/get-started-with-doku-api/notification/setup-notification-url.md",
+          "description": ""
+        },
+        {
+          "title": "HTTP Notification Sample for SNAP",
+          "url": "https://developers.doku.com/get-started-with-doku-api/notification/http-notification-sample-for-snap.md",
+          "description": "HTTP Notification sample for SNAP Payment Methods"
+        },
+        {
+          "title": "HTTP Notification Sample - Non SNAP",
+          "url": "https://developers.doku.com/get-started-with-doku-api/notification/http-notification-sample-non-snap.md",
+          "description": "HTTP Notification Sample for Payment Method Non SNAP"
+        },
+        {
+          "title": "Best Practice",
+          "url": "https://developers.doku.com/get-started-with-doku-api/notification/best-practice.md",
+          "description": ""
+        },
+        {
+          "title": "Retry Notification",
+          "url": "https://developers.doku.com/get-started-with-doku-api/notification/retry-notification.md",
+          "description": ""
+        },
+        {
+          "title": "Override Notification URL",
+          "url": "https://developers.doku.com/get-started-with-doku-api/notification/override-notification-url.md",
+          "description": ""
+        },
+        {
+          "title": "Signature Component",
+          "url": "https://developers.doku.com/get-started-with-doku-api/signature-component.md",
+          "description": ""
+        },
+        {
+          "title": "Non-SNAP",
+          "url": "https://developers.doku.com/get-started-with-doku-api/signature-component/non-snap.md",
+          "description": ""
+        },
+        {
+          "title": "Signature Component from Request Header",
+          "url": "https://developers.doku.com/get-started-with-doku-api/signature-component/non-snap/signature-component-from-request-header.md",
+          "description": "To generate a Signature in request header, merchant need to prepare these components:"
+        },
+        {
+          "title": "Signature Componen from Response Header",
+          "url": "https://developers.doku.com/get-started-with-doku-api/signature-component/non-snap/signature-componen-from-response-header.md",
+          "description": "To validate a signature in response header, merchant need to see and check these components."
+        },
+        {
+          "title": "Signature from API Get Method",
+          "url": "https://developers.doku.com/get-started-with-doku-api/signature-component/non-snap/signature-from-api-get-method.md",
+          "description": ""
+        },
+        {
+          "title": "Sample Code",
+          "url": "https://developers.doku.com/get-started-with-doku-api/signature-component/non-snap/sample-code.md",
+          "description": ""
+        },
+        {
+          "title": "SNAP",
+          "url": "https://developers.doku.com/get-started-with-doku-api/signature-component/snap.md",
+          "description": ""
+        },
+        {
+          "title": "Symmetric Signature",
+          "url": "https://developers.doku.com/get-started-with-doku-api/signature-component/snap/symmetric-signature.md",
+          "description": ""
+        },
+        {
+          "title": "Asymmetric Signature",
+          "url": "https://developers.doku.com/get-started-with-doku-api/signature-component/snap/asymmetric-signature.md",
+          "description": ""
+        },
+        {
+          "title": "Response Code",
+          "url": "https://developers.doku.com/get-started-with-doku-api/response-code.md",
+          "description": ""
+        },
+        {
+          "title": "HTTP Status and Case Code",
+          "url": "https://developers.doku.com/get-started-with-doku-api/response-code/http-status-and-case-code.md",
+          "description": ""
+        },
+        {
+          "title": "Check Status API",
+          "url": "https://developers.doku.com/get-started-with-doku-api/check-status-api.md",
+          "description": ""
+        },
+        {
+          "title": "Non-SNAP",
+          "url": "https://developers.doku.com/get-started-with-doku-api/check-status-api/non-snap.md",
+          "description": ""
+        },
+        {
+          "title": "SNAP",
+          "url": "https://developers.doku.com/get-started-with-doku-api/check-status-api/snap.md",
+          "description": "To get the status of a transaction, you can send a request to DOKU Check Status API. It will response with the transaction status."
+        },
+        {
+          "title": "Retrieve Payment Credential",
+          "url": "https://developers.doku.com/get-started-with-doku-api/retrieve-payment-credential.md",
+          "description": ""
+        },
+        {
+          "title": "DOKU Checkout",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout.md",
+          "description": ""
+        },
+        {
+          "title": "Integration Guide",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/integration-guide.md",
+          "description": ""
+        },
+        {
+          "title": "Backend Integration",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/integration-guide/backend-integration.md",
+          "description": ""
+        },
+        {
+          "title": "Frontend Integration",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/integration-guide/frontend-integration.md",
+          "description": ""
+        },
+        {
+          "title": "Simulate Payment and Notification",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/integration-guide/simulate-payment-and-notification.md",
+          "description": ""
+        },
+        {
+          "title": "Configuration",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/configuration.md",
+          "description": ""
+        },
+        {
+          "title": "Supported Payment Methods",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/configuration/supported-payment-methods.md",
+          "description": ""
+        },
+        {
+          "title": "Checkout Settings",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/configuration/checkout-settings.md",
+          "description": ""
+        },
+        {
+          "title": "Collect Customer Information",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/configuration/collect-customer-information.md",
+          "description": ""
+        },
+        {
+          "title": "Last Used Payment Channels",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/configuration/last-used-payment-channels.md",
+          "description": ""
+        },
+        {
+          "title": "Order & Notification Handling",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/order-and-notification-handling.md",
+          "description": ""
+        },
+        {
+          "title": "Automated Email Notifications",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/order-and-notification-handling/automated-email-notifications.md",
+          "description": ""
+        },
+        {
+          "title": "Order Status for Checkout Page",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/order-and-notification-handling/order-status-for-checkout-page.md",
+          "description": ""
+        },
+        {
+          "title": "Expired Notification",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/order-and-notification-handling/expired-notification.md",
+          "description": ""
+        },
+        {
+          "title": "Recover Abandoned Cart",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/order-and-notification-handling/recover-abandoned-cart.md",
+          "description": ""
+        },
+        {
+          "title": "Cancel Order API",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/order-and-notification-handling/cancel-order-api.md",
+          "description": ""
+        },
+        {
+          "title": "Additional Feature",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/additional-feature.md",
+          "description": ""
+        },
+        {
+          "title": "Tokenization",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/additional-feature/tokenization.md",
+          "description": ""
+        },
+        {
+          "title": "Google Pay™",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/additional-feature/google-pay-tm.md",
+          "description": ""
+        },
+        {
+          "title": "Integration Guide",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/additional-feature/google-pay-tm/integration-guide.md",
+          "description": ""
+        },
+        {
+          "title": "Additional Feature and Information",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/additional-feature/google-pay-tm/additional-feature-and-information.md",
+          "description": ""
+        },
+        {
+          "title": "Promo on DOKU Checkout Page",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/additional-feature/promo-on-doku-checkout-page.md",
+          "description": "How to apply promo in checkout page"
+        },
+        {
+          "title": "Track Campaign Source on Google Analytics",
+          "url": "https://developers.doku.com/accept-payments/doku-checkout/additional-feature/track-campaign-source-on-google-analytics.md",
+          "description": "DOKU Checkout now supports the ability to track campaign sources through Google Analytics (GA). This feature allows merchants to attribute transactions to specific marketing campaigns by passing UTM."
+        },
+        {
+          "title": "Direct API",
+          "url": "https://developers.doku.com/accept-payments/direct-api.md",
+          "description": "Create your own payment page from scratch!"
+        },
+        {
+          "title": "Non-SNAP",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap.md",
+          "description": ""
+        },
+        {
+          "title": "Card",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/card.md",
+          "description": ""
+        },
+        {
+          "title": "Custom Signature Generation Guide for Check 3DS & Charge APIs (MPI Forward Message Merchants)",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/custom-signature-generation-guide-for-check-3ds-and-charge-apis-mpi-forward-message-merchants.md",
+          "description": "This guide details how merchants enrolled in CUSTOM\\_SIGNATURE\\_VALIDATION generate the Signature header for the Cards Host-to-host API ."
+        },
+        {
+          "title": "Payment Page Integration Guide",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/payment-page-integration-guide.md",
+          "description": ""
+        },
+        {
+          "title": "Host-To-Host Integration Guide",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/host-to-host-integration-guide.md",
+          "description": ""
+        },
+        {
+          "title": "DOKU JS Integration Guide",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/doku-js-integration-guide.md",
+          "description": ""
+        },
+        {
+          "title": "Refund",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/refund.md",
+          "description": ""
+        },
+        {
+          "title": "Tokenization",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/tokenization.md",
+          "description": ""
+        },
+        {
+          "title": "Mastercard Automatic Billing Updater (ABU) Integration Guide",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/mastercard-automatic-billing-updater-abu-integration-guide.md",
+          "description": "ABU is a service that allows you as DOKU merchants to inquire about the validity or changes in Customer's Cards Information. This service is open to PCI DSS merchants only"
+        },
+        {
+          "title": "Backend Integration",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/card/mastercard-automatic-billing-updater-abu-integration-guide/backend-integration.md",
+          "description": ""
+        },
+        {
+          "title": "e-Wallet",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/e-wallet.md",
+          "description": ""
+        },
+        {
+          "title": "Overview",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/e-wallet/overview.md",
+          "description": ""
+        },
+        {
+          "title": "OVO Push Payment",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/e-wallet/ovo-push-payment.md",
+          "description": "OVO Push Payment API Explanation"
+        },
+        {
+          "title": "LinkAja",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/e-wallet/linkaja.md",
+          "description": ""
+        },
+        {
+          "title": "Paylater",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/paylater.md",
+          "description": ""
+        },
+        {
+          "title": "Akulaku",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/paylater/akulaku.md",
+          "description": ""
+        },
+        {
+          "title": "Kredivo",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/paylater/kredivo.md",
+          "description": ""
+        },
+        {
+          "title": "Indodana",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/paylater/indodana.md",
+          "description": ""
+        },
+        {
+          "title": "Digital Banking",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/digital-banking.md",
+          "description": ""
+        },
+        {
+          "title": "Jenius Pay",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/digital-banking/jenius-pay.md",
+          "description": ""
+        },
+        {
+          "title": "Convenience Store",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store.md",
+          "description": ""
+        },
+        {
+          "title": "Alfa Group",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/alfa-group.md",
+          "description": ""
+        },
+        {
+          "title": "Indomaret",
+          "url": "https://developers.doku.com/accept-payments/direct-api/non-snap/convenience-store/indomaret.md",
+          "description": ""
+        },
+        {
+          "title": "SNAP",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap.md",
+          "description": ""
+        },
+        {
+          "title": "Integration Guide",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide.md",
+          "description": ""
+        },
+        {
+          "title": "Get Token API",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/get-token-api.md",
+          "description": "This API will used in Request Header."
+        },
+        {
+          "title": "B2B",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/get-token-api/b2b.md",
+          "description": "How to generate token B2B"
+        },
+        {
+          "title": "B2B2C",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/get-token-api/b2b2c.md",
+          "description": ""
+        },
+        {
+          "title": "Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account.md",
+          "description": ""
+        },
+        {
+          "title": "BJB Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bjb-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is BJB to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with BJB Virtual Account here."
+        },
+        {
+          "title": "Sinarmas Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/sinarmas-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is Sinarmas to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with Sinarmas Virtual Account here."
+        },
+        {
+          "title": "BCA Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bca-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is BCA to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with BCA Virtual Account here."
+        },
+        {
+          "title": "BRI Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bri-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is BRI to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with BRI Virtual Account here."
+        },
+        {
+          "title": "Mandiri Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/mandiri-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is Mandiri to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with Mandiri Virtual Account here."
+        },
+        {
+          "title": "BNI Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bni-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is BNI to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with BNI Virtual Account here."
+        },
+        {
+          "title": "Permata Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/permata-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is Permata to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with Permata Virtual Account here."
+        },
+        {
+          "title": "Danamon Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/danamon-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is Danamon to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with Danamon Virtual Account here."
+        },
+        {
+          "title": "CIMB Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/cimb-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is CIMB to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with CIMB Virtual Account here."
+        },
+        {
+          "title": "BSI Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bsi-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is BSI to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with BSI Virtual Account here."
+        },
+        {
+          "title": "BNC Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bnc-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is BNC to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with BNC Virtual Account here."
+        },
+        {
+          "title": "BTN Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/btn-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is BTN to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with BTN Virtual Account here."
+        },
+        {
+          "title": "BSS Virtual Account",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/virtual-account/bss-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is BSS to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with BSS Virtual Account here."
+        },
+        {
+          "title": "E-Wallet",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet.md",
+          "description": "A digital wallet, also known as an e-wallet or mobile wallet is one of the most used payment method nowadays. E-wallet helps the customer to do the transaction easily via e-wallet mobile application."
+        },
+        {
+          "title": "DANA",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/dana.md",
+          "description": "DANA offers one time payment type that allow customer to make a payment without account binding/card registration process."
+        },
+        {
+          "title": "i.saku",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/i.saku.md",
+          "description": ""
+        },
+        {
+          "title": "OVO",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/ovo.md",
+          "description": "OVO offers 2 payment types, which are One-Time Payment and Recurring Payment. For both payment types, tokenization must be completed first before transactions can be executed."
+        },
+        {
+          "title": "ShopeePay",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/e-wallet/shopeepay.md",
+          "description": ""
+        },
+        {
+          "title": "Direct Debit",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit.md",
+          "description": "Direct debit is an electronic payment method by connecting customer's debit card or account number as a source of fund with one registration process so the payment can take place quickly and easily."
+        },
+        {
+          "title": "Allo Bank Direct Debit",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/allo-bank-direct-debit.md",
+          "description": "Allo Bank direct debit offers tokenization scheme that requires customer to input OTP and/or PIN to verify every payment."
+        },
+        {
+          "title": "BRI Direct Debit",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/bri-direct-debit.md",
+          "description": "BRI offers 2 payment schemes, which are; 1) Tokenization scheme, and 2) Recurring scheme."
+        },
+        {
+          "title": "CIMB Direct Debit",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/cimb-direct-debit.md",
+          "description": "CIMB direct debit offers tokenization scheme that requires customer to input OTP and/or PIN to verify every payment."
+        },
+        {
+          "title": "Mandiri Direct Debit",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/direct-debit/mandiri-direct-debit.md",
+          "description": "Mandiri offers 2 payment schemes, which are; 1) Tokenization scheme, and 2) Recurring scheme."
+        },
+        {
+          "title": "Kartu Kredit Indonesia Cepat Secure(KKI CPTS)",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/kartu-kredit-indonesia-cepat-secure-kki-cpts.md",
+          "description": ""
+        },
+        {
+          "title": "Host to Host Integration",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/kartu-kredit-indonesia-cepat-secure-kki-cpts/host-to-host-integration.md",
+          "description": ""
+        },
+        {
+          "title": "QRIS",
+          "url": "https://developers.doku.com/accept-payments/direct-api/snap/integration-guide/qris.md",
+          "description": "QRIS (Quick Response Code Indonesian Standard) is a QR code standard developed by Bank Indonesia and Indonesian Payment System Association (ASPI) for cashless payments in Indonesia."
+        },
+        {
+          "title": "DOKU MCP Server",
+          "url": "https://developers.doku.com/accept-payments/doku-mcp-server.md",
+          "description": "Set up DOKU MCP server to integrate DOKU APIs with your AI tools"
+        },
+        {
+          "title": "Finance and Settlement",
+          "url": "https://developers.doku.com/accept-payments/finance-and-settlement.md",
+          "description": ""
+        },
+        {
+          "title": "Split Settlement",
+          "url": "https://developers.doku.com/accept-payments/finance-and-settlement/split-settlement.md",
+          "description": ""
+        },
+        {
+          "title": "Custom Settlement Report",
+          "url": "https://developers.doku.com/accept-payments/finance-and-settlement/custom-settlement-report.md",
+          "description": ""
+        },
+        {
+          "title": "Hold and Release Settlement",
+          "url": "https://developers.doku.com/accept-payments/finance-and-settlement/hold-and-release-settlement.md",
+          "description": ""
+        },
+        {
+          "title": "Bulk Registration Bank",
+          "url": "https://developers.doku.com/accept-payments/finance-and-settlement/bulk-registration-bank.md",
+          "description": "This feature will enable merchant to manage settlement bank account via host to host protocol"
+        },
+        {
+          "title": "Postman Collection",
+          "url": "https://developers.doku.com/developer-kit/postman-collection.md",
+          "description": "Postman is a easy to use application that you can use to test REST APIs with a user-friendly interface so that you can see the API requests and the responses."
+        },
+        {
+          "title": "Libraries and SDK",
+          "url": "https://developers.doku.com/developer-kit/libraries-and-sdk.md",
+          "description": "We provide various code libraries to make your integration process easier. Simply download and see our documentation on how to implement them on your project."
+        },
+        {
+          "title": "AI Agent Toolkit",
+          "url": "https://developers.doku.com/developer-kit/ai-agent-toolkit.md",
+          "description": ""
+        },
+        {
+          "title": "Sub Account",
+          "url": "https://developers.doku.com/wallet-as-a-service/sub-account.md",
+          "description": ""
+        },
+        {
+          "title": "Sub Account V1",
+          "url": "https://developers.doku.com/wallet-as-a-service/sub-account/sub-account-v1.md",
+          "description": ""
+        },
+        {
+          "title": "Sub Account V2",
+          "url": "https://developers.doku.com/wallet-as-a-service/sub-account/sub-account-v2.md",
+          "description": ""
+        },
+        {
+          "title": "Integration Guide",
+          "url": "https://developers.doku.com/wallet-as-a-service/sub-account/sub-account-v2/integration-guide.md",
+          "description": ""
+        },
+        {
+          "title": "Embedded Wallet",
+          "url": "https://developers.doku.com/wallet-as-a-service/embedded-wallet.md",
+          "description": ""
+        },
+        {
+          "title": "Partner API",
+          "url": "https://developers.doku.com/partnership/partner-api.md",
+          "description": ""
+        },
+        {
+          "title": "Check Requirements API",
+          "url": "https://developers.doku.com/partnership/partner-api/check-requirements-api.md",
+          "description": ""
+        },
+        {
+          "title": "Generate Token API",
+          "url": "https://developers.doku.com/partnership/partner-api/generate-token-api.md",
+          "description": ""
+        },
+        {
+          "title": "Upload File API",
+          "url": "https://developers.doku.com/partnership/partner-api/upload-file-api.md",
+          "description": ""
+        },
+        {
+          "title": "Business Registration API",
+          "url": "https://developers.doku.com/partnership/partner-api/business-registration-api.md",
+          "description": ""
+        },
+        {
+          "title": "Create Business Lite API",
+          "url": "https://developers.doku.com/partnership/partner-api/create-business-lite-api.md",
+          "description": ""
+        },
+        {
+          "title": "Get Business Data API",
+          "url": "https://developers.doku.com/partnership/partner-api/get-business-data-api.md",
+          "description": ""
+        },
+        {
+          "title": "Kirim DOKU",
+          "url": "https://developers.doku.com/payout/kirim-doku.md",
+          "description": ""
+        },
+        {
+          "title": "Account Inquiry",
+          "url": "https://developers.doku.com/payout/kirim-doku/account-inquiry.md",
+          "description": ""
+        },
+        {
+          "title": "Balance Inquiry",
+          "url": "https://developers.doku.com/payout/kirim-doku/balance-inquiry.md",
+          "description": ""
+        },
+        {
+          "title": "Transfer Bank",
+          "url": "https://developers.doku.com/payout/kirim-doku/transfer-bank.md",
+          "description": ""
+        },
+        {
+          "title": "Check Status",
+          "url": "https://developers.doku.com/payout/kirim-doku/check-status.md",
+          "description": ""
+        },
+        {
+          "title": "Unpaid Notification",
+          "url": "https://developers.doku.com/payout/kirim-doku/unpaid-notification.md",
+          "description": ""
+        },
+        {
+          "title": "Refund Notification",
+          "url": "https://developers.doku.com/payout/kirim-doku/refund-notification.md",
+          "description": ""
+        },
+        {
+          "title": "Payout Link",
+          "url": "https://developers.doku.com/payout/payout-link.md",
+          "description": ""
+        },
+        {
+          "title": "Refund Service",
+          "url": "https://developers.doku.com/payout/refund-service.md",
+          "description": ""
+        },
+        {
+          "title": "Health Check",
+          "url": "https://developers.doku.com/payout/refund-service/health-check.md",
+          "description": ""
+        },
+        {
+          "title": "Initiate Refund",
+          "url": "https://developers.doku.com/payout/refund-service/initiate-refund.md",
+          "description": ""
+        },
+        {
+          "title": "Check Status Refund",
+          "url": "https://developers.doku.com/payout/refund-service/check-status-refund.md",
+          "description": ""
+        },
+        {
+          "title": "Void",
+          "url": "https://developers.doku.com/payout/refund-service/void.md",
+          "description": ""
+        },
+        {
+          "title": "Notify",
+          "url": "https://developers.doku.com/payout/refund-service/notify.md",
+          "description": ""
+        },
+        {
+          "title": "Account Billing",
+          "url": "https://developers.doku.com/flexibill/account-billing.md",
+          "description": ""
+        },
+        {
+          "title": "Batch Upload",
+          "url": "https://developers.doku.com/flexibill/account-billing/batch-upload.md",
+          "description": ""
+        },
+        {
+          "title": "Billing Recurring Registration",
+          "url": "https://developers.doku.com/flexibill/account-billing/billing-recurring-registration.md",
+          "description": "The Recurring Registration API enables merchants to onboard customers into automated recurring billing cycles (e.g., subscriptions, utility bills, or memberships)."
+        },
+        {
+          "title": "DOKU Biller",
+          "url": "https://developers.doku.com/flexibill/doku-biller.md",
+          "description": ""
+        },
+        {
+          "title": "Response Code",
+          "url": "https://developers.doku.com/flexibill/doku-biller/response-code.md",
+          "description": ""
+        },
+        {
+          "title": "Subscription and Billing",
+          "url": "https://developers.doku.com/flexibill/subscription-and-billing.md",
+          "description": ""
+        },
+        {
+          "title": "Authentication",
+          "url": "https://developers.doku.com/flexibill/subscription-and-billing/authentication.md",
+          "description": ""
+        },
+        {
+          "title": "Generate Bill",
+          "url": "https://developers.doku.com/flexibill/subscription-and-billing/generate-bill.md",
+          "description": ""
+        },
+        {
+          "title": "Create Subscription",
+          "url": "https://developers.doku.com/flexibill/subscription-and-billing/create-subscription.md",
+          "description": ""
+        },
+        {
+          "title": "Inquiry Bill",
+          "url": "https://developers.doku.com/flexibill/subscription-and-billing/inquiry-bill.md",
+          "description": ""
+        },
+        {
+          "title": "Webhook Payload",
+          "url": "https://developers.doku.com/flexibill/subscription-and-billing/webhook-payload.md",
+          "description": ""
+        },
+        {
+          "title": "Send WhatsApp Message",
+          "url": "https://developers.doku.com/paychat-api/send-whatsapp-message.md",
+          "description": ""
+        },
+        {
+          "title": "Non-SNAP",
+          "url": "https://developers.doku.com/archive/non-snap.md",
+          "description": ""
+        },
+        {
+          "title": "Tokenization V1",
+          "url": "https://developers.doku.com/archive/non-snap/tokenization-v1.md",
+          "description": ""
+        },
+        {
+          "title": "e-Wallet",
+          "url": "https://developers.doku.com/archive/non-snap/e-wallet.md",
+          "description": ""
+        },
+        {
+          "title": "DOKU e-Wallet",
+          "url": "https://developers.doku.com/archive/non-snap/e-wallet/doku-e-wallet.md",
+          "description": "Doku e-Wallet API Guide Explanation"
+        },
+        {
+          "title": "OVO Recurring",
+          "url": "https://developers.doku.com/archive/non-snap/e-wallet/ovo-recurring.md",
+          "description": ""
+        },
+        {
+          "title": "OVO Open API",
+          "url": "https://developers.doku.com/archive/non-snap/e-wallet/ovo-open-api.md",
+          "description": "OVO Open API Integration Guidance"
+        },
+        {
+          "title": "QRIS",
+          "url": "https://developers.doku.com/archive/non-snap/qris.md",
+          "description": ""
+        },
+        {
+          "title": "Notify QRIS",
+          "url": "https://developers.doku.com/archive/non-snap/qris/notify-qris.md",
+          "description": ""
+        },
+        {
+          "title": "Cards",
+          "url": "https://developers.doku.com/archive/non-snap/cards.md",
+          "description": ""
+        },
+        {
+          "title": "DOKU JS Integration Guide v 1.0.4",
+          "url": "https://developers.doku.com/archive/non-snap/cards/doku-js-integration-guide-v-1.0.4.md",
+          "description": ""
+        },
+        {
+          "title": "SNAP",
+          "url": "https://developers.doku.com/archive/snap.md",
+          "description": ""
+        },
+        {
+          "title": "Virtual Account",
+          "url": "https://developers.doku.com/archive/snap/virtual-account.md",
+          "description": ""
+        },
+        {
+          "title": "BCA v1.0",
+          "url": "https://developers.doku.com/archive/snap/virtual-account/bca-v1.0.md",
+          "description": "DOKU has partnered with various banks and one of them is BCA to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with BCA Virtual Account here."
+        },
+        {
+          "title": "BRI v1.0",
+          "url": "https://developers.doku.com/archive/snap/virtual-account/bri-v1.0.md",
+          "description": "DOKU has partnered with various banks and one of them is BRI to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with BRI Virtual Account here."
+        },
+        {
+          "title": "BNI v1.0",
+          "url": "https://developers.doku.com/archive/snap/virtual-account/bni-v1.0.md",
+          "description": "DOKU has partnered with various banks and one of them is BNI to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with BNI Virtual Account here."
+        },
+        {
+          "title": "BNC v1.0",
+          "url": "https://developers.doku.com/archive/snap/virtual-account/bnc-v1.0.md",
+          "description": "DOKU has partnered with various banks and one of them is BNC to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with BNC Virtual Account here."
+        },
+        {
+          "title": "Mandiri v1.0",
+          "url": "https://developers.doku.com/archive/snap/virtual-account/mandiri-v1.0.md",
+          "description": "DOKU has partnered with various banks and one of them is Mandiri to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with Mandiri Virtual Account here."
+        },
+        {
+          "title": "BTN v1.0",
+          "url": "https://developers.doku.com/archive/snap/virtual-account/btn-v1.0.md",
+          "description": "DOKU has partnered with various banks and one of them is BTN to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with BTN Virtual Account here."
+        },
+        {
+          "title": "Permata v1.0",
+          "url": "https://developers.doku.com/archive/snap/virtual-account/permata-v1.0.md",
+          "description": "DOKU has partnered with various banks and one of them is Permata to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with Permata Virtual Account here."
+        },
+        {
+          "title": "Danamon Virtual Account",
+          "url": "https://developers.doku.com/archive/snap/virtual-account/danamon-virtual-account.md",
+          "description": "DOKU has partnered with various banks and one of them is Danamon to provide Virtual Account Payment. Learn more about how DOKU can help you integrate with Danamon Virtual Account here."
+        },
+        {
+          "title": "e-Wallet",
+          "url": "https://developers.doku.com/archive/snap/e-wallet.md",
+          "description": ""
+        },
+        {
+          "title": "OVO Open API",
+          "url": "https://developers.doku.com/archive/snap/e-wallet/ovo-open-api.md",
+          "description": ""
+        },
+        {
+          "title": "DANA",
+          "url": "https://developers.doku.com/archive/snap/e-wallet/dana.md",
+          "description": ""
+        },
+        {
+          "title": "ShopeePay",
+          "url": "https://developers.doku.com/archive/snap/e-wallet/shopeepay.md",
+          "description": ""
+        },
+        {
+          "title": "Direct Debit",
+          "url": "https://developers.doku.com/archive/snap/direct-debit.md",
+          "description": ""
+        },
+        {
+          "title": "CIMB Direct Debit",
+          "url": "https://developers.doku.com/archive/snap/direct-debit/cimb-direct-debit.md",
+          "description": ""
+        },
+        {
+          "title": "BRI Direct Debit",
+          "url": "https://developers.doku.com/archive/snap/direct-debit/bri-direct-debit.md",
+          "description": ""
+        },
+        {
+          "title": "Allobank",
+          "url": "https://developers.doku.com/archive/snap/direct-debit/allobank.md",
+          "description": ""
+        },
+        {
+          "title": "Mandiri Direct Debit",
+          "url": "https://developers.doku.com/archive/snap/direct-debit/mandiri-direct-debit.md",
+          "description": ""
+        }
+      ]
+    },
+    "docs": {
+      "url": "https://docs.doku.com/llms.txt",
+      "sha256": "4b8a0ee45e23ab0524fda19e8237e762985b71a2e4f194daa7af8e00a9b83f78",
+      "snapshot": "docs-4b8a0ee45e23ab05.json",
+      "checked_at": "2026-11-30T14:01:55+00:00",
+      "link_count": 202,
+      "links": [
+        {
+          "title": "Introduction",
+          "url": "https://docs.doku.com/introduction.md",
+          "description": "Get Started with DOKU for your Payment Solutions"
+        },
+        {
+          "title": "Create Account",
+          "url": "https://docs.doku.com/get-started/create-account.md",
+          "description": "Sign up and gain access to DOKU Dashboard"
+        },
+        {
+          "title": "Activate Business",
+          "url": "https://docs.doku.com/get-started/activate-business.md",
+          "description": "Have your Business Account verified to unlock all DOKU Dashboard features"
+        },
+        {
+          "title": "🇮🇩 Business Account",
+          "url": "https://docs.doku.com/get-started/activate-business/business-account.md",
+          "description": "Have your Indonesian Business Account verified to unlock all DOKU Dashboard features"
+        },
+        {
+          "title": "🇲🇾 Business Account",
+          "url": "https://docs.doku.com/get-started/activate-business/business-account-1.md",
+          "description": "Have your Malaysian Business Account verified to unlock all DOKU Dashboard features"
+        },
+        {
+          "title": "Manage Business",
+          "url": "https://docs.doku.com/get-started/manage-business.md",
+          "description": "Use DOKU Dashboard to manage your Business Account"
+        },
+        {
+          "title": "Resubmit Rejected Data",
+          "url": "https://docs.doku.com/get-started/manage-business/resubmit-rejected-data.md",
+          "description": "Ever had any of your uploaded data being rejected by the KYB Team? Fret not! You can still update them in the dashboard for further verification."
+        },
+        {
+          "title": "Manage Team Members",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-team-members.md",
+          "description": "Add, remove, or assign roles to team members"
+        },
+        {
+          "title": "Activate Services",
+          "url": "https://docs.doku.com/get-started/manage-business/activate-services.md",
+          "description": "Enable all services offered by DOKU"
+        },
+        {
+          "title": "Manage Payment Methods",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-payment-methods.md",
+          "description": "Configure and customize available payment options for your customers"
+        },
+        {
+          "title": "Bank Transfer (Virtual Account)",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-payment-methods/bank-transfer-virtual-account.md",
+          "description": "Accept bank transfer payments automatically with Virtual Account (VA), with no manual payment verification needed."
+        },
+        {
+          "title": "Cards",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-payment-methods/cards.md",
+          "description": "Accept card payments from customers using credit or debit cards issued by banks in Indonesia and abroad."
+        },
+        {
+          "title": "QRIS",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-payment-methods/qris.md",
+          "description": "Accept payments through the various payment apps and mobile banking apps that support QRIS."
+        },
+        {
+          "title": "Set Up Integration",
+          "url": "https://docs.doku.com/get-started/manage-business/set-up-integration.md",
+          "description": "Connect your system with DOKU using API keys and integration tools"
+        },
+        {
+          "title": "Webhook / Payment Notification",
+          "url": "https://docs.doku.com/get-started/manage-business/set-up-integration/webhook-payment-notification.md",
+          "description": ""
+        },
+        {
+          "title": "Simulate Transactions",
+          "url": "https://docs.doku.com/get-started/manage-business/set-up-integration/simulate-transactions.md",
+          "description": ""
+        },
+        {
+          "title": "Manage Finances",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-finances.md",
+          "description": "Manage settlement bank accounts and fund disbursements"
+        },
+        {
+          "title": "Custom Settlement",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-finances/custom-settlement.md",
+          "description": ""
+        },
+        {
+          "title": "Split Settlement",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-finances/custom-settlement/split-settlement.md",
+          "description": ""
+        },
+        {
+          "title": "Hold and Release",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-finances/custom-settlement/hold-and-release.md",
+          "description": ""
+        },
+        {
+          "title": "Custom Report",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-finances/custom-settlement/custom-report.md",
+          "description": ""
+        },
+        {
+          "title": "Refund",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-finances/refund.md",
+          "description": ""
+        },
+        {
+          "title": "Dispute",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-finances/dispute.md",
+          "description": ""
+        },
+        {
+          "title": "Manage Reports",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-reports.md",
+          "description": "View and download reports for transactions, settlements, and more"
+        },
+        {
+          "title": "Analytics",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-reports/analytics.md",
+          "description": ""
+        },
+        {
+          "title": "Transaction Report",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-reports/transaction-report.md",
+          "description": ""
+        },
+        {
+          "title": "Settlement Report",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-reports/settlement-report.md",
+          "description": ""
+        },
+        {
+          "title": "Manage Operations",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-operations.md",
+          "description": "Monitor daily business activities and ensure smooth operations"
+        },
+        {
+          "title": "Manage Customers",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-customers.md",
+          "description": "View customer data and manage transaction-related interactions"
+        },
+        {
+          "title": "Set Up a Promo",
+          "url": "https://docs.doku.com/get-started/manage-business/set-up-a-promo.md",
+          "description": ""
+        },
+        {
+          "title": "Manage Multiple Brands",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-multiple-brands.md",
+          "description": "Add and manage different brands under one Business Account"
+        },
+        {
+          "title": "Company Dashboard",
+          "url": "https://docs.doku.com/get-started/manage-business/manage-multiple-brands/company-dashboard.md",
+          "description": ""
+        },
+        {
+          "title": "Update Business Data",
+          "url": "https://docs.doku.com/get-started/manage-business/update-business-data.md",
+          "description": "Edit your company profile, documents, and contact information"
+        },
+        {
+          "title": "Manage User Account",
+          "url": "https://docs.doku.com/get-started/manage-user-account.md",
+          "description": "Update your personal account details and security settings"
+        },
+        {
+          "title": "Change Password",
+          "url": "https://docs.doku.com/get-started/manage-user-account/change-password.md",
+          "description": ""
+        },
+        {
+          "title": "Enable 2-Step Verification",
+          "url": "https://docs.doku.com/get-started/manage-user-account/enable-2-step-verification.md",
+          "description": ""
+        },
+        {
+          "title": "Supported Products by Region",
+          "url": "https://docs.doku.com/get-started/supported-products-by-region.md",
+          "description": ""
+        },
+        {
+          "title": "No-Integration Products",
+          "url": "https://docs.doku.com/accept-payments/no-integration-products.md",
+          "description": "Accept payments fast and easy without any technical integration"
+        },
+        {
+          "title": "Payment Link",
+          "url": "https://docs.doku.com/accept-payments/no-integration-products/payment-link.md",
+          "description": "Create a link instantly to collect payments from your customers"
+        },
+        {
+          "title": "Create Payment Link",
+          "url": "https://docs.doku.com/accept-payments/no-integration-products/payment-link/create-payment-link.md",
+          "description": "Generate payment links from a web dashboard, mobile app, or WhatsApp"
+        },
+        {
+          "title": "Manage Payment Link",
+          "url": "https://docs.doku.com/accept-payments/no-integration-products/payment-link/manage-payment-link.md",
+          "description": "Edit, deactivate, export, and manage notifications or invoices for your payment links"
+        },
+        {
+          "title": "Customize Checkout Page",
+          "url": "https://docs.doku.com/accept-payments/no-integration-products/payment-link/customize-checkout-page.md",
+          "description": "Customize the interface of your DOKU Checkout page"
+        },
+        {
+          "title": "Digital Catalog",
+          "url": "https://docs.doku.com/accept-payments/no-integration-products/digital-catalog.md",
+          "description": "Showcase your products with an online catalog"
+        },
+        {
+          "title": "Manage Catalog",
+          "url": "https://docs.doku.com/accept-payments/no-integration-products/digital-catalog/manage-catalog.md",
+          "description": ""
+        },
+        {
+          "title": "Manage Items",
+          "url": "https://docs.doku.com/accept-payments/no-integration-products/digital-catalog/manage-items.md",
+          "description": ""
+        },
+        {
+          "title": "Place an Order",
+          "url": "https://docs.doku.com/accept-payments/no-integration-products/digital-catalog/place-an-order.md",
+          "description": "Guide to place an order on Digital Catalog as a customer"
+        },
+        {
+          "title": "Manage Orders",
+          "url": "https://docs.doku.com/accept-payments/no-integration-products/digital-catalog/manage-orders.md",
+          "description": "Guide to manage Digital Catalog orders as merchants"
+        },
+        {
+          "title": "Customer Static VA",
+          "url": "https://docs.doku.com/accept-payments/no-integration-products/customer-static-va.md",
+          "description": "Create and manage reusable virtual accounts for your customers"
+        },
+        {
+          "title": "QRIS",
+          "url": "https://docs.doku.com/accept-payments/no-integration-products/qris.md",
+          "description": "Set up QRIS for multi-channel QR payments"
+        },
+        {
+          "title": "Virtual Terminal",
+          "url": "https://docs.doku.com/accept-payments/no-integration-products/virtual-terminal.md",
+          "description": ""
+        },
+        {
+          "title": "Integration Tools",
+          "url": "https://docs.doku.com/accept-payments/integration-tools.md",
+          "description": "Various ways to integrate with DOKU to accept payments"
+        },
+        {
+          "title": "DOKU Checkout",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/doku-checkout.md",
+          "description": "With DOKU Checkout, there's no need to build your own payment page"
+        },
+        {
+          "title": "Customize Checkout Page",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/doku-checkout/customize-checkout-page.md",
+          "description": "Customize the interface of your DOKU Checkout page"
+        },
+        {
+          "title": "Configure Notifications",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/doku-checkout/configure-notifications.md",
+          "description": ""
+        },
+        {
+          "title": "Manage Checkout Orders",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/doku-checkout/manage-checkout-orders.md",
+          "description": ""
+        },
+        {
+          "title": "Direct API",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/direct-api.md",
+          "description": "Use your own custom payment page to collect payments"
+        },
+        {
+          "title": "e-Commerce and Plugins",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/e-commerce-and-plugins.md",
+          "description": "Integrate your platform into DOKU using ready-made plugins"
+        },
+        {
+          "title": "Shopify",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/e-commerce-and-plugins/shopify.md",
+          "description": ""
+        },
+        {
+          "title": "🇮🇩 Shopify Integration",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/e-commerce-and-plugins/shopify/shopify-integration.md",
+          "description": "Integration Guide for Shopify users in Indonesia"
+        },
+        {
+          "title": "🇲🇾 Shopify Integration",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/e-commerce-and-plugins/shopify/shopify-integration-1.md",
+          "description": "Integration Guide for Shopify users in Malaysia"
+        },
+        {
+          "title": "WooCommerce (WordPress)",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/e-commerce-and-plugins/woocommerce-wordpress.md",
+          "description": ""
+        },
+        {
+          "title": "🇮🇩 WooCommerce Integration",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/e-commerce-and-plugins/woocommerce-wordpress/woocommerce-integration.md",
+          "description": "Integration Guide for WooCommerce users in Indonesia"
+        },
+        {
+          "title": "🇲🇾 WooCommerce Integration",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/e-commerce-and-plugins/woocommerce-wordpress/woocommerce-integration-1.md",
+          "description": "Integration Guide for WooCommerce users in Malaysia"
+        },
+        {
+          "title": "Adobe Commerce (Magento)",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/e-commerce-and-plugins/adobe-commerce-magento.md",
+          "description": ""
+        },
+        {
+          "title": "EasyStore",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/e-commerce-and-plugins/easystore.md",
+          "description": ""
+        },
+        {
+          "title": "🇲🇾 Easy Store Integration",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/e-commerce-and-plugins/easystore/easy-store-integration.md",
+          "description": ""
+        },
+        {
+          "title": "SDKs and Libraries",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/sdks-and-libraries.md",
+          "description": "Libraries and tools to simplify integration with DOKU"
+        },
+        {
+          "title": "DOKU MCP Server",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/doku-mcp-server.md",
+          "description": "DOKU Model Context Protocol capabilities and use cases"
+        },
+        {
+          "title": "AI Agent Toolkit",
+          "url": "https://docs.doku.com/accept-payments/integration-tools/ai-agent-toolkit.md",
+          "description": ""
+        },
+        {
+          "title": "Payment Methods",
+          "url": "https://docs.doku.com/accept-payments/payment-methods.md",
+          "description": "All payment methods/channels supported by DOKU both online and offline"
+        },
+        {
+          "title": "🇮🇩 Requirements and Limitations",
+          "url": "https://docs.doku.com/accept-payments/payment-methods/requirements-and-limitations.md",
+          "description": "Payment method activation requirements and transaction limits in Indonesia"
+        },
+        {
+          "title": "🇲🇾 Requirements and Limitations",
+          "url": "https://docs.doku.com/accept-payments/payment-methods/requirements-and-limitations-1.md",
+          "description": "Payment method activation requirements and transaction limits in Malaysia"
+        },
+        {
+          "title": "Finance & Settlement",
+          "url": "https://docs.doku.com/accept-payments/finance-and-settlement.md",
+          "description": ""
+        },
+        {
+          "title": "Settlement Time",
+          "url": "https://docs.doku.com/accept-payments/finance-and-settlement/settlement-time.md",
+          "description": ""
+        },
+        {
+          "title": "Pricing and Fees",
+          "url": "https://docs.doku.com/accept-payments/finance-and-settlement/pricing-and-fees.md",
+          "description": ""
+        },
+        {
+          "title": "Refund & Chargeback",
+          "url": "https://docs.doku.com/accept-payments/finance-and-settlement/refund-and-chargeback.md",
+          "description": ""
+        },
+        {
+          "title": "🇮🇩 Refund & Chargeback",
+          "url": "https://docs.doku.com/accept-payments/finance-and-settlement/refund-and-chargeback/refund-and-chargeback.md",
+          "description": ""
+        },
+        {
+          "title": "🇲🇾 Refund & Chargeback",
+          "url": "https://docs.doku.com/accept-payments/finance-and-settlement/refund-and-chargeback/refund-and-chargeback-1.md",
+          "description": ""
+        },
+        {
+          "title": "Promo Engine",
+          "url": "https://docs.doku.com/accept-payments/promo-engine.md",
+          "description": "Create and manage promotional campaigns to boost your sales"
+        },
+        {
+          "title": "FlexiBill",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill.md",
+          "description": ""
+        },
+        {
+          "title": "Activation",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/activation.md",
+          "description": ""
+        },
+        {
+          "title": "Subscription and Billing",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing.md",
+          "description": ""
+        },
+        {
+          "title": "Billing",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/billing.md",
+          "description": ""
+        },
+        {
+          "title": "Create Bulk Subscription",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/billing/create-bulk-subscription.md",
+          "description": ""
+        },
+        {
+          "title": "WhatsApp Portal for Subscription",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/billing/whatsapp-portal-for-subscription.md",
+          "description": ""
+        },
+        {
+          "title": "How to Create Event",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/billing/whatsapp-portal-for-subscription/how-to-create-event.md",
+          "description": ""
+        },
+        {
+          "title": "Dashboard and Monitoring",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/billing/whatsapp-portal-for-subscription/dashboard-and-monitoring.md",
+          "description": ""
+        },
+        {
+          "title": "View Subscription Billing",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/billing/view-subscription-billing.md",
+          "description": ""
+        },
+        {
+          "title": "Subscriptions",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/subscriptions.md",
+          "description": ""
+        },
+        {
+          "title": "Collection and Plan",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/subscriptions/collection-and-plan.md",
+          "description": ""
+        },
+        {
+          "title": "Create Subscription - Merchant Initiate",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/subscriptions/create-subscription-merchant-initiate.md",
+          "description": ""
+        },
+        {
+          "title": "Create Subscription - Customer Initiate",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/subscriptions/create-subscription-customer-initiate.md",
+          "description": ""
+        },
+        {
+          "title": "View Subscription Detail",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/subscriptions/view-subscription-detail.md",
+          "description": ""
+        },
+        {
+          "title": "Cancel Subscription",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/subscriptions/cancel-subscription.md",
+          "description": ""
+        },
+        {
+          "title": "System Preferences",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/system-preferences.md",
+          "description": ""
+        },
+        {
+          "title": "Template Preference",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/system-preferences/template-preference.md",
+          "description": ""
+        },
+        {
+          "title": "Webhook",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/system-preferences/webhook.md",
+          "description": ""
+        },
+        {
+          "title": "Invoice and Receipt",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/subscription-and-billing/invoice-and-receipt.md",
+          "description": ""
+        },
+        {
+          "title": "Member Center",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/member-center.md",
+          "description": ""
+        },
+        {
+          "title": "Member Management",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/member-center/member-management.md",
+          "description": ""
+        },
+        {
+          "title": "Form Management",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/member-center/form-management.md",
+          "description": ""
+        },
+        {
+          "title": "Account Billing",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/account-billing.md",
+          "description": ""
+        },
+        {
+          "title": "Account Billing Activation",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/account-billing/account-billing-activation.md",
+          "description": ""
+        },
+        {
+          "title": "Manage Recurring",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/account-billing/manage-recurring.md",
+          "description": ""
+        },
+        {
+          "title": "Billing Portal",
+          "url": "https://docs.doku.com/subscription-and-billing/flexibill/billing-portal.md",
+          "description": ""
+        },
+        {
+          "title": "PayChat",
+          "url": "https://docs.doku.com/subscription-and-billing/paychat.md",
+          "description": ""
+        },
+        {
+          "title": "WhatsApp Business (WABA)",
+          "url": "https://docs.doku.com/subscription-and-billing/paychat/whatsapp-business-waba.md",
+          "description": "Use your WhatsApp Business account to enable seamless transactions through the PayChat service, specifically intended for corporate-type merchants."
+        },
+        {
+          "title": "Activate WhatsApp Business",
+          "url": "https://docs.doku.com/subscription-and-billing/paychat/whatsapp-business-waba/activate-whatsapp-business.md",
+          "description": ""
+        },
+        {
+          "title": "Manage WhatsApp Business",
+          "url": "https://docs.doku.com/subscription-and-billing/paychat/whatsapp-business-waba/manage-whatsapp-business.md",
+          "description": ""
+        },
+        {
+          "title": "Accept Order",
+          "url": "https://docs.doku.com/subscription-and-billing/paychat/accept-order.md",
+          "description": "Collect orders in WhatsApp through a customizable bot, with no websites or app switching needed."
+        },
+        {
+          "title": "Activate & Create Event",
+          "url": "https://docs.doku.com/subscription-and-billing/paychat/accept-order/activate-and-create-event.md",
+          "description": ""
+        },
+        {
+          "title": "Manage Event",
+          "url": "https://docs.doku.com/subscription-and-billing/paychat/accept-order/manage-event.md",
+          "description": ""
+        },
+        {
+          "title": "Reports & Transaction",
+          "url": "https://docs.doku.com/subscription-and-billing/paychat/accept-order/reports-and-transaction.md",
+          "description": "Detail of each transaction from an event."
+        },
+        {
+          "title": "Bill Broadcast",
+          "url": "https://docs.doku.com/subscription-and-billing/paychat/bill-broadcast.md",
+          "description": "Send Personalized WhatsApp Messages to All Your Customers—Fast and Effortlessly"
+        },
+        {
+          "title": "Activate Bill Broadcast",
+          "url": "https://docs.doku.com/subscription-and-billing/paychat/bill-broadcast/activate-bill-broadcast.md",
+          "description": ""
+        },
+        {
+          "title": "Template & Broadcast",
+          "url": "https://docs.doku.com/subscription-and-billing/paychat/bill-broadcast/template-and-broadcast.md",
+          "description": ""
+        },
+        {
+          "title": "Reports & Transaction",
+          "url": "https://docs.doku.com/subscription-and-billing/paychat/bill-broadcast/reports-and-transaction.md",
+          "description": ""
+        },
+        {
+          "title": "Domestic Payouts",
+          "url": "https://docs.doku.com/payouts/domestic-payouts.md",
+          "description": ""
+        },
+        {
+          "title": "Bank Account Validation",
+          "url": "https://docs.doku.com/payouts/domestic-payouts/bank-account-validation.md",
+          "description": ""
+        },
+        {
+          "title": "List of Banks",
+          "url": "https://docs.doku.com/payouts/domestic-payouts/list-of-banks.md",
+          "description": ""
+        },
+        {
+          "title": "List of e-Wallets",
+          "url": "https://docs.doku.com/payouts/domestic-payouts/list-of-e-wallets.md",
+          "description": ""
+        },
+        {
+          "title": "List of Virtual Accounts",
+          "url": "https://docs.doku.com/payouts/domestic-payouts/list-of-virtual-accounts.md",
+          "description": ""
+        },
+        {
+          "title": "Refund Service",
+          "url": "https://docs.doku.com/payouts/refund-service.md",
+          "description": ""
+        },
+        {
+          "title": "Cash Out",
+          "url": "https://docs.doku.com/payouts/cash-out.md",
+          "description": ""
+        },
+        {
+          "title": "Embedded Wallet",
+          "url": "https://docs.doku.com/wallet-as-a-service/embedded-wallet.md",
+          "description": ""
+        },
+        {
+          "title": "Sub Account",
+          "url": "https://docs.doku.com/wallet-as-a-service/sub-account.md",
+          "description": ""
+        },
+        {
+          "title": "Account Management",
+          "url": "https://docs.doku.com/wallet-as-a-service/sub-account/account-management.md",
+          "description": ""
+        },
+        {
+          "title": "Collect and Route",
+          "url": "https://docs.doku.com/wallet-as-a-service/sub-account/collect-and-route.md",
+          "description": ""
+        },
+        {
+          "title": "Deposit System",
+          "url": "https://docs.doku.com/wallet-as-a-service/sub-account/deposit-system.md",
+          "description": ""
+        },
+        {
+          "title": "Fund Oversight",
+          "url": "https://docs.doku.com/wallet-as-a-service/sub-account/fund-oversight.md",
+          "description": ""
+        },
+        {
+          "title": "Dashboard and Reports",
+          "url": "https://docs.doku.com/wallet-as-a-service/sub-account/dashboard-and-reports.md",
+          "description": ""
+        },
+        {
+          "title": "FAQ",
+          "url": "https://docs.doku.com/wallet-as-a-service/sub-account/faq.md",
+          "description": ""
+        },
+        {
+          "title": "Juragan DOKU",
+          "url": "https://docs.doku.com/mobile-apps/juragan-doku.md",
+          "description": ""
+        },
+        {
+          "title": "DOKU e-Wallet",
+          "url": "https://docs.doku.com/mobile-apps/doku-e-wallet.md",
+          "description": "One app for all your everyday payments"
+        },
+        {
+          "title": "Get Started",
+          "url": "https://docs.doku.com/mobile-apps/doku-e-wallet/get-started.md",
+          "description": ""
+        },
+        {
+          "title": "Features",
+          "url": "https://docs.doku.com/mobile-apps/doku-e-wallet/features.md",
+          "description": "Explore DOKU e-Wallet features"
+        },
+        {
+          "title": "Account & Security",
+          "url": "https://docs.doku.com/mobile-apps/doku-e-wallet/account-and-security.md",
+          "description": ""
+        },
+        {
+          "title": "FAQ",
+          "url": "https://docs.doku.com/mobile-apps/doku-e-wallet/faq.md",
+          "description": "FAQ for DOKU e-Wallet App"
+        },
+        {
+          "title": "Education",
+          "url": "https://docs.doku.com/use-cases/education.md",
+          "description": ""
+        },
+        {
+          "title": "Digital & Gaming",
+          "url": "https://docs.doku.com/use-cases/digital-and-gaming.md",
+          "description": ""
+        },
+        {
+          "title": "Insurance",
+          "url": "https://docs.doku.com/use-cases/insurance.md",
+          "description": ""
+        },
+        {
+          "title": "Freelance",
+          "url": "https://docs.doku.com/use-cases/freelance.md",
+          "description": ""
+        },
+        {
+          "title": "Food & Beverages",
+          "url": "https://docs.doku.com/use-cases/food-and-beverages.md",
+          "description": ""
+        },
+        {
+          "title": "Retail",
+          "url": "https://docs.doku.com/use-cases/retail.md",
+          "description": ""
+        },
+        {
+          "title": "Travel & Hospitality",
+          "url": "https://docs.doku.com/use-cases/travel-and-hospitality.md",
+          "description": ""
+        },
+        {
+          "title": "Logistics",
+          "url": "https://docs.doku.com/use-cases/logistics.md",
+          "description": ""
+        },
+        {
+          "title": "Become a Partner",
+          "url": "https://docs.doku.com/partner/become-a-partner.md",
+          "description": ""
+        },
+        {
+          "title": "Licenses",
+          "url": "https://docs.doku.com/security/licenses.md",
+          "description": ""
+        },
+        {
+          "title": "PCI DSS Compliance",
+          "url": "https://docs.doku.com/security/licenses/pci-dss-compliance.md",
+          "description": ""
+        },
+        {
+          "title": "Glossary",
+          "url": "https://docs.doku.com/miscellaneous/glossary.md",
+          "description": "Complete list of terms used in DOKU Docs"
+        },
+        {
+          "title": "MCC Reference",
+          "url": "https://docs.doku.com/miscellaneous/mcc-reference.md",
+          "description": "Find the Merchant Category Code (MCC) that best describes your business’s main activity."
+        },
+        {
+          "title": "SNAP Migration",
+          "url": "https://docs.doku.com/miscellaneous/snap-migration.md",
+          "description": "Standar Nasional Open API Pembayaran (SNAP) on DOKU"
+        },
+        {
+          "title": "Contact Support",
+          "url": "https://docs.doku.com/miscellaneous/contact-support.md",
+          "description": ""
+        },
+        {
+          "title": "Payment Link: Currency Conversion Estimate (CCE)",
+          "url": "https://docs.doku.com/changelog/november-2026/payment-link-currency-conversion-estimate-cce.md",
+          "description": "Effective Date: \\[TBC] November 2026"
+        },
+        {
+          "title": "Embedded Wallet - Auth-Capture Payment",
+          "url": "https://docs.doku.com/changelog/november-2026/embedded-wallet-auth-capture-payment.md",
+          "description": "Effective Date: \\[TBC] November 2026"
+        },
+        {
+          "title": "Shopify Automatic Platform Fee Deduction",
+          "url": "https://docs.doku.com/changelog/november-2026/shopify-automatic-platform-fee-deduction.md",
+          "description": "Effective Date: 1 December 2026"
+        },
+        {
+          "title": "Shopify Onboarding and Integration",
+          "url": "https://docs.doku.com/changelog/october-2026/shopify-onboarding-and-integration.md",
+          "description": "Effective Date: 26 October 2026"
+        },
+        {
+          "title": "QRIS MDR & Processing Fee Updates",
+          "url": "https://docs.doku.com/changelog/october-2026/qris-mdr-and-processing-fee-updates.md",
+          "description": "Effective Date: 1 October 2026"
+        },
+        {
+          "title": "Introducing DOKU by Antom",
+          "url": "https://docs.doku.com/changelog/september-2026/introducing-doku-by-antom.md",
+          "description": "Effective Date: 24 September 2026"
+        },
+        {
+          "title": "Mobile Checkout SDK",
+          "url": "https://docs.doku.com/changelog/september-2026/mobile-checkout-sdk.md",
+          "description": "Effective Date: 1 September 2026"
+        },
+        {
+          "title": "Sub Account V2 - Unified Ledger",
+          "url": "https://docs.doku.com/changelog/september-2026/sub-account-v2-unified-ledger.md",
+          "description": "Effective Date: 1 September 2026"
+        },
+        {
+          "title": "Payment Link: Dynamic Currency Conversion",
+          "url": "https://docs.doku.com/changelog/august-2026/payment-link-dynamic-currency-conversion.md",
+          "description": "Effective Date: 7th August, 2026"
+        },
+        {
+          "title": "ASIA Chatbot",
+          "url": "https://docs.doku.com/changelog/july-2026/asia-chatbot.md",
+          "description": "Effective Date: 29th July, 2026"
+        },
+        {
+          "title": "Customer Static VA - Enhancements",
+          "url": "https://docs.doku.com/changelog/july-2026/customer-static-va-enhancements.md",
+          "description": "Effective Date: 16th July, 2026"
+        },
+        {
+          "title": "New Payment Method - VA Bank BJB & Bank Sinarmas",
+          "url": "https://docs.doku.com/changelog/july-2026/new-payment-method-va-bank-bjb-and-bank-sinarmas.md",
+          "description": "Effective Date: July, 2026"
+        },
+        {
+          "title": "Refund Services - Whatsapp Channel",
+          "url": "https://docs.doku.com/changelog/july-2026/refund-services-whatsapp-channel.md",
+          "description": "Effective Date: July, 2026"
+        },
+        {
+          "title": "New Tools - AI Agent Toolkit",
+          "url": "https://docs.doku.com/changelog/july-2026/new-tools-ai-agent-toolkit.md",
+          "description": "Effective Date: July, 2026"
+        },
+        {
+          "title": "Sub Account V2 - Collect and Route",
+          "url": "https://docs.doku.com/changelog/july-2026/sub-account-v2-collect-and-route.md",
+          "description": "Effective Date: July, 2026"
+        },
+        {
+          "title": "Sub Account V2 - Fund Oversight",
+          "url": "https://docs.doku.com/changelog/july-2026/sub-account-v2-fund-oversight.md",
+          "description": "Effective Date: July, 2026"
+        },
+        {
+          "title": "Sub Account V2 - Deposit System",
+          "url": "https://docs.doku.com/changelog/july-2026/sub-account-v2-deposit-system.md",
+          "description": "Effective Date: July, 2026"
+        },
+        {
+          "title": "Digital Catalog - Custom Field per Product",
+          "url": "https://docs.doku.com/changelog/june-2026/digital-catalog-custom-field-per-product.md",
+          "description": "Effective Date: June 26th, 2026"
+        },
+        {
+          "title": "Checkout - Last Used Payment Method",
+          "url": "https://docs.doku.com/changelog/june-2026/checkout-last-used-payment-method.md",
+          "description": "Effective Date: March 31st, 2026"
+        },
+        {
+          "title": "Checkout - Customer Data Collection",
+          "url": "https://docs.doku.com/changelog/june-2026/checkout-customer-data-collection.md",
+          "description": "Effective Date: March 31st, 2026"
+        },
+        {
+          "title": "Simpler Business Data Clarification",
+          "url": "https://docs.doku.com/changelog/may-2026/simpler-business-data-clarification.md",
+          "description": "Effective Date: May, 2026"
+        },
+        {
+          "title": "QRIS Crossborder - China and South Korea",
+          "url": "https://docs.doku.com/changelog/qris-crossborder-china-and-south-korea.md",
+          "description": "Effective Date: April 30th, 2026"
+        },
+        {
+          "title": "FlexiBill v1.1.0",
+          "url": "https://docs.doku.com/changelog/march-2026/flexibill-v1.1.0.md",
+          "description": "Effective Date: March 13th, 2026"
+        },
+        {
+          "title": "🎉 New Product: FlexiBill",
+          "url": "https://docs.doku.com/changelog/february-2026/new-product-flexibill.md",
+          "description": "Effective Date: February 6th, 2026"
+        },
+        {
+          "title": "Checkout Retry Payment for OVO",
+          "url": "https://docs.doku.com/changelog/januari-2026/checkout-retry-payment-for-ovo.md",
+          "description": "Effective Date: January 29th, 2026"
+        },
+        {
+          "title": "Digital Catalog Rebranding & Feature Updates",
+          "url": "https://docs.doku.com/changelog/december-2025/digital-catalog-rebranding-and-feature-updates.md",
+          "description": "Effective Date: December 18th, 2025"
+        },
+        {
+          "title": "Refund Service - Passcode Authentication",
+          "url": "https://docs.doku.com/changelog/november-2025/refund-service-passcode-authentication.md",
+          "description": "Effective Date: November 17th, 2025"
+        },
+        {
+          "title": "New Power Ups - Static Virtual Account on Dashboard",
+          "url": "https://docs.doku.com/changelog/october-2025/new-power-ups-static-virtual-account-on-dashboard.md",
+          "description": "Effective Date: October 20th, 2025"
+        },
+        {
+          "title": "QRIS Support for Smart Account Configuration (SAC) & Split Settlement",
+          "url": "https://docs.doku.com/changelog/october-2025/qris-support-for-smart-account-configuration-sac-and-split-settlement.md",
+          "description": "Effective Date: October 22nd, 2025"
+        },
+        {
+          "title": "DOKU MCP Server",
+          "url": "https://docs.doku.com/changelog/september-2025/doku-mcp-server.md",
+          "description": "Effective Date: September 18th, 2026"
+        },
+        {
+          "title": "🎉 New Product: PayChat",
+          "url": "https://docs.doku.com/changelog/august-2025/new-product-paychat.md",
+          "description": "Simplify Customer Payments Directly Through Chat"
+        },
+        {
+          "title": "Checkout - New Fields and Status Values on Check Status API",
+          "url": "https://docs.doku.com/changelog/july-2025/checkout-new-fields-and-status-values-on-check-status-api.md",
+          "description": "Effective Date: 24 July 2025"
+        },
+        {
+          "title": "QRIS - Settlement via Enhanced System Now Available",
+          "url": "https://docs.doku.com/changelog/july-2025/qris-settlement-via-enhanced-system-now-available.md",
+          "description": "NEW: Faster and More Integrated Settlement for QRIS Transactions"
+        },
+        {
+          "title": "Service Status – DOKU Status Page Now Live",
+          "url": "https://docs.doku.com/changelog/june-2025/service-status-doku-status-page-now-live.md",
+          "description": "NEW: Check live system status anytime at status.doku.com"
+        },
+        {
+          "title": "Checkout - Recover Abandoned Cart",
+          "url": "https://docs.doku.com/changelog/may-2025/checkout-recover-abandoned-cart.md",
+          "description": "NEW: Bring Back Lost Sales with Recover Abandoned Cart"
+        },
+        {
+          "title": "e-Katalog - New look, new ways to sell",
+          "url": "https://docs.doku.com/changelog/may-2025/e-katalog-new-look-new-ways-to-sell.md",
+          "description": "Now redesigned to help your business build, publish, and manage digital catalogs with more power and flexibility."
+        },
+        {
+          "title": "Checkout - Automated Email Notifications",
+          "url": "https://docs.doku.com/changelog/november-2024/checkout-automated-email-notifications.md",
+          "description": "NEW - Automate Your Payments with Ease: Introducing Automated Email Notifications!"
+        },
+        {
+          "title": "Dashboard - New Settlement Settings",
+          "url": "https://docs.doku.com/changelog/october-2024/dashboard-new-settlement-settings.md",
+          "description": "NEW - Streamlined Multi-Branch Fund Settlement with the New Settlement Settings!"
+        },
+        {
+          "title": "Custom Field - Payment Link",
+          "url": "https://docs.doku.com/changelog/august-2024/custom-field-payment-link.md",
+          "description": "NEW - Drive Sales Faster with Custom Fields Tailored for Your Business Needs!"
+        },
+        {
+          "title": "New Payment Method: Allo Bank",
+          "url": "https://docs.doku.com/changelog/august-2024/new-payment-method-allo-bank.md",
+          "description": "Introducing Allo Bank as Your New Payment Option!"
+        },
+        {
+          "title": "New Navigation - DOKU Dashboard",
+          "url": "https://docs.doku.com/changelog/july-2024/new-navigation-doku-dashboard.md",
+          "description": "Simplified Access, Enhanced Experience"
+        },
+        {
+          "title": "Whitelist Domain - DOKU Checkout",
+          "url": "https://docs.doku.com/changelog/june-2024/whitelist-domain-doku-checkout.md",
+          "description": "NEW! Whitelist Domain Feature for DOKU Checkout Users. Activate this feature for FREE for Additional Security Layer."
+        },
+        {
+          "title": "Personalization - DOKU Checkout",
+          "url": "https://docs.doku.com/changelog/march-2024/personalization-doku-checkout.md",
+          "description": "Take advantage of this new feature, customize the display with just a few clicks in the DOKU dashboard, without any technical tinkering."
+        },
+        {
+          "title": "New Payment Method: DANA",
+          "url": "https://docs.doku.com/changelog/march-2024/new-payment-method-dana.md",
+          "description": "Welcome DANA as a New Payment Channel!"
+        },
+        {
+          "title": "New Payment Method: BTN Virtual Account",
+          "url": "https://docs.doku.com/changelog/march-2024/new-payment-method-btn-virtual-account.md",
+          "description": "Unlock New Payment Options with BTN Virtual Account!"
+        },
+        {
+          "title": "2-Step Verification - DOKU Dashboard",
+          "url": "https://docs.doku.com/changelog/february-2024/2-step-verification-doku-dashboard.md",
+          "description": "Enhanced Account Security with 2-Step Verification"
+        },
+        {
+          "title": "DOKU Checkout - New Look",
+          "url": "https://docs.doku.com/changelog/december-2023/doku-checkout-new-look.md",
+          "description": "New Look on DOKU Checkout | Tuesday, 18 December 2023"
+        },
+        {
+          "title": "🎉 New Product: Promo Engine",
+          "url": "https://docs.doku.com/changelog/december-2023/new-product-promo-engine.md",
+          "description": "Revolutionize Your Marketing Strategies with Promo Engine | Tuesday, 18 December 2023"
+        },
+        {
+          "title": "Payment Link - Greater Features",
+          "url": "https://docs.doku.com/changelog/october-2023/payment-link-greater-features.md",
+          "description": "Expanding Use Cases with the New Payment Link | Monday, October 16, 2023"
+        }
+      ]
+    }
+  }
+}
